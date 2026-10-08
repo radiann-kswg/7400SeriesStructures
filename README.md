@@ -1,0 +1,44 @@
+# 7400SeriesStructures — 7400 シリーズ IC の回路構造
+
+7400 シリーズ汎用ロジック IC の **中身の構造** をまとめた資料です。
+「このゲートはトランジスタでどう組まれているか」（物理構造）と「この機能はゲートでどう組まれているか」（構造の型）を、KiCAD で描き直した図と短い解説で押さえます。
+
+ピン配置・真理値表・電気特性・入手情報は扱いません。それらは [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) の `usage/` が担当しており、本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
+
+## 構成
+
+| ディレクトリ | 内容 |
+|---|---|
+| [`families/`](families/) | ロジックファミリ別の物理構造（入力段・位相分割段・出力段・入力保護など） |
+| [`patterns/`](patterns/) | 型番横断の「構造の型」（ラッチ → フリップフロップ、デコーダ、カウンタ…）。番号は Collection の `usage/` カテゴリ番号と共通 |
+| [`parts/`](parts/) | 型番別の補足。`families` / `patterns` の図をどう組み合わせるとその型番になるか |
+| [`lib/`](lib/) | KiCAD 標準に無いシンボル（マルチエミッタ NPN、ショットキークランプ NPN、汎用ゲート） |
+| [`scripts/`](scripts/) | `export_svg.py` — 全 `.kicad_sch` から `svg/` を再生成 |
+
+各図は `.kicad_sch` が正本で、GitHub 上で読めるように SVG もコミットしています。
+
+## 現在の内容
+
+- `families/ttl_std/` — 標準 TTL（74）: 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力
+- `families/cmos_hc/` — 74HC: CMOS NAND（相補 MOS）、入力保護回路
+- `patterns/05_flipflops_latches/` — NAND SR ラッチ → ゲート付き D ラッチ → エッジトリガ D-FF
+- `parts/74x00.md` — 上の図を 74x00 に当てはめた補足
+
+対象ファミリは、標準 TTL と手持ちにあるファミリ（H / S / LS / ALS / AS / F / HC / HCU / HCT / AHC / ACT / ABT）を優先し、その後に AC / LV / LVC などの主要ファミリへ広げる予定です。
+
+## 図の再生成
+
+```
+python scripts/export_svg.py            # 全部
+python scripts/export_svg.py ttl_std    # パスに ttl_std を含むものだけ
+```
+
+KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）。
+
+## 出典について
+
+物理構造の図はメーカーのデータシートやアプリケーションノートを参照して **描き直した** もので、転載ではありません。定数は典型値で、ファミリ・メーカーにより異なります。各 README に出典（メーカー / 型番 / DocID / Rev / 参照日）を記載しています。構造の型は教科書的な一般知識として扱っています。
+
+## ライセンス
+
+MIT License（[LICENSE](LICENSE)）。文書・KiCAD ファイル・SVG・スクリプトすべてに適用します。

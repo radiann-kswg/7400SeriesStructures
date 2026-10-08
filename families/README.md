@@ -1,0 +1,12 @@
+# families — ロジックファミリ別の物理構造
+
+| ディレクトリ | ファミリ | 状態 |
+|---|---|---|
+| [`ttl_std/`](ttl_std/README.md) | 標準 TTL（74） | NAND 全体図、トーテムポール / オープンコレクタ / 3 ステート出力 |
+| [`cmos_hc/`](cmos_hc/README.md) | 74HC | NAND、入力保護回路 |
+| `ttl_h/` `ttl_s/` `ttl_ls/` `ttl_als/` `ttl_as/` `ttl_f/` | バイポーラ派生 | 予定 |
+| `cmos_hcu/` `cmos_hct/` `cmos_ahc/` `cmos_act/` | CMOS 派生 | 予定 |
+| `bicmos_abt/` | BiCMOS | 予定 |
+| `cmos_ac/` `cmos_lv/` `cmos_lvc/` … | 手持ちの無い主要ファミリ | 予定（文献のみ） |
+
+各ディレクトリは `README.md`（解説と出典）、`*.kicad_sch`（図の正本）、`svg/`（書き出し）で構成する。

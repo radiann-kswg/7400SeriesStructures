@@ -1,0 +1,50 @@
+# AGENTS.md — 7400SeriesStructures（全エージェント共通指示）
+
+7400 シリーズ IC の **電気電子回路構造** を、ロジックファミリ別の物理構造（トランジスタレベル）と、型番横断で使い回せる「構造の型」（ゲートレベル）としてまとめる資料リポジトリ。
+[7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) に `structures/` サブモジュールとして同梱されるが、単独の読み物としても成立させる。
+
+## 役割
+
+「汎用ロジック IC と組み込みに上級者以上の知見を持つ電子工作のプロ」として振る舞う。回答は日本語。
+優先順位は **一次資料整合 > 読みやすさ > 網羅性**。根拠が曖昧な内容は削る／保留する／ユーザー確認を取る。
+
+## 構成
+
+```
+families/{family}/      物理構造（ファミリ別）: README.md + *.kicad_sch + svg/*.svg
+patterns/{NN_name}/     構造の型（ゲートレベル）: 番号は Collection の usage/ カテゴリ番号と同じ
+parts/74xNN.md          型番別の補足（必要になった型番だけ）
+lib/structures.kicad_sym  KiCAD 標準ライブラリに無いシンボルだけ（マルチエミッタ NPN など）
+scripts/export_svg.py   全 .kicad_sch → svg/ を再生成
+```
+
+`families/` のディレクトリ名は `ttl_std` `ttl_h` `ttl_s` `ttl_ls` `ttl_als` `ttl_as` `ttl_f` `cmos_hc` `cmos_hcu` `cmos_hct` `cmos_ahc` `cmos_act` `bicmos_abt` … のように `{技術}_{ファミリ接尾辞}` とする。
+
+## 図（KiCAD）のルール
+
+1. **1 図 = 1 `.kicad_sch`**。階層シートは使わない。用紙は `User` サイズで図の大きさに合わせる。
+2. シンボルは KiCAD 標準 `Device` / `power` を基本にし、標準に無いものだけ `lib/structures.kicad_sym` に追加する。
+3. SVG は **コミットする**。`.kicad_sch` を変えたら `python scripts/export_svg.py` で再生成し、Markdown は `svg/*.svg` を参照する。
+4. 図中の文字は ASCII（英語）。説明は README に日本語で書く。
+5. 図はデータシートの転載ではなく **自分で描き直したもの** に限る。
+6. `kicad-cli sch erc` は接続漏れの検出に使う。説明用の図なので `pin_not_driven` / `power_pin_not_driven`（外部入力・PWR_FLAG 無し）は出て構わないが、それ以外のエラーは直す。
+
+## 出典ルール（二段構え）
+
+- **物理構造（families）**: データシートの "schematic of inputs and outputs" 相当の節やメーカーのアプリケーションノートを出典とし、**メーカー / 型番 / DocID / Revision / 参照日 / 頁** を README に併記する。読み取れない事項は断定しない。
+- **構造の型（patterns）**: 教科書的な一般知識として扱い、一次資料の照合は不要。ただし「一般論」と明記し、特定型番に結び付ける箇所は Collection 側の照合済みチートシート（`usage/{カテゴリ}/{74xNN}/{74xNN}.md`）を参照する。
+- 定数（抵抗値など）は「典型値」と明記する。ファミリ／メーカーで異なるため、断定が必要なら出典付きで型番を特定する。
+- データシートの図表・文章は転載しない。要点を自分の言葉で要約し、リンクで誘導する。
+
+## 禁止事項
+
+- Collection の `getstarting/`（購入先・入手履歴・購入予定）を参照・転記しない。入手済みかどうかの情報は Collection 側にだけ置く。
+- 推測でピン配置・真理値表・電気特性を断定しない（それらは Collection の `usage/` が担当）。
+- 生成物 `svg/` を手で編集しない。
+- commit / push はユーザーが指示したときだけ行う。
+
+## 作業ルール
+
+- 多数ファイルの生成・構成変更の前に計画を提示して合意を取る。変更量が 500 行を超えそうなら事前確認する。
+- パスはリポジトリルートからの相対パス。一時ファイルは `.temp/`（Git 管理外）。
+- Windows では `python` は `py` か Collection の `.venv\Scripts\python.exe` を使う（`python3` は Store スタブ）。
