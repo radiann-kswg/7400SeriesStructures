@@ -15,7 +15,9 @@ families/{family}/      物理構造（ファミリ別）: README.md + *.kicad_s
 patterns/{NN_name}/     構造の型（ゲートレベル）: 番号は Collection の usage/ カテゴリ番号と同じ
 parts/74xNN.md          型番別の補足（必要になった型番だけ）
 lib/structures.kicad_sym  KiCAD 標準ライブラリに無いシンボルだけ（マルチエミッタ NPN など）
+scripts/gen_sch.py      図の定義（Python）→ 全 .kicad_sch を生成
 scripts/export_svg.py   全 .kicad_sch → svg/ を再生成
+docs/DECISIONS.md       設計上の決定事項（変えるときはここを更新）
 ```
 
 `families/` のディレクトリ名は `ttl_std` `ttl_h` `ttl_s` `ttl_ls` `ttl_als` `ttl_as` `ttl_f` `cmos_hc` `cmos_hcu` `cmos_hct` `cmos_ahc` `cmos_act` `bicmos_abt` … のように `{技術}_{ファミリ接尾辞}` とする。
@@ -23,8 +25,9 @@ scripts/export_svg.py   全 .kicad_sch → svg/ を再生成
 ## 図（KiCAD）のルール
 
 1. **1 図 = 1 `.kicad_sch`**。階層シートは使わない。用紙は `User` サイズで図の大きさに合わせる。
+   `.kicad_sch` は `scripts/gen_sch.py` の図定義から生成する（Collection の `generate_specimen_tile.py` と同じ流儀）。図を直すときは生成器を直して再生成し、生成物を KiCAD GUI で手編集しない。生成器は接続漏れを自己検査する（ピン端が配線端かラベルに一致しないと失敗）。
 2. シンボルは KiCAD 標準 `Device` / `power` を基本にし、標準に無いものだけ `lib/structures.kicad_sym` に追加する。
-3. SVG は **コミットする**。`.kicad_sch` を変えたら `python scripts/export_svg.py` で再生成し、Markdown は `svg/*.svg` を参照する。
+3. SVG は **コミットする**。`.kicad_sch` を変えたら `python scripts/export_svg.py` で再生成し、Markdown は `svg/*.svg` を参照する（書き出し日時は除去するので再生成で差分は出ない）。
 4. 図中の文字は ASCII（英語）。説明は README に日本語で書く。
 5. 図はデータシートの転載ではなく **自分で描き直したもの** に限る。
 6. `kicad-cli sch erc` は接続漏れの検出に使う。説明用の図なので `pin_not_driven` / `power_pin_not_driven`（外部入力・PWR_FLAG 無し）は出て構わないが、それ以外のエラーは直す。
@@ -40,7 +43,7 @@ scripts/export_svg.py   全 .kicad_sch → svg/ を再生成
 
 - Collection の `getstarting/`（購入先・入手履歴・購入予定）を参照・転記しない。入手済みかどうかの情報は Collection 側にだけ置く。
 - 推測でピン配置・真理値表・電気特性を断定しない（それらは Collection の `usage/` が担当）。
-- 生成物 `svg/` を手で編集しない。
+- 生成物 `.kicad_sch` / `svg/` を手で編集しない（生成器を直す）。
 - commit / push はユーザーが指示したときだけ行う。
 
 ## 作業ルール

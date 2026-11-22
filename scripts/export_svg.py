@@ -5,7 +5,7 @@ Usage: python scripts/export_svg.py [path-filter ...]
 The SVGs are committed so the Markdown renders on GitHub without KiCAD.
 kicad-cli is taken from $KICAD_CLI, then PATH, then the default Windows install path.
 """
-import os, shutil, subprocess, sys
+import os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_WIN = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
@@ -35,6 +35,9 @@ def main(filters):
                                 "--output", out, src], check=True)
                 svg = os.path.join(out, f[: -len(".kicad_sch")] + ".svg")
                 assert os.path.exists(svg), svg
+                # drop the export timestamp kicad-cli puts in <title> so re-exports do not dirty git
+                s = open(svg, encoding="utf-8").read()
+                open(svg, "w", encoding="utf-8", newline="\n").write(re.sub(r" date \d{4}-\d\d-\d\dT[\d:]+ ", " ", s, count=1))
                 print("ok", os.path.relpath(svg, ROOT))
                 done += 1
     print("%d svg exported" % done)

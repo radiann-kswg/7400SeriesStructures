@@ -13,9 +13,10 @@
 | [`patterns/`](patterns/) | 型番横断の「構造の型」（ラッチ → フリップフロップ、デコーダ、カウンタ…）。番号は Collection の `usage/` カテゴリ番号と共通 |
 | [`parts/`](parts/) | 型番別の補足。`families` / `patterns` の図をどう組み合わせるとその型番になるか |
 | [`lib/`](lib/) | KiCAD 標準に無いシンボル（マルチエミッタ NPN、ショットキークランプ NPN、汎用ゲート） |
-| [`scripts/`](scripts/) | `export_svg.py` — 全 `.kicad_sch` から `svg/` を再生成 |
+| [`scripts/`](scripts/) | `gen_sch.py` — 図の定義から全 `.kicad_sch` を生成 / `export_svg.py` — 全 `.kicad_sch` から `svg/` を再生成 |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | 設計上の決定事項 |
 
-各図は `.kicad_sch` が正本で、GitHub 上で読めるように SVG もコミットしています。
+各図は `scripts/gen_sch.py` の図定義から `.kicad_sch` を生成し、GitHub 上で読めるように SVG もコミットしています。
 
 ## 現在の内容
 
@@ -29,9 +30,12 @@
 ## 図の再生成
 
 ```
-python scripts/export_svg.py            # 全部
+python scripts/gen_sch.py               # 図定義 → .kicad_sch（全部）
+python scripts/export_svg.py            # .kicad_sch → svg/（全部）
 python scripts/export_svg.py ttl_std    # パスに ttl_std を含むものだけ
 ```
+
+`gen_sch.py` は KiCAD 同梱の `Device` / `power` シンボルライブラリを読みます（場所は `$KICAD_SYMBOL_DIR` で指定可）。
 
 KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）。
 
