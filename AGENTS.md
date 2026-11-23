@@ -15,8 +15,11 @@ families/{family}/      物理構造（ファミリ別）: README.md + *.kicad_s
 patterns/{NN_name}/     構造の型（ゲートレベル）: 番号は Collection の usage/ カテゴリ番号と同じ
 parts/74xNN.md          型番別の補足（必要になった型番だけ）
 lib/structures.kicad_sym  KiCAD 標準ライブラリに無いシンボルだけ（マルチエミッタ NPN など）
-scripts/gen_sch.py      図の定義（Python）→ 全 .kicad_sch を生成
+scripts/gen_lib.py      lib/structures.kicad_sym を生成（手描きの 4 シンボルは保持し、ゲート・箱を追加）
+scripts/gen_sch.py      図の定義（Python）→ 全 .kicad_sch を生成。定義は gen_sch.py 本体のほか
+                        figures_ttl.py（トランジスタレベル）と figures_gates.py（ゲートレベル）に置く
 scripts/export_svg.py   全 .kicad_sch → svg/ を再生成
+scripts/verify_logic.py 生成した図が意図どおりの回路かを検証（ネットリストの論理シミュレーション・接続照合・ERC）
 docs/DECISIONS.md       設計上の決定事項（変えるときはここを更新）
 ```
 
@@ -30,7 +33,8 @@ docs/DECISIONS.md       設計上の決定事項（変えるときはここを�
 3. SVG は **コミットする**。`.kicad_sch` を変えたら `python scripts/export_svg.py` で再生成し、Markdown は `svg/*.svg` を参照する（書き出し日時は除去するので再生成で差分は出ない）。
 4. 図中の文字は ASCII（英語）。説明は README に日本語で書く。
 5. 図はデータシートの転載ではなく **自分で描き直したもの** に限る。
-6. `kicad-cli sch erc` は接続漏れの検出に使う。説明用の図なので `pin_not_driven` / `power_pin_not_driven`（外部入力・PWR_FLAG 無し）は出て構わないが、それ以外のエラーは直す。
+6. `kicad-cli sch erc` は接続漏れの検出に使う。説明用の図なので `pin_not_driven` / `power_pin_not_driven`（外部入力・PWR_FLAG 無し）、`lib_symbol_issues`（ライブラリテーブル無し）、`isolated_pin_label`（入出力ラベルが 1 ピンだけ）は出て構わないが、それ以外は直す。
+7. 図を足したら、その図が表すはずの動作も定義する。ゲートレベルの図は `figures_gates.py` の `SPECS`（真理値表やクロック列）、トランジスタレベルの図は `figures_ttl.py` の `NETS`（同じネットにつながるべき端子の組）。`python scripts/verify_logic.py` が 0 failure になるまで直す。
 
 ## 出典ルール（二段構え）
 

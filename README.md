@@ -12,8 +12,8 @@
 | [`families/`](families/) | ロジックファミリ別の物理構造（入力段・位相分割段・出力段・入力保護など） |
 | [`patterns/`](patterns/) | 型番横断の「構造の型」（ラッチ → フリップフロップ、デコーダ、カウンタ…）。番号は Collection の `usage/` カテゴリ番号と共通 |
 | [`parts/`](parts/) | 型番別の補足。`families` / `patterns` の図をどう組み合わせるとその型番になるか |
-| [`lib/`](lib/) | KiCAD 標準に無いシンボル（マルチエミッタ NPN、ショットキークランプ NPN、汎用ゲート） |
-| [`scripts/`](scripts/) | `gen_sch.py` — 図の定義から全 `.kicad_sch` を生成 / `export_svg.py` — 全 `.kicad_sch` から `svg/` を再生成 |
+| [`lib/`](lib/) | KiCAD 標準に無いシンボル（マルチエミッタ NPN、ショットキークランプ NPN、汎用ゲート、フリップフロップの箱） |
+| [`scripts/`](scripts/) | `gen_lib.py` — シンボルライブラリを生成 / `gen_sch.py` — 図の定義から全 `.kicad_sch` を生成 / `export_svg.py` — `svg/` を再生成 / `verify_logic.py` — 図が意図どおりの回路かを検証 |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | 設計上の決定事項 |
 
 各図は `scripts/gen_sch.py` の図定義から `.kicad_sch` を生成し、GitHub 上で読めるように SVG もコミットしています。
@@ -21,19 +21,25 @@
 ## 現在の内容
 
 - `families/ttl_std/` — 標準 TTL（74）: 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力
+- `families/ttl_s/` — 74S: 74S00 1 ゲート分の全体図、3 ファミリの比較
+- `families/ttl_ls/` — 74LS: 74LS00 1 ゲート分の全体図、PNP 入力
 - `families/cmos_hc/` — 74HC: CMOS NAND（相補 MOS）、入力保護回路
-- `patterns/05_flipflops_latches/` — NAND SR ラッチ → ゲート付き D ラッチ → エッジトリガ D-FF
-- `parts/74x00.md` — 上の図を 74x00 に当てはめた補足
+- `patterns/` — 構造の型 13 カテゴリ（バッファ / NAND・AND / NOR・OR / XOR / ラッチ・FF / デコーダ / マルチプレクサ / カウンタ / レジスタ / 算術 / パリティ / メモリ / 桁上げ先見）。一覧は [`patterns/README.md`](patterns/README.md)
+- `parts/` — 型番別の補足 32 件。一覧は [`parts/README.md`](parts/README.md)
 
 対象ファミリは、標準 TTL と手持ちにあるファミリ（H / S / LS / ALS / AS / F / HC / HCU / HCT / AHC / ACT / ABT）を優先し、その後に AC / LV / LVC などの主要ファミリへ広げる予定です。
 
 ## 図の再生成
 
 ```
+python scripts/gen_lib.py               # lib/structures.kicad_sym（シンボルを足したときだけ）
 python scripts/gen_sch.py               # 図定義 → .kicad_sch（全部）
 python scripts/export_svg.py            # .kicad_sch → svg/（全部）
 python scripts/export_svg.py ttl_std    # パスに ttl_std を含むものだけ
+python scripts/verify_logic.py          # ネットリストの論理検証 + ERC（全部）
 ```
+
+`verify_logic.py` は、ゲートレベルの図については KiCAD が書き出したネットリストをシミュレートして真理値表・クロック列と照合し、トランジスタレベルの図（74LS / 74S）については素子の接続を期待値と照合します。
 
 `gen_sch.py` は KiCAD 同梱の `Device` / `power` シンボルライブラリを読みます（場所は `$KICAD_SYMBOL_DIR` で指定可）。
 

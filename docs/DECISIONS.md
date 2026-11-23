@@ -14,5 +14,16 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 | D8 | Collection には `structures/` サブモジュールとして同梱。編集は単独の作業コピーで行い、push 後に Collection のポインタを更新。サブモジュール内で直接編集しない |
 | D9 | `patterns/` の番号は Collection の `usage/` カテゴリ番号と共通 |
 | D10 | 図中の文字は ASCII（英語）、解説は README に日本語 |
+| D11 | 図は「描いたつもりの回路」と「KiCAD が解釈した回路」が一致することを機械的に確かめる。ゲートレベルの図はネットリストを論理シミュレートして真理値表・クロック列と照合し、トランジスタレベルの図は端子の接続を期待値と照合する（`scripts/verify_logic.py`。2026-11-23） |
+| D12 | ゲート・バッファ・フリップフロップの箱のシンボルは `scripts/gen_lib.py` で生成する（ピンを 2.54 mm 格子に載せるため）。手描きのトランジスタ系シンボルはそのまま保持する（2026-11-23） |
+| D13 | `parts/` は、Collection でピン仕様を照合済みの型番から順に追加する。専用図は固有の構造を持つ型番だけに描き、それ以外は `patterns/` の図へリンクする。資料に内部の論理図が無い型番は、無いと明記して推測で埋めない（2026-11-23） |
 
 パイロット（2026-10-08）: `families/ttl_std/` 4 図、`families/cmos_hc/` 2 図、`patterns/05_flipflops_latches/` 3 図、`parts/74x00.md`。標準 TTL の抵抗値は TI SDLS029C p.4 で照合済み。
+
+第 2 バッチ（2026-11-23）: `families/ttl_ls/` 2 図、`families/ttl_s/` 1 図、`patterns/` 12 カテゴリ 18 図、`parts/` 31 型番（Collection で pinspec 照合済みの型番）。74LS00 / 74S00 の回路と抵抗値は TI Standard TTL Logic Data Book（1988）印刷 p.2-4 で照合。全 30 図が `scripts/verify_logic.py` で 0 failure。
+
+未着手・保留:
+
+- 型番専用の図（`parts/` 配下の `.kicad_sch`）はまだ無い。74x23・74x182・74x93・74x595 は対応する `patterns/` の図で代用している。データシートの論理図に忠実な専用図（74HC74 のトランスミッションゲート構成、74HC377 のクロックゲート、74x182 の AND-OR-INVERT 網など）を足すときは、`export_svg.py` / `verify_logic.py` の走査対象に `parts/` を加える。
+- 読み取り信頼度が 85〜88% の項目（74x23 のエキスパンダ接続先、74x82 / 74x182 / 74x381 / 74x385 の積項、74x189 / 74x227 のブロック）は、各 `parts/*.md` の「一次資料で確認したこと」に範囲を書いてある。細部を本文に足す前に再読する。
+- `families/` の残り: ttl_h / ttl_als / ttl_as / ttl_f、cmos_hcu / hct / ahc / act、bicmos_abt。標準 TTL / 74LS のシュミットトリガ（'14）の回路図も未作成。

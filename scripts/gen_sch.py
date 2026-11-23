@@ -4,9 +4,16 @@
 Usage: python scripts/gen_sch.py [path-filter ...]      then  python scripts/export_svg.py
 The .kicad_sch files are generated, not hand-edited: change a figure here and re-run.
 Symbols come from KiCAD's own Device / power libraries ($KICAD_SYMBOL_DIR, or the
-default KiCAD 10 install path) plus lib/structures.kicad_sym for the custom ones.
+default KiCAD 10 install path) plus lib/structures.kicad_sym for the custom ones
+(regenerate that file with scripts/gen_lib.py).
+
+Figure definitions live in three places:
+  this file            the original transistor-level and latch figures (absolute mm coordinates)
+  figures_ttl.py       further transistor-level figures (families/)
+  figures_gates.py     gate-level figures (patterns/), drawn on a 2.54 mm unit grid, with logic specs
+scripts/verify_logic.py checks the generated files against those specs.
 """
-import math, os, re, sys, textwrap, uuid
+import functools, math, os, re, sys, textwrap, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = 2.54
@@ -43,30 +50,17 @@ def lib_text(lib):
         _LIBS[lib] = open(path, encoding="utf-8").read()
     return _LIBS[lib]
 
-# lib pins: name -> (x, y) in library coords (y up), tip of pin
-PINS = {
-    "Device:R": {"1": (0, 3.81), "2": (0, -3.81)},
-    "Device:D": {"K": (-3.81, 0), "A": (3.81, 0)},
-    "Device:D_Schottky": {"K": (-3.81, 0), "A": (3.81, 0)},
-    "Device:Q_NPN": {"B": (-5.08, 0), "C": (2.54, 5.08), "E": (2.54, -5.08)},
-    "Device:Q_PNP": {"B": (-5.08, 0), "C": (2.54, 5.08), "E": (2.54, -5.08)},
-    "Device:Q_NMOS": {"G": (-5.08, 0), "D": (2.54, 5.08), "S": (2.54, -5.08)},
-    "Device:Q_PMOS": {"G": (-5.08, 0), "D": (2.54, 5.08), "S": (2.54, -5.08)},
-    "power:GND": {"1": (0, 0)},
-    "power:VCC": {"1": (0, 0)},
-    "structures:Q_NPN_2E": {"B": (-5.08, 0), "C": (2.54, 5.08), "E1": (5.08, -7.62), "E2": (2.54, -7.62)},
-    "structures:Q_NPN_Schottky": {"B": (-5.08, 0), "C": (2.54, 5.08), "E": (2.54, -5.08)},
-    "structures:NAND2": {"A": (-7.62, 2.54), "B": (-7.62, -2.54), "Y": (7.62, 0)},
-    "structures:NOT": {"I": (-5.08, 0), "O": (5.08, 0)},
-}
-PINNUM = {  # pin "number" strings used by the symbol definitions
-    "Device:R": ["1", "2"], "Device:D": ["1", "2"], "Device:D_Schottky": ["1", "2"],
-    "Device:Q_NPN": ["B", "C", "E"], "Device:Q_PNP": ["B", "C", "E"],
-    "Device:Q_NMOS": ["D", "G", "S"], "Device:Q_PMOS": ["D", "G", "S"],
-    "power:GND": ["1"], "power:VCC": ["1"],
-    "structures:Q_NPN_2E": ["B", "C", "E1", "E2"], "structures:Q_NPN_Schottky": ["B", "C", "E"],
-    "structures:NAND2": ["A", "B", "Y"], "structures:NOT": ["I", "O"],
-}
+@functools.cache
+def pins_of(lib_id):
+    """(positions, numbers) of a symbol's pins, read from its library: {key: (x, y)} in library
+    coords (y up, tip of pin) and the pin numbers in file order. The key is the pin number, except
+    for Device parts with named pins (diodes: K / A), which are keyed by name."""
+    lib, name = lib_id.split(":")
+    found = re.findall(r'\(pin\s+\w+\s+\w+\s+\(at\s+([-\d.]+)\s+([-\d.]+).*?\(name\s+"([^"]*)".*?\(number\s+"([^"]*)"',
+                       extract(lib_text(lib), name), re.S)
+    assert found, lib_id
+    return ({(n if lib == "Device" and n not in ("", "~") else num): (float(x), float(y)) for x, y, n, num in found},
+            [num for *_, num in found])
 
 def libsym_text(lib_id):
     lib, name = lib_id.split(":")
@@ -85,9 +79,11 @@ class Sch:
         self.pin_pts = []   # (x, y, ref, pin)
         self.wire_pts = []
         self.refcount = {}
+        self.nc_pts = set()
+        self.autoj = False   # figures that set this get their junctions placed automatically
 
     def _pos(self, lib_id, pin, x, y, rot, mirror):
-        px, py = PINS[lib_id][pin]
+        px, py = pins_of(lib_id)[0][pin]
         sx, sy = px, -py                 # lib y-up -> schematic y-down
         if mirror == "x": sy = -sy
         if mirror == "y": sx = -sx
@@ -100,7 +96,7 @@ class Sch:
         self.libs.setdefault(lib_id, libsym_text(lib_id))
         self.n += 1
         uid = U("%s/%s/%d" % (self.name, ref, self.n))
-        pins = {p: self._pos(lib_id, p, x, y, rot, mirror) for p in PINS[lib_id]}
+        pins = {p: self._pos(lib_id, p, x, y, rot, mirror) for p in pins_of(lib_id)[0]}
         for p, (px, py) in pins.items():
             self.pin_pts.append((px, py, ref, p))
         rx, ry = ref_at or (x + 3.81, y - 2.54)
@@ -113,7 +109,7 @@ class Sch:
             '    (property "Footprint" "" (at %s %s 0) (effects (font (size 1.27 1.27)) (hide yes)))' % (r2(x), r2(y)),
             '    (property "Datasheet" "" (at %s %s 0) (effects (font (size 1.27 1.27)) (hide yes)))' % (r2(x), r2(y)),
         ]
-        pinlines = ['    (pin "%s" (uuid "%s"))' % (p, U(uid + "/" + p)) for p in PINNUM[lib_id]]
+        pinlines = ['    (pin "%s" (uuid "%s"))' % (p, U(uid + "/" + p)) for p in pins_of(lib_id)[1]]
         self.items.append(
             '  (symbol (lib_id "%s") (at %s %s %d)%s (unit 1)\n'
             '    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n'
@@ -146,6 +142,50 @@ class Sch:
         self.items.append('  (text "%s" (exclude_from_sim no) (at %s %s 0) (effects (font (size %s %s)) (justify left bottom)) (uuid "%s"))'
                           % (text.replace('"', '\\"'), r2(x), r2(y), size, size, U("%s/t%d" % (self.name, self.n))))
 
+    def nc(self, x, y):
+        self.n += 1
+        self.nc_pts.add((x, y))
+        self.items.append('  (no_connect (at %s %s) (uuid "%s"))' % (r2(x), r2(y), U("%s/nc%d" % (self.name, self.n))))
+
+    # --- helpers for figures drawn on the unit grid (1 unit = 2.54 mm) ---
+    @staticmethod
+    def P(ux, uy):
+        return (round(ux * G, 2), round(uy * G, 2))
+
+    def g(self, kind, ref, ux, uy):
+        """Place a structures:<kind> gate / buffer / flip-flop box centred on unit coordinates."""
+        x, y = self.P(ux, uy)
+        if kind in ("DFF", "DFF_R", "TFF", "DLATCH"): ra = (x - 5.08, y - 6.35)
+        elif kind in ("TRI", "TRI_N"): ra = (x - 2.54, y + 4.45)
+        elif kind == "NOT": ra = (x - 2.54, y - 3.3)
+        else: ra = (x - 2.54, y - (6.35 if kind[-1] == "4" else 5.08))
+        return self.sym("structures:" + kind, ref, "", x, y, ref_at=ra)
+
+    def tin(self, pin, name, d=2):
+        """Labelled stub entering a pin from the left."""
+        a = (round(pin[0] - d * G, 2), pin[1])
+        self.wire(a, pin); self.label(name, a[0], a[1])
+
+    def tout(self, pin, name, d=2):
+        """Labelled stub leaving a pin to the right."""
+        b = (round(pin[0] + d * G, 2), pin[1])
+        self.wire(pin, b); self.label(name, b[0], b[1], side="right")
+
+    def _auto_junctions(self):
+        segs = list(zip(self.wire_pts[0::2], self.wire_pts[1::2]))
+        assert all(a[0] == b[0] or a[1] == b[1] for a, b in segs), "diagonal wire in %s" % self.name
+        ends = {}
+        for a, b in segs:
+            for p in (a, b): ends[p] = ends.get(p, 0) + 1
+        pins = {(x, y) for (x, y, _, _) in self.pin_pts}
+        def inside(p, a, b):
+            if a[0] == b[0] == p[0]: return min(a[1], b[1]) < p[1] < max(a[1], b[1])
+            if a[1] == b[1] == p[1]: return min(a[0], b[0]) < p[0] < max(a[0], b[0])
+            return False
+        for p, n in sorted(ends.items()):
+            if n >= 3 or (n >= 2 and p in pins) or any(inside(p, a, b) for a, b in segs):
+                self.junction(*p)
+
     def check(self):
         # every pin tip must touch a wire end or carry a label; crude but catches misplaced wires
         ends = set(self.wire_pts)
@@ -153,10 +193,11 @@ class Sch:
         for it in self.items:
             m = re.match(r'  \(label "[^"]*" \(at ([-\d.]+) ([-\d.]+)', it)
             if m: labels.add((float(m.group(1)), float(m.group(2))))
-        bad = [(r, p, x, y) for (x, y, r, p) in self.pin_pts if (x, y) not in ends and (x, y) not in labels]
+        bad = [(r, p, x, y) for (x, y, r, p) in self.pin_pts if (x, y) not in ends and (x, y) not in labels and (x, y) not in self.nc_pts]
         assert not bad, "unconnected pins in %s: %s" % (self.name, bad)
 
     def write(self, path):
+        if self.autoj: self._auto_junctions()
         self.check()
         out = ['(kicad_sch', '  (version 20231120)', '  (generator "7400SeriesStructures")', '  (generator_version "0.1")',
                '  (uuid "%s")' % U(self.name + "/root"),
@@ -346,6 +387,9 @@ FIGS = [
     ("patterns/05_flipflops_latches/d_latch.kicad_sch", 127, 88.9, "Gated D latch", d_latch),
     ("patterns/05_flipflops_latches/d_flipflop_edge.kicad_sch", 127, 106.68, "Edge-triggered D flip-flop", d_flipflop),
 ]
+
+import figures_ttl, figures_gates
+FIGS += figures_ttl.FIGS + figures_gates.FIGS
 
 if __name__ == "__main__":
     only = sys.argv[1:]
