@@ -55,39 +55,34 @@ L25.4000 104.1400
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 86.3600,48.2600
-89.5350,48.2600
+87.6300,48.2600
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 89.5350,47.6250
+d="M 87.6300,47.4980
 91.4400,45.7200
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 89.5350,48.8950
+d="M 87.6300,49.0220
 91.4400,50.8000
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 90.1700,46.3550
-89.5350,46.3550
-89.5350,50.1650
-88.9000,50.1650
+d="M 88.2650,46.2280
+87.6300,46.2280
+87.6300,50.2920
+86.9950,50.2920
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="90.1700" cy="48.2600" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 90.1700,50.0380
-90.6780,49.5300
-91.1860,50.5460
+d="M 90.6020,50.4090
+89.7950,49.5360
+89.4150,50.3510
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -981,52 +976,47 @@ L86.2544 86.9695
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 55.8800,48.2600
-55.8800,51.4350
+55.8800,49.5300
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 56.5150,51.4350
+d="M 56.6420,49.5300
 58.4200,53.3400
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 55.2450,51.4350
+d="M 55.1180,49.5300
 50.8000,55.8800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 52.7050,51.4350
+d="M 53.0860,49.5300
 50.8000,53.3400
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 57.7850,52.0700
-57.7850,51.4350
-52.7050,51.4350
-52.7050,50.8000
+d="M 57.9120,50.1650
+57.9120,49.5300
+52.0700,49.5300
+52.0700,48.8950
 " /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 51.5620,52.0700
-52.0700,52.5780
-51.0540,53.0860
+d="M 51.3030,52.5020
+52.2550,51.7900
+51.4830,51.3270
 Z" /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="53.9750" cy="53.3400" r="4.6000" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 51.5620,54.6100
-52.0700,55.1180
-51.0540,55.6260
+d="M 51.7500,54.4830
+52.7410,53.8260
+51.9960,53.3200
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -1226,39 +1216,34 @@ L23.9631 69.5224
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 71.1200,58.4200
-74.2950,58.4200
+72.3900,58.4200
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 74.2950,57.7850
+d="M 72.3900,57.6580
 76.2000,55.8800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 74.2950,59.0550
+d="M 72.3900,59.1820
 76.2000,60.9600
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 74.9300,56.5150
-74.2950,56.5150
-74.2950,60.3250
-73.6600,60.3250
+d="M 73.0250,56.3880
+72.3900,56.3880
+72.3900,60.4520
+71.7550,60.4520
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="74.9300" cy="58.4200" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 74.9300,60.1980
-75.4380,59.6900
-75.9460,60.7060
+d="M 75.3620,60.5690
+74.5550,59.6960
+74.1750,60.5110
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -1485,39 +1470,34 @@ L37.2688 70.4295
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 88.9000,96.5200
-92.0750,96.5200
+90.1700,96.5200
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 92.0750,95.8850
+d="M 90.1700,95.7580
 93.9800,93.9800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 92.0750,97.1550
+d="M 90.1700,97.2820
 93.9800,99.0600
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 92.7100,94.6150
-92.0750,94.6150
-92.0750,98.4250
-91.4400,98.4250
+d="M 90.8050,94.4880
+90.1700,94.4880
+90.1700,98.5520
+89.5350,98.5520
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="92.7100" cy="96.5200" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 92.7100,98.2980
-93.2180,97.7900
-93.7260,98.8060
+d="M 93.1420,98.6690
+92.3350,97.7960
+91.9550,98.6110
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -1670,37 +1650,32 @@ L98.2036 94.6552
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 101.6000,53.3400
-104.7750,53.3400
+102.8700,53.3400
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 104.7750,51.4350
-104.7750,55.2450
+d="M 102.8700,51.3080
+102.8700,55.3720
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 104.7750,52.7050
+d="M 102.8700,52.5780
 106.6800,50.8000
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 104.7750,53.9750
+d="M 102.8700,54.1020
 106.6800,55.8800
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="105.4100" cy="53.3400" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 105.4100,55.1180
-105.9180,54.6100
-106.4260,55.6260
+d="M 105.8420,55.4890
+105.0350,54.6160
+104.6550,55.4310
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -1976,39 +1951,34 @@ L101.8573 62.4767
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 101.6000,78.7400
-104.7750,78.7400
+102.8700,78.7400
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 104.7750,78.1050
+d="M 102.8700,77.9780
 106.6800,76.2000
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 104.7750,79.3750
+d="M 102.8700,79.5020
 106.6800,81.2800
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 105.4100,76.8350
-104.7750,76.8350
-104.7750,80.6450
-104.1400,80.6450
+d="M 103.5050,76.7080
+102.8700,76.7080
+102.8700,80.7720
+102.2350,80.7720
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="105.4100" cy="78.7400" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 105.4100,80.5180
-105.9180,80.0100
-106.4260,81.0260
+d="M 105.8420,80.8890
+105.0350,80.0160
+104.6550,80.8310
 Z" /> 
 </g>
 <g style="fill:none; 

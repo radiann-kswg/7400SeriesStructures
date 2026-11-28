@@ -261,6 +261,62 @@ def carry_lookahead(s):
            "Every carry is two gate levels from the inputs, whatever the word length.", *P(10, 34))
 
 
+# ------------------------------------------------------------------ added 2026-11-28
+def decoder_tree(s):
+    P = s.P; s.autoj = True
+    d1 = s.g("DEC24", "D1", 36, 12); d2 = s.g("DEC24", "D2", 36, 26)
+    for d in (d1, d2):
+        s.tin(d["A"], "A0"); s.tin(d["B"], "A1")
+    g1 = s.g("OR2", "G1", 24, 14.5); s.tin(g1["A"], "A2"); s.tin(g1["B"], "~{G}")
+    s.wire(g1["Y"], P(29, 14.5), P(29, 13.5), d1["G"])
+    u1 = s.g("NOT", "U1", 16, 27.5); s.tin(u1["I"], "A2")
+    g2 = s.g("OR2", "G2", 24, 28.5); s.wire(u1["O"], g2["A"]); s.tin(g2["B"], "~{G}")
+    s.wire(g2["Y"], P(29, 28.5), P(29, 27.5), d2["G"])
+    for k, d in enumerate((d1, d2)):
+        for i in range(4): s.tout(d["Y%d" % i], "~{Y%d}" % (4 * k + i))
+    s.text("Decoder tree: a 3-to-8 decoder from two 2-to-4 decoders (D1, D2, each like the previous figure).\\n"
+           "A2 picks which decoder is enabled; the common enable ~{G} is ORed into both enables.", *P(10, 34))
+
+
+def priority_encoder(s):
+    P = s.P; s.autoj = True
+    g1 = s.g("OR2", "G1", 24, 10); s.tin(g1["A"], "I3"); s.tin(g1["B"], "I2"); s.tout(g1["Y"], "Y1")
+    u1 = s.g("NOT", "U1", 16, 17); s.tin(u1["I"], "I2")
+    g2 = s.g("AND2", "G2", 24, 18); s.wire(u1["O"], g2["A"]); s.tin(g2["B"], "I1")
+    g3 = s.g("OR2", "G3", 34, 17); s.wire(g2["Y"], g3["B"]); s.tin(g3["A"], "I3"); s.tout(g3["Y"], "Y0")
+    g4 = s.g("OR3", "G4", 24, 26)
+    for p, n in zip("ABC", ("I0", "I1", "Y1")): s.tin(g4[p], n)
+    s.tout(g4["Y"], "V")
+    s.text("4-to-2 priority encoder (active high): the highest-numbered active input wins.\\n"
+           "Y1 = I3 + I2, Y0 = I3 + I1.NOT(I2), V = any input active.", *P(10, 32))
+
+
+def parallel_register(s):
+    P = s.P; s.autoj = True
+    for i in range(4):
+        y = 8 + 8 * i
+        f = s.g("DFF_R", "FF%d" % i, 24, y)
+        s.tin(f["D"], "D%d" % i); s.tin(f["C"], "CLK"); s.tout(f["Q"], "Q%d" % i); s.nc(*f["QN"])
+        s.wire(f["R"], P(24, y + 4)); s.label("~{CLR}", *P(24, y + 4), side="right")
+    s.text("Parallel (storage) register: D flip-flops side by side on a common clock and clear.\\n"
+           "74x273 is this with 8 bits; 374/574 add 3-state outputs, 377 a clock enable.", *P(10, 41))
+
+
+def serial_adder(s):
+    P = s.P; s.autoj = True
+    g1 = s.g("XOR2", "G1", 20, 10); s.tin(g1["A"], "A"); s.tin(g1["B"], "B"); s.tout(g1["Y"], "P")
+    g2 = s.g("XOR2", "G2", 34, 11); s.tin(g2["A"], "P"); s.tin(g2["B"], "C"); s.tout(g2["Y"], "S")
+    g3 = s.g("AND2", "G3", 20, 18); s.tin(g3["A"], "A"); s.tin(g3["B"], "B")
+    g4 = s.g("AND2", "G4", 20, 24); s.tin(g4["A"], "P"); s.tin(g4["B"], "C")
+    g5 = s.g("OR2", "G5", 30, 21)
+    s.wire(g3["Y"], P(25, 18), P(25, 20), g5["A"]); s.wire(g4["Y"], P(25, 24), P(25, 22), g5["B"])
+    f = s.g("DFF_R", "FF1", 42, 22)
+    s.wire(g5["Y"], f["D"]); s.tin(f["C"], "CLK"); s.tout(f["Q"], "C"); s.nc(*f["QN"])
+    s.wire(f["R"], P(42, 27)); s.label("~{CLR}", *P(42, 27), side="right")
+    s.text("Serial adder: one full adder (G1-G5) plus a flip-flop that keeps the carry C for the next clock.\\n"
+           "Feed A and B least significant bit first; S is valid before each rising edge of CLK.", *P(10, 32))
+
+
 U = 2.54
 FIGS = [(rel, w * U, h * U, title, fn) for rel, w, h, title, fn in [
     ("patterns/01_buffers_inverters/buffer_three_state.kicad_sch", 46, 30, "3-state buffers on a bus", buffer_three_state),
@@ -281,6 +337,10 @@ FIGS = [(rel, w * U, h * U, title, fn) for rel, w, h, title, fn in [
     ("patterns/11_error_detection_correction/parity_tree.kicad_sch", 54, 32, "Parity tree", parity_tree),
     ("patterns/12_memory_storage/ram_cell_array.kicad_sch", 64, 36, "RAM cell array (2 x 1)", ram_cell_array),
     ("patterns/18_carry_generators/carry_lookahead.kicad_sch", 50, 38, "Carry look-ahead", carry_lookahead),
+    ("patterns/06_encoders_decoders/decoder_tree.kicad_sch", 56, 38, "Decoder tree (3-to-8 from 2-to-4)", decoder_tree),
+    ("patterns/06_encoders_decoders/priority_encoder.kicad_sch", 46, 36, "Priority encoder (4-to-2)", priority_encoder),
+    ("patterns/09_registers/parallel_register.kicad_sch", 44, 45, "Parallel register", parallel_register),
+    ("patterns/10_arithmetic/serial_adder.kicad_sch", 56, 36, "Serial adder", serial_adder),
 ]]
 
 
@@ -364,6 +424,29 @@ def _ram(sim):
     return 6
 
 
+def _preg(sim):
+    q = lambda: sum(sim.get("Q%d" % i) << i for i in range(4))
+    d = lambda v: {"D%d" % i: (v >> i) & 1 for i in range(4)}
+    sim.apply({"CLK": 0, "~{CLR}": 0, **d(0)}); assert q() == 0; sim.apply({"~{CLR}": 1})
+    for v in (0b1010, 0b0111, 0b0001):
+        sim.apply(d(v)); sim.apply({"CLK": 1}); assert q() == v, (v, q())
+        sim.apply({"CLK": 0, **d(v ^ 0b1111)}); assert q() == v, (v, q())       # no clock edge, no change
+    sim.apply({"~{CLR}": 0}); assert q() == 0
+    return 7
+
+
+def _serial(sim):
+    n = 0
+    for a, b in ((11, 6), (15, 15), (0, 9)):
+        sim.apply({"CLK": 0, "~{CLR}": 0, "A": 0, "B": 0}); sim.apply({"~{CLR}": 1})
+        total = 0
+        for i in range(5):
+            sim.apply({"A": (a >> i) & 1, "B": (b >> i) & 1}); total |= sim.get("S") << i
+            sim.apply({"CLK": 1}); sim.apply({"CLK": 0})
+        assert total == a + b, (a, b, total); n += 1
+    return n
+
+
 SPECS = {
     "patterns/01_buffers_inverters/buffer_three_state.kicad_sch": _bus,
     "patterns/02_nand_and_gates/and_from_nand.kicad_sch": comb("AB", {"Y": lambda e: e["A"] & e["B"]}),
@@ -388,4 +471,11 @@ SPECS = {
     "patterns/18_carry_generators/carry_lookahead.kicad_sch": comb(["G0", "P0", "G1", "P1", "C0"], {
         "C1": lambda e: e["G0"] | e["P0"] & e["C0"],
         "C2": lambda e: e["G1"] | e["P1"] & e["G0"] | e["P1"] & e["P0"] & e["C0"]}),
+    "patterns/06_encoders_decoders/decoder_tree.kicad_sch": comb(["A0", "A1", "A2", "~{G}"], {
+        "~{Y%d}" % i: (lambda e, i=i: 0 if (e["~{G}"] == 0 and e["A0"] + 2 * e["A1"] + 4 * e["A2"] == i) else 1) for i in range(8)}),
+    "patterns/06_encoders_decoders/priority_encoder.kicad_sch": comb(["I0", "I1", "I2", "I3"], {
+        "Y1": lambda e: e["I3"] | e["I2"], "Y0": lambda e: e["I3"] | (e["I1"] & (1 - e["I2"])),
+        "V": lambda e: e["I0"] | e["I1"] | e["I2"] | e["I3"]}),
+    "patterns/09_registers/parallel_register.kicad_sch": _preg,
+    "patterns/10_arithmetic/serial_adder.kicad_sch": _serial,
 }

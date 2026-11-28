@@ -194,216 +194,6 @@
     		)
     		(embedded_fonts no)
     	)
-    (symbol "Device:Q_NPN"
-    		(pin_numbers
-    			(hide yes)
-    		)
-    		(pin_names
-    			(offset 0)
-    			(hide yes)
-    		)
-    		(exclude_from_sim no)
-    		(in_bom yes)
-    		(on_board yes)
-    		(in_pos_files yes)
-    		(duplicate_pin_numbers_are_jumpers no)
-    		(property "Reference" "Q"
-    			(at 5.08 1.27 0)
-    			(show_name no)
-    			(do_not_autoplace no)
-    			(effects
-    				(font
-    					(size 1.27 1.27)
-    				)
-    				(justify left)
-    			)
-    		)
-    		(property "Value" "Q_NPN"
-    			(at 5.08 -1.27 0)
-    			(show_name no)
-    			(do_not_autoplace no)
-    			(effects
-    				(font
-    					(size 1.27 1.27)
-    				)
-    				(justify left)
-    			)
-    		)
-    		(property "Footprint" ""
-    			(at 5.08 2.54 0)
-    			(show_name no)
-    			(do_not_autoplace no)
-    			(hide yes)
-    			(effects
-    				(font
-    					(size 1.27 1.27)
-    				)
-    			)
-    		)
-    		(property "Datasheet" ""
-    			(at 0 0 0)
-    			(show_name no)
-    			(do_not_autoplace no)
-    			(hide yes)
-    			(effects
-    				(font
-    					(size 1.27 1.27)
-    				)
-    			)
-    		)
-    		(property "Description" "NPN bipolar junction transistor"
-    			(at 0 0 0)
-    			(show_name no)
-    			(do_not_autoplace no)
-    			(hide yes)
-    			(effects
-    				(font
-    					(size 1.27 1.27)
-    				)
-    			)
-    		)
-    		(property "ki_keywords" "BJT"
-    			(at 0 0 0)
-    			(show_name no)
-    			(do_not_autoplace no)
-    			(hide yes)
-    			(effects
-    				(font
-    					(size 1.27 1.27)
-    				)
-    			)
-    		)
-    		(symbol "Q_NPN_0_1"
-    			(polyline
-    				(pts
-    					(xy -2.54 0) (xy 0.635 0)
-    				)
-    				(stroke
-    					(width 0)
-    					(type default)
-    				)
-    				(fill
-    					(type none)
-    				)
-    			)
-    			(polyline
-    				(pts
-    					(xy 0.635 1.905) (xy 0.635 -1.905)
-    				)
-    				(stroke
-    					(width 0.508)
-    					(type default)
-    				)
-    				(fill
-    					(type none)
-    				)
-    			)
-    			(polyline
-    				(pts
-    					(xy 0.635 0.635) (xy 2.54 2.54)
-    				)
-    				(stroke
-    					(width 0)
-    					(type default)
-    				)
-    				(fill
-    					(type none)
-    				)
-    			)
-    			(polyline
-    				(pts
-    					(xy 0.635 -0.635) (xy 2.54 -2.54)
-    				)
-    				(stroke
-    					(width 0)
-    					(type default)
-    				)
-    				(fill
-    					(type none)
-    				)
-    			)
-    			(circle
-    				(center 1.27 0)
-    				(radius 2.8194)
-    				(stroke
-    					(width 0.254)
-    					(type default)
-    				)
-    				(fill
-    					(type none)
-    				)
-    			)
-    			(polyline
-    				(pts
-    					(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
-    				)
-    				(stroke
-    					(width 0)
-    					(type default)
-    				)
-    				(fill
-    					(type outline)
-    				)
-    			)
-    		)
-    		(symbol "Q_NPN_1_1"
-    			(pin input line
-    				(at -5.08 0 0)
-    				(length 2.54)
-    				(name "B"
-    					(effects
-    						(font
-    							(size 1.27 1.27)
-    						)
-    					)
-    				)
-    				(number "B"
-    					(effects
-    						(font
-    							(size 1.27 1.27)
-    						)
-    					)
-    				)
-    			)
-    			(pin passive line
-    				(at 2.54 5.08 270)
-    				(length 2.54)
-    				(name "C"
-    					(effects
-    						(font
-    							(size 1.27 1.27)
-    						)
-    					)
-    				)
-    				(number "C"
-    					(effects
-    						(font
-    							(size 1.27 1.27)
-    						)
-    					)
-    				)
-    			)
-    			(pin passive line
-    				(at 2.54 -5.08 90)
-    				(length 2.54)
-    				(name "E"
-    					(effects
-    						(font
-    							(size 1.27 1.27)
-    						)
-    					)
-    				)
-    				(number "E"
-    					(effects
-    						(font
-    							(size 1.27 1.27)
-    						)
-    					)
-    				)
-    			)
-    		)
-    		(embedded_fonts no)
-    	)
     (symbol "Device:R"
     		(pin_numbers
     			(hide yes)
@@ -798,6 +588,33 @@
     		)
     		(embedded_fonts no)
     	)
+    (symbol "structures:Q_NPN"
+    		(pin_numbers (hide yes))
+    		(pin_names (offset 0) (hide yes))
+    		(exclude_from_sim no)
+    		(in_bom no)
+    		(on_board no)
+    		(in_pos_files no)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "Q" (at 5.08 1.27 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    		(property "Value" "Q_NPN" (at 0 -1.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    		(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    		(property "Description" "NPN transistor (structure diagrams only)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    		(symbol "Q_NPN_0_1"
+    			(polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy -1.27 2.032) (xy -1.27 -2.032)) (stroke (width 0.381) (type default)) (fill (type none)))
+    			(polyline (pts (xy -1.27 0.762) (xy 2.54 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy -1.27 -0.762) (xy 2.54 -2.54)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy 1.702 -2.149) (xy 0.895 -1.276) (xy 0.515 -2.091) (xy 1.702 -2.149)) (stroke (width 0) (type default)) (fill (type outline)))
+    		)
+    		(symbol "Q_NPN_1_1"
+    			(pin passive line (at -5.08 0 0) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "B" (effects (font (size 1.27 1.27)))))
+    			(pin passive line (at 2.54 5.08 270) (length 2.54) (name "C" (effects (font (size 1.27 1.27)))) (number "C" (effects (font (size 1.27 1.27)))))
+    			(pin passive line (at 2.54 -5.08 90) (length 2.54) (name "E" (effects (font (size 1.27 1.27)))) (number "E" (effects (font (size 1.27 1.27)))))
+    		)
+    		(embedded_fonts no)
+    	)
     (symbol "structures:Q_NPN_2E"
     		(pin_numbers (hide yes))
     		(pin_names (offset 0) (hide yes))
@@ -806,20 +623,19 @@
     		(on_board no)
     		(in_pos_files no)
     		(duplicate_pin_numbers_are_jumpers no)
-    		(property "Reference" "Q" (at 7.62 1.27 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
-    		(property "Value" "Q_NPN_2E" (at 7.62 -1.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+    		(property "Reference" "Q" (at 5.08 1.27 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    		(property "Value" "Q_NPN_2E" (at 0 -1.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
     		(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
     		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-    		(property "Description" "Multi-emitter NPN transistor (TTL input stage), two emitters" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    		(property "Description" "Multi-emitter NPN transistor (TTL input stage), two emitters (structure diagrams only)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
     		(symbol "Q_NPN_2E_0_1"
-    			(polyline (pts (xy -2.54 0) (xy 0.635 0)) (stroke (width 0) (type default)) (fill (type none)))
-    			(polyline (pts (xy 0.635 1.905) (xy 0.635 -3.175)) (stroke (width 0.508) (type default)) (fill (type none)))
-    			(polyline (pts (xy 0.635 0.635) (xy 2.54 2.54)) (stroke (width 0) (type default)) (fill (type none)))
-    			(polyline (pts (xy 0.635 -0.635) (xy 5.08 -5.08)) (stroke (width 0) (type default)) (fill (type none)))
-    			(polyline (pts (xy 0.635 -3.175) (xy 2.54 -5.08)) (stroke (width 0) (type default)) (fill (type none)))
-    			(polyline (pts (xy 3.81 -4.318) (xy 4.318 -3.81) (xy 4.826 -4.826) (xy 3.81 -4.318)) (stroke (width 0) (type default)) (fill (type outline)))
-    			(polyline (pts (xy 1.27 -4.318) (xy 1.778 -3.81) (xy 2.286 -4.826) (xy 1.27 -4.318)) (stroke (width 0) (type default)) (fill (type outline)))
-    			(circle (center 2.54 -1.905) (radius 4.6) (stroke (width 0.254) (type default)) (fill (type none)))
+    			(polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy -1.27 2.032) (xy -1.27 -3.81)) (stroke (width 0.381) (type default)) (fill (type none)))
+    			(polyline (pts (xy -1.27 0.762) (xy 2.54 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy -1.27 -0.762) (xy 5.08 -5.08)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy 3.683 -4.13) (xy 3.026 -3.139) (xy 2.52 -3.884) (xy 3.683 -4.13)) (stroke (width 0) (type default)) (fill (type outline)))
+    			(polyline (pts (xy -1.27 -2.794) (xy 2.54 -5.08)) (stroke (width 0) (type default)) (fill (type none)))
+    			(polyline (pts (xy 1.702 -4.577) (xy 0.99 -3.625) (xy 0.527 -4.397) (xy 1.702 -4.577)) (stroke (width 0) (type default)) (fill (type outline)))
     		)
     		(symbol "Q_NPN_2E_1_1"
     			(pin passive line (at -5.08 0 0) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "B" (effects (font (size 1.27 1.27)))))
@@ -891,7 +707,7 @@
   (wire (pts (xy 55.88 34.29) (xy 55.88 30.48)) (stroke (width 0) (type default)) (uuid "bbf8693e-d42a-52ea-b4ab-c86ce0f06de6"))
   (wire (pts (xy 55.88 41.91) (xy 55.88 45.72)) (stroke (width 0) (type default)) (uuid "c9971b62-ac90-53f7-91c9-3c9f144a7708"))
   (junction (at 55.88 30.48) (diameter 0) (color 0 0 0 0) (uuid "a5ff91f3-68c6-53bb-904a-fa662f1cdd9b"))
-  (symbol (lib_id "Device:Q_NPN") (at 73.66 58.42 0) (unit 1)
+  (symbol (lib_id "structures:Q_NPN") (at 73.66 58.42 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "42f5d892-0c93-50ab-967c-5cf0d22f1672")
     (property "Reference" "Q2" (at 78.74 56.5 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -937,7 +753,7 @@
   (junction (at 76.2 68.58) (diameter 0) (color 0 0 0 0) (uuid "dca8f6de-3a10-5f60-b73d-567316935367"))
   (wire (pts (xy 76.2 77.47) (xy 76.2 83.82)) (stroke (width 0) (type default)) (uuid "ba4b126a-c7c1-5fab-92bc-0bed514283da"))
   (junction (at 76.2 83.82) (diameter 0) (color 0 0 0 0) (uuid "b55857e2-308e-5273-abb7-3291d7e79adc"))
-  (symbol (lib_id "Device:Q_NPN") (at 93.98 45.72 0) (unit 1)
+  (symbol (lib_id "structures:Q_NPN") (at 93.98 45.72 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "83e51740-72fd-519c-931c-3b9c4c5b8a69")
     (property "Reference" "Q3" (at 99.06 43.8 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -976,7 +792,7 @@
     (instances (project "nand_gate" (path "/ed635859-2ebf-5c11-afef-ea77e91a6930" (reference "D1") (unit 1))))
   )
   (wire (pts (xy 96.52 50.8) (xy 96.52 52.07)) (stroke (width 0) (type default)) (uuid "eab93510-72ea-59cf-a0e0-fa4999b9195e"))
-  (symbol (lib_id "Device:Q_NPN") (at 93.98 68.58 0) (unit 1)
+  (symbol (lib_id "structures:Q_NPN") (at 93.98 68.58 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "88e2774f-eb60-511c-b0d9-6e02097effec")
     (property "Reference" "Q4" (at 99.06 66.7 0) (effects (font (size 1.27 1.27)) (justify left)))

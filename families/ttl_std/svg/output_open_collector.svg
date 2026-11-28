@@ -34,37 +34,32 @@ L58.4200 68.5800
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 53.3400,58.4200
-56.5150,58.4200
+54.6100,58.4200
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 56.5150,56.5150
-56.5150,60.3250
+d="M 54.6100,56.3880
+54.6100,60.4520
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 56.5150,57.7850
+d="M 54.6100,57.6580
 58.4200,55.8800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 56.5150,59.0550
+d="M 54.6100,59.1820
 58.4200,60.9600
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="57.1500" cy="58.4200" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 57.1500,60.1980
-57.6580,59.6900
-58.1660,60.7060
+d="M 57.5820,60.5690
+56.7750,59.6960
+56.3950,60.5110
 Z" /> 
 </g>
 <g style="fill:none; 

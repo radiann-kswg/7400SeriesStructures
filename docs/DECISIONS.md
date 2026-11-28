@@ -17,6 +17,7 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 | D11 | 図は「描いたつもりの回路」と「KiCAD が解釈した回路」が一致することを機械的に確かめる。ゲートレベルの図はネットリストを論理シミュレートして真理値表・クロック列と照合し、トランジスタレベルの図は端子の接続を期待値と照合する（`scripts/verify_logic.py`。2026-11-23） |
 | D12 | ゲート・バッファ・フリップフロップの箱のシンボルは `scripts/gen_lib.py` で生成する（ピンを 2.54 mm 格子に載せるため）。手描きのトランジスタ系シンボルはそのまま保持する（2026-11-23） |
 | D13 | `parts/` は、Collection でピン仕様を照合済みの型番から順に追加する。専用図は固有の構造を持つ型番だけに描き、それ以外は `patterns/` の図へリンクする。資料に内部の論理図が無い型番は、無いと明記して推測で埋めない（2026-11-23） |
+| D14 | `lib/structures.kicad_sym` のトランジスタ記号（Q_NPN / Q_PNP / Q_NPN_2E / Q_NPN_Schottky / Q_NPN_2E_Schottky）は `scripts/gen_lib.py` で一から生成する。以前の手描き版は KiCAD の Device:Q_NPN の座標を流用しており、改変版をライブラリとして配布すると CC-BY-SA 4.0 の例外が及ばないため描き直した。図の中の NPN / PNP も KiCAD の記号から自作の記号へ切り替えた（MOSFET・抵抗・ダイオード・電源記号は KiCAD 標準のまま。設計物に使う分には例外の範囲内）（2026-11-28） |
 
 パイロット（2026-10-08）: `families/ttl_std/` 4 図、`families/cmos_hc/` 2 図、`patterns/05_flipflops_latches/` 3 図、`parts/74x00.md`。標準 TTL の抵抗値は TI SDLS029C p.4 で照合済み。
 
@@ -26,9 +27,12 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 
 第 4 バッチ（2026-11-28）: `families/cmos_hc/` に 74HC04 のバッファ付きインバータ、`families/cmos_hcu/` に 74HCU04、`families/cmos_hct/` に HC と HCT の 1 段目の比較を追加。段構成は Toshiba TC74HC Series データブック（1986）、HCT の寸法比は TI SCLA011（文字層のみで確認、図は未目視）、HCU の利得と応用は Nexperia 74HCU04 Rev. 10。全 35 図が `scripts/verify_logic.py` で 0 failure。
 
+第 5 バッチ（2026-11-28）: トランジスタ記号を自作に置き換え（D14）。`families/ttl_h/`（74H00、TI The TTL Data Book 第 2 版 1981）、`families/ttl_als/`（74ALS00、NSC AN-476。74AS は文章のみ）、`families/cmos_hc/` のトランスミッションゲート（TC74HC4066 の等価回路）を追加。全 38 図が `scripts/verify_logic.py` で 0 failure。続けて `patterns/` の「図なし」だった 4 項目（デコーダのツリー構成、プライオリティエンコーダ、パラレルレジスタ、直列加算）に図を追加。デコーダのツリー構成のために 2 → 4 デコーダの箱 `DEC24` を `lib/` と `verify_logic.py` のシミュレータに追加。全 42 図で 0 failure。
+
 未着手・保留:
 
 - 型番専用の図（`parts/` 配下の `.kicad_sch`）はまだ無い。74x23・74x182・74x93・74x595 は対応する `patterns/` の図で代用している。データシートの論理図に忠実な専用図（74HC74 のトランスミッションゲート構成、74HC377 のクロックゲート、74x182 の AND-OR-INVERT 網など）を足すときは、`export_svg.py` / `verify_logic.py` の走査対象に `parts/` を加える。
 - 読み取り信頼度が 85〜88% の項目（74x23 のエキスパンダ接続先、74x82 / 74x182 / 74x381 / 74x385 の積項、74x189 / 74x227 のブロック）は、各 `parts/*.md` の「一次資料で確認したこと」に範囲を書いてある。細部を本文に足す前に再読する。
-- `families/` の残り: ttl_h / ttl_als / ttl_as / ttl_f、cmos_ahc / act、bicmos_abt。
+- `patterns/` の「図なし」の残り: TTL の NOR の作り方（03。トランジスタレベルなので一次資料が要る）、相補出力素子（04。遅延の揃え方が要点で論理図では表せない）、FIFO（12。図が大きくなる）。
+- `families/` の残り: ttl_f、cmos_ahc / act、bicmos_abt（手元のデータシートにトランジスタレベルの図が無い）。74AS00 の図（NSC AN-476 Figure 5）は読み取り信頼度が 85% 未満なので保留。
 - TI SCLA011 の Figure 6（HC / HCT の入力段の寸法）は PDF を入手して目視で再確認する。

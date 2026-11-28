@@ -2,8 +2,10 @@
 """Regenerate lib/structures.kicad_sym.
 
 The hand-drawn symbols in KEEP are carried over verbatim from the existing file.
-Everything else (gates, buffers, flip-flop boxes) is generated here, so that pin
-positions stay on the 2.54 mm grid that scripts/gen_sch.py relies on. Only symbols that
+Everything else (bipolar transistors, gates, buffers, flip-flop boxes) is generated here.
+The transistors are drawn from scratch (no circle, own geometry) so that nothing in this
+library is derived from KiCad's own symbol libraries (CC-BY-SA 4.0). Generating them also keeps
+the pins on the 2.54 mm grid that scripts/gen_sch.py relies on. Only symbols that
 some figure uses are generated: add to the lists in main() when a new figure needs one.
 
 Usage: python scripts/gen_lib.py      then  python scripts/gen_sch.py
@@ -13,7 +15,7 @@ import math, os
 from gen_sch import ROOT, extract
 
 LIB = os.path.join(ROOT, "lib", "structures.kicad_sym")
-KEEP = ["NAND2", "NOT", "Q_NPN_2E", "Q_NPN_Schottky"]
+KEEP = ["NAND2", "NOT"]
 FONT = "(effects (font (size 1.27 1.27)))"
 STROKE = "(stroke (width 0.254) (type default)) (fill (type none))"
 
@@ -106,6 +108,46 @@ def box(name, desc, pins):
                   show_names=True)
 
 
+def arrow(a, b, frac=0.78, length=1.1, width=0.9):
+    """Filled emitter arrow on segment a->b, pointing towards b."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy); ux, uy = dx / n, dy / n
+    tip = (a[0] + dx * frac, a[1] + dy * frac)
+    base = (tip[0] - ux * length, tip[1] - uy * length)
+    l = (base[0] - uy * width / 2, base[1] + ux * width / 2)
+    r = (base[0] + uy * width / 2, base[1] - ux * width / 2)
+    return "(polyline (pts %s) (stroke (width 0) (type default)) (fill (type outline)))" % " ".join(
+        "(xy %s %s)" % (f(x), f(y)) for x, y in (tip, l, r, tip))
+
+
+def npn(name, desc, emitters, schottky, pnp=False):
+    """NPN drawn for this repository. Pins: B (-5.08, 0), C (2.54, 5.08), E (2.54, -5.08)
+    or E1 (5.08, -7.62) / E2 (2.54, -7.62) for two emitters, as the figures expect."""
+    xb, top = -1.27, 2.032
+    bot = -2.032 if emitters == 1 else -3.81
+    thin = lambda *p: "(polyline (pts %s) (stroke (width 0) (type default)) (fill (type none)))" % " ".join(
+        "(xy %s %s)" % (f(x), f(y)) for x, y in p)
+    if schottky:   # clamp hooks on the base bar
+        bar = (xb + 0.635, top), (xb, top), (xb, bot), (xb - 0.635, bot)
+    else:
+        bar = (xb, top), (xb, bot)
+    g = [thin((-2.54, 0), (xb, 0)),
+         "(polyline (pts %s) (stroke (width 0.381) (type default)) (fill (type none)))" % " ".join(
+             "(xy %s %s)" % (f(x), f(y)) for x, y in bar),
+         thin((xb, 0.762), (2.54, 2.54))]
+    pins = [pin("passive", "line", -5.08, 0, 0, 2.54, "B", "B"), pin("passive", "line", 2.54, 5.08, 270, 2.54, "C", "C")]
+    if emitters == 1:
+        a, b = (xb, -0.762), (2.54, -2.54)
+        g += [thin(a, b), arrow(b, a, frac=0.62) if pnp else arrow(a, b)]
+        pins.append(pin("passive", "line", 2.54, -5.08, 90, 2.54, "E", "E"))
+    else:
+        for (a, b), (x, nm) in ((((xb, -0.762), (5.08, -5.08)), (5.08, "E1")),
+                                (((xb, -2.794), (2.54, -5.08)), (2.54, "E2"))):
+            g += [thin(a, b), arrow(a, b)]
+            pins.append(pin("passive", "line", x, -7.62, 90, 2.54, nm, nm))
+    return symbol(name, "Q", desc + " (structure diagrams only)", g, pins, ref_at=(5.08, 1.27))
+
+
 L = lambda shape, y, name: pin("input", shape, -7.62, y, 0, 2.54, name, name)
 R = lambda shape, y, name, num=None: pin("output", shape, 7.62, y, 180, 2.54, name, num or name)
 CLR = pin("input", "inverted", 0, -7.62, 90, 2.54, "R", "R")
@@ -114,13 +156,11 @@ CLR = pin("input", "inverted", 0, -7.62, 90, 2.54, "R", "R")
 def main():
     old = open(LIB, encoding="utf-8").read()
     syms = [extract(old, n) for n in KEEP]
-    q2e = extract(old, "Q_NPN_2E")
-    bar = "(polyline (pts (xy 0.635 1.905) (xy 0.635 -3.175)) (stroke (width 0.508)"
-    assert bar in q2e
-    syms.append(q2e.replace("Q_NPN_2E", "Q_NPN_2E_Schottky")
-                .replace(bar, "(polyline (pts (xy 1.27 1.905) (xy 0.635 1.905) (xy 0.635 -3.175) (xy 0 -3.175)) (stroke (width 0.508)")
-                .replace("Multi-emitter NPN transistor (TTL input stage), two emitters",
-                         "Schottky-clamped multi-emitter NPN transistor (74S input stage), two emitters"))
+    syms += [npn("Q_NPN", "NPN transistor", 1, False),
+             npn("Q_PNP", "PNP transistor", 1, False, pnp=True),
+             npn("Q_NPN_2E", "Multi-emitter NPN transistor (TTL input stage), two emitters", 2, False),
+             npn("Q_NPN_Schottky", "Schottky-clamped NPN transistor", 1, True),
+             npn("Q_NPN_2E_Schottky", "Schottky-clamped multi-emitter NPN transistor (74S input stage), two emitters", 2, True)]
     for kind, ns in (("AND", (2, 3)), ("NAND", (3,)), ("OR", (2, 3)), ("NOR", (2, 4)), ("XOR", (2,))):
         syms += [gate(kind, n) for n in ns]
     syms += [tri("TRI", "high"), tri("TRI_N", "low"),
@@ -130,7 +170,10 @@ def main():
                  [L("line", 2.54, "D"), L("clock", -2.54, "C"), R("line", 2.54, "Q"), R("inverted", -2.54, "~{Q}", "QN"), CLR]),
              box("TFF", "Toggle flip-flop (J=K=H), falling-edge clock, active-low asynchronous clear",
                  [L("inverted_clock", 0, "C"), R("line", 0, "Q"), CLR]),
-             box("DLATCH", "Transparent D latch", [L("line", 2.54, "D"), L("line", -2.54, "EN"), R("line", 2.54, "Q")])]
+             box("DLATCH", "Transparent D latch", [L("line", 2.54, "D"), L("line", -2.54, "EN"), R("line", 2.54, "Q")]),
+             box("DEC24", "2-to-4 line decoder, active-low enable and outputs",
+                 [L("line", 3.81, "A"), L("line", 1.27, "B"), pin("input", "inverted", -7.62, -3.81, 0, 2.54, "~{G}", "G")]
+                 + [R("inverted", y, "~{Y%d}" % i, "Y%d" % i) for i, y in enumerate((3.81, 1.27, -1.27, -3.81))])]
     head = '(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "7400SeriesStructures")\n\t(generator_version "0.1")\n'
     body = "\n".join(("\t" + s if not s.startswith("\t") else s) for s in syms)
     with open(LIB, "w", encoding="utf-8", newline="\n") as fh:

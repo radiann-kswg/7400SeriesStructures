@@ -155,7 +155,7 @@ class Sch:
     def g(self, kind, ref, ux, uy):
         """Place a structures:<kind> gate / buffer / flip-flop box centred on unit coordinates."""
         x, y = self.P(ux, uy)
-        if kind in ("DFF", "DFF_R", "TFF", "DLATCH"): ra = (x - 5.08, y - 6.35)
+        if kind in ("DFF", "DFF_R", "TFF", "DLATCH", "DEC24"): ra = (x - 5.08, y - 6.35)
         elif kind in ("TRI", "TRI_N"): ra = (x - 2.54, y + 4.45)
         elif kind == "NOT": ra = (x - 2.54, y - 3.3)
         else: ra = (x - 2.54, y - (6.35 if kind[-1] == "4" else 5.08))
@@ -232,7 +232,7 @@ def ttl_nand(s, three_state=False):
     r1 = s.sym("Device:R", "R1", "4k", 55.88, 38.1, ref_at=(57.8, 36.8), val_at=(57.8, 39.4))
     s.wire(r1["1"], (55.88, VCC_Y)); s.wire(r1["2"], q1["B"]); s.junction(55.88, VCC_Y)
     # Q2 phase splitter
-    q2 = s.sym("Device:Q_NPN", "Q2", "", 73.66, 58.42, ref_at=(78.74, 56.5), val_at=None)
+    q2 = s.sym("structures:Q_NPN", "Q2", "", 73.66, 58.42, ref_at=(78.74, 56.5), val_at=None)
     s.wire(q1["C"], (60.96, 58.42), q2["B"])
     r2_ = s.sym("Device:R", "R2", "1.6k", 76.2, 45.72, ref_at=(78.1, 44.4), val_at=(78.1, 47.0))
     s.wire(r2_["1"], (76.2, VCC_Y)); s.junction(76.2, VCC_Y)
@@ -241,14 +241,14 @@ def ttl_nand(s, three_state=False):
     s.wire(q2["E"], (76.2, 68.58), r3["1"]); s.junction(76.2, 68.58)
     s.wire(r3["2"], (76.2, GND_Y)); s.junction(76.2, GND_Y)
     # Q3 upper output transistor + R4 + D1
-    q3 = s.sym("Device:Q_NPN", "Q3", "", 93.98, 45.72, ref_at=(99.06, 43.8), val_at=None)
+    q3 = s.sym("structures:Q_NPN", "Q3", "", 93.98, 45.72, ref_at=(99.06, 43.8), val_at=None)
     s.wire((76.2, 50.8), (83.82, 50.8), (83.82, 45.72), q3["B"])
     r4 = s.sym("Device:R", "R4", "130", 96.52, 35.56, ref_at=(98.4, 34.3), val_at=(98.4, 36.8))
     s.wire(r4["2"], q3["C"])
     d1 = s.sym("Device:D", "D1", "", 96.52, 55.88, rot=90, ref_at=(98.4, 54.6), val_at=(98.4, 57.2))
     s.wire(q3["E"], d1["A"])
     # Q4 lower output transistor, output node
-    q4 = s.sym("Device:Q_NPN", "Q4", "", 93.98, 68.58, ref_at=(99.06, 66.7), val_at=None)
+    q4 = s.sym("structures:Q_NPN", "Q4", "", 93.98, 68.58, ref_at=(99.06, 66.7), val_at=None)
     s.wire(d1["K"], q4["C"]); s.junction(96.52, 63.5)
     s.wire((96.52, 63.5), (106.68, 63.5)); s.label("Y", 106.68, 63.5, side="right")
     s.wire((76.2, 68.58), q4["B"])
@@ -270,13 +270,13 @@ def ttl_nand(s, three_state=False):
         s.text("Standard TTL 2-input NAND, one gate of 74x00 (simplified).\\nQ1 multi-emitter input, Q2 phase splitter, Q3/D1/Q4 totem-pole output. Values are typical.", 25.4, 95.25)
 
 def ttl_totem_pole(s):
-    q3 = s.sym("Device:Q_NPN", "Q3", "", 55.88, 40.64, ref_at=(60.96, 38.7))
+    q3 = s.sym("structures:Q_NPN", "Q3", "", 55.88, 40.64, ref_at=(60.96, 38.7))
     r4 = s.sym("Device:R", "R4", "130", 58.42, 30.48, ref_at=(60.3, 29.2), val_at=(60.3, 31.8))
     vcc = s.sym("power:VCC", "#PWR01", "VCC", 58.42, 25.4)
     s.wire(vcc["1"], r4["1"]); s.wire(r4["2"], q3["C"])
     d1 = s.sym("Device:D", "D1", "", 58.42, 50.8, rot=90, ref_at=(60.3, 49.5), val_at=(60.3, 52.1))
     s.wire(q3["E"], d1["A"])
-    q4 = s.sym("Device:Q_NPN", "Q4", "", 55.88, 63.5, ref_at=(60.96, 61.6))
+    q4 = s.sym("structures:Q_NPN", "Q4", "", 55.88, 63.5, ref_at=(60.96, 61.6))
     s.wire(d1["K"], q4["C"]); s.junction(58.42, 58.42)
     s.wire((58.42, 58.42), (71.12, 58.42)); s.label("Y", 71.12, 58.42, side="right")
     gnd = s.sym("power:GND", "#PWR02", "GND", 58.42, 73.66)
@@ -286,7 +286,7 @@ def ttl_totem_pole(s):
     s.text("Totem-pole output: Q3 sources (via D1), Q4 sinks. D1 keeps Q3 off while Q4 is on.", 25.4, 83.82)
 
 def ttl_open_collector(s):
-    q4 = s.sym("Device:Q_NPN", "Q4", "", 55.88, 58.42, ref_at=(60.96, 56.5))
+    q4 = s.sym("structures:Q_NPN", "Q4", "", 55.88, 58.42, ref_at=(60.96, 56.5))
     s.wire((38.1, 58.42), q4["B"]); s.label("from phase splitter", 38.1, 58.42)
     gnd = s.sym("power:GND", "#PWR02", "GND", 58.42, 68.58)
     s.wire(q4["E"], gnd["1"])

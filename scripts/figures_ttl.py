@@ -46,7 +46,7 @@ def ls_nand(s):
     q2 = _Q(s, SQ, "Q2", 81.28, 43.18)
     w((66.04, 43.18), (73.66, 43.18)); w((73.66, 43.18), q2["B"])
     w((73.66, 43.18), (73.66, 53.34)); w((73.66, 53.34), (73.66, 68.58))
-    q3 = _Q(s, "Device:Q_NPN", "Q3", 109.22, 48.26)
+    q3 = _Q(s, "structures:Q_NPN", "Q3", 109.22, 48.26)
     w(q2["E"], (93.98, 48.26)); w((93.98, 48.26), q3["B"])
     r3 = _R(s, "R3", "120", 111.76, 33.02)
     w(r3["1"], (111.76, VCC)); w(r3["2"], (111.76, 38.1)); w((111.76, 38.1), q3["C"]); w(q2["C"], (111.76, 38.1))
@@ -85,7 +85,7 @@ def s_nand(s):
     q2 = _Q(s, SQ, "Q2", 73.66, 58.42); w(q1["C"], (60.96, 58.42), q2["B"])
     r2 = _R(s, "R2", "900", 76.2, 38.1); w(r2["1"], (76.2, VCC)); w(r2["2"], (76.2, 48.26)); w((76.2, 48.26), q2["C"])
     q3 = _Q(s, SQ, "Q3", 88.9, 48.26); w((76.2, 48.26), q3["B"])
-    q4 = _Q(s, "Device:Q_NPN", "Q4", 104.14, 53.34); w(q3["E"], (96.52, 53.34)); w((96.52, 53.34), q4["B"])
+    q4 = _Q(s, "structures:Q_NPN", "Q4", 104.14, 53.34); w(q3["E"], (96.52, 53.34)); w((96.52, 53.34), q4["B"])
     r4 = _R(s, "R4", "3.5k", 96.52, 60.96); w((96.52, 53.34), r4["1"])
     g2 = s.sym("power:GND", "#PWR03", "GND", 96.52, 66.04); w(r4["2"], g2["1"])
     r3 = _R(s, "R3", "50", 106.68, 35.56)
@@ -107,7 +107,7 @@ def s_nand(s):
 def ls_input_pnp(s):
     s.autoj = True
     w = s.wire
-    q1 = s.sym("Device:Q_PNP", "Q1", "", 45.72, 50.8, mirror="x", ref_at=(50.8, 49.53))
+    q1 = s.sym("structures:Q_PNP", "Q1", "", 45.72, 50.8, mirror="x", ref_at=(50.8, 49.53))
     s.label("IN", 25.4, 50.8); w((25.4, 50.8), (33.02, 50.8)); w((33.02, 50.8), q1["B"])
     r1 = _R(s, "R1", "9k", 48.26, 35.56)
     vcc = s.sym("power:VCC", "#PWR01", "VCC", 48.26, 27.94); w(vcc["1"], r1["1"])
@@ -133,9 +133,9 @@ def std_schmitt(s):
     # input node, emitter-coupled pair Q1/Q2 with common emitter resistor R3
     r1 = _R(s, "R1", "6k", 45.72, 40.64); w(r1["1"], (45.72, VCC)); w(r1["2"], (45.72, 66.04))
     w(d1["A"], (45.72, 66.04))
-    q1 = _Q(s, "Device:Q_NPN", "Q1", 53.34, 66.04); w((45.72, 66.04), q1["B"])
+    q1 = _Q(s, "structures:Q_NPN", "Q1", 53.34, 66.04); w((45.72, 66.04), q1["B"])
     r2 = _R(s, "R2", "", 55.88, 45.72); w(r2["1"], (55.88, VCC)); w(r2["2"], (55.88, 55.88)); w((55.88, 55.88), q1["C"])
-    q2 = _Q(s, "Device:Q_NPN", "Q2", 66.04, 55.88); w((55.88, 55.88), q2["B"])
+    q2 = _Q(s, "structures:Q_NPN", "Q2", 66.04, 55.88); w((55.88, 55.88), q2["B"])
     w(q1["E"], (55.88, 76.2)); w((55.88, 76.2), (68.58, 76.2)); w(q2["E"], (68.58, 76.2))
     r3 = _R(s, "R3", "", 68.58, 83.82); w((68.58, 76.2), r3["1"]); w(r3["2"], (68.58, GND))
     r4 = _R(s, "R4", "", 68.58, 38.1); w(r4["1"], (68.58, VCC)); w(r4["2"], (68.58, 45.72)); w((68.58, 45.72), q2["C"])
@@ -144,13 +144,13 @@ def std_schmitt(s):
     w((68.58, 45.72), d3["A"]); w(d3["K"], (83.82, 45.72))
     r5 = _R(s, "R5", "", 83.82, 83.82)
     w((83.82, 45.72), (83.82, 55.88)); w((83.82, 55.88), r5["1"]); w(r5["2"], (83.82, GND))
-    q3 = _Q(s, "Device:Q_NPN", "Q3", 93.98, 55.88); w((83.82, 55.88), q3["B"])
+    q3 = _Q(s, "structures:Q_NPN", "Q3", 93.98, 55.88); w((83.82, 55.88), q3["B"])
     r6 = _R(s, "R6", "", 96.52, 38.1); w(r6["1"], (96.52, VCC)); w(r6["2"], (96.52, 45.72)); w((96.52, 45.72), q3["C"])
     # totem-pole output Q4 / D4 / Q5
-    q4 = _Q(s, "Device:Q_NPN", "Q4", 109.22, 45.72); w((96.52, 45.72), q4["B"])
+    q4 = _Q(s, "structures:Q_NPN", "Q4", 109.22, 45.72); w((96.52, 45.72), q4["B"])
     r7 = _R(s, "R7", "100", 111.76, 33.02); w(r7["1"], (111.76, VCC)); w(r7["2"], q4["C"])
     d4 = s.sym("Device:D", "D4", "", 111.76, 58.42, rot=90, ref_at=(113.67, 57.15)); w(q4["E"], d4["A"])
-    q5 = _Q(s, "Device:Q_NPN", "Q5", 109.22, 71.12)
+    q5 = _Q(s, "structures:Q_NPN", "Q5", 109.22, 71.12)
     w(d4["K"], q5["C"]); w(q5["C"], (121.92, 66.04)); s.label("Y", 121.92, 66.04, side="right")
     w(q3["E"], (96.52, 71.12)); w((96.52, 71.12), q5["B"])
     r8 = _R(s, "R8", "", 96.52, 83.82); w((96.52, 71.12), r8["1"]); w(r8["2"], (96.52, GND))
@@ -194,7 +194,7 @@ def ls_schmitt(s):
     w(r8["2"], (106.68, 45.72)); w((106.68, 45.72), (106.68, 55.88)); w((106.68, 55.88), (106.68, 63.5)); w((106.68, 63.5), q5["C"])
     # Darlington pull-up Q6/Q9, speed-up diodes D3/D4, R9 to the output
     q6 = _Q(s, SQ, "Q6", 116.84, 45.72); w((106.68, 45.72), q6["B"])
-    q9 = _Q(s, "Device:Q_NPN", "Q9", 129.54, 55.88)
+    q9 = _Q(s, "structures:Q_NPN", "Q9", 129.54, 55.88)
     w(q6["E"], (119.38, 55.88)); w((119.38, 55.88), q9["B"])
     r10 = _R(s, "R10", "", 132.08, 36.83); w(r10["1"], (132.08, VCC)); w(q6["C"], r10["2"]); w(r10["2"], q9["C"])
     d3 = s.sym(SD, "D3", "", 113.03, 55.88, ref_at=(111.76, 53.34)); w((106.68, 55.88), d3["K"]); w(d3["A"], (119.38, 55.88))
@@ -302,6 +302,133 @@ def hct_input_stage(s):
            "TTL high (2.4 V) leaves P2 partly on -> extra supply current.", 25.4, 96.52)
 
 
+def h_nand(s):
+    # one gate of SN74H00 (TI The TTL Data Book, 2nd ed. 1981, p.6-3 "'H00 ... circuits")
+    s.autoj = True
+    w = s.wire
+    VCC, GND = 27.94, 101.6
+    q1 = s.sym("structures:Q_NPN_2E", "Q1", "", 55.88, 50.8, rot=270, ref_at=(49.53, 44.45))
+    upper, lower = q1["E2"], q1["E1"]
+    s.label("A", 25.4, upper[1]); w((25.4, upper[1]), (27.94, upper[1])); w((27.94, upper[1]), upper)
+    s.label("B", 30.48, lower[1]); w((30.48, lower[1]), (33.02, lower[1])); w((33.02, lower[1]), lower)
+    for x, y, ref in ((27.94, upper[1], "D1"), (33.02, lower[1], "D2")):
+        d = s.sym("Device:D", ref, "", x, 71.12, rot=270, ref_at=((x - 5.6) if ref == "D1" else (x + 1.9), 69.85))
+        w((x, y), d["K"]); w(d["A"], (x, GND))
+    r1 = _R(s, "R1", "2.8k", 55.88, 38.1); w(r1["1"], (55.88, VCC)); w(r1["2"], q1["B"])
+    q2 = _Q(s, "structures:Q_NPN", "Q2", 73.66, 58.42); w(q1["C"], (60.96, 58.42), q2["B"])
+    r2 = _R(s, "R2", "760", 76.2, 38.1); w(r2["1"], (76.2, VCC)); w(r2["2"], (76.2, 48.26)); w((76.2, 48.26), q2["C"])
+    q3 = _Q(s, "structures:Q_NPN", "Q3", 88.9, 48.26); w((76.2, 48.26), q3["B"])
+    q4 = _Q(s, "structures:Q_NPN", "Q4", 104.14, 53.34); w(q3["E"], (96.52, 53.34)); w((96.52, 53.34), q4["B"])
+    r4 = _R(s, "R4", "4k", 96.52, 60.96); w((96.52, 53.34), r4["1"]); w(r4["2"], (96.52, GND))
+    r3 = _R(s, "R3", "58", 106.68, 35.56)
+    w(r3["1"], (106.68, VCC)); w(r3["2"], (106.68, 43.18)); w((106.68, 43.18), q4["C"]); w(q3["C"], (106.68, 43.18))
+    q5 = _Q(s, "structures:Q_NPN", "Q5", 104.14, 78.74)
+    w(q4["E"], (106.68, 66.04)); w((106.68, 66.04), q5["C"]); w(q5["E"], (106.68, GND))
+    w((106.68, 66.04), (116.84, 66.04)); s.label("Y", 116.84, 66.04, side="right")
+    w(q2["E"], (76.2, 78.74)); w((76.2, 78.74), (81.28, 78.74)); w((81.28, 78.74), q5["B"])
+    r5 = _R(s, "R5", "470", 81.28, 86.36); w((81.28, 78.74), r5["1"]); w(r5["2"], (81.28, GND))
+    _rails(s, VCC, GND, 106.68)
+    s.text("74H 2-input NAND, one gate of 74H00. Values are nominal.\\n"
+           "Standard-TTL skeleton with smaller resistors, Darlington\\n"
+           "pull-up Q3/Q4 (no level-shift diode), pull-down Q5.", 25.4, 116.84)
+
+
+def als_nand(s):
+    # one gate of DM74ALS00 (National Semiconductor AN-476 "Guide to ALS and AS", Figure 4)
+    s.autoj = True
+    w = lambda *pts: s.wire(*[(round(a, 2), round(b, 2)) for a, b in pts])
+    VCC, GND = 27.94, 124.46
+    gnd = [0]
+    def G(x, y):
+        gnd[0] += 1
+        return s.sym("power:GND", "#PWR%02d" % (gnd[0] + 2), "GND", x, y)
+    # PNP inputs with clamp transistors (base and emitter to GND)
+    for name, y, q, d in (("A", 86.36, "Q1A", "D1A"), ("B", 106.68, "Q1B", "D1B")):
+        s.label(name, 25.4, y); w((25.4, y), (33.02, y))
+        qp = s.sym("structures:Q_PNP", q, "", 45.72, y, mirror="x", ref_at=(36.83, y - 3.81))
+        w((33.02, y), qp["B"])
+        dc = s.sym("structures:Q_NPN_Schottky", d, "", 30.48, y + 7.62, ref_at=(35.56, y + 8.89))
+        w((33.02, y), dc["C"])
+        w(dc["B"], (25.4, y + 12.7)); w((25.4, y + 12.7), dc["E"])
+        if name == "A":
+            w((33.02, y + 12.7), G(33.02, y + 15.24)["1"])
+            w(qp["E"], (48.26, 76.2))
+        else:
+            w(dc["E"], (33.02, GND))
+            w(qp["E"], (50.8, y - 5.08)); w((50.8, y - 5.08), (50.8, 76.2))
+        w(qp["C"], G(48.26, y + 10.16)["1"])
+    r1 = _R(s, "R1", "", 53.34, 40.64); w(r1["1"], (53.34, VCC)); w(r1["2"], (53.34, 76.2))
+    w((48.26, 76.2), (50.8, 76.2)); w((50.8, 76.2), (53.34, 76.2))
+    q2 = _Q(s, "structures:Q_NPN", "Q2", 63.5, 76.2); w((53.34, 76.2), q2["B"])
+    r2 = _R(s, "R2", "", 66.04, 40.64); w(r2["1"], (66.04, VCC))
+    w(r2["2"], (66.04, 63.5)); w((66.04, 63.5), q2["C"])
+    # Q3 phase splitter, speed-up diodes D2A / D2B back to the inputs
+    q3 = _Q(s, "structures:Q_NPN", "Q3", 73.66, 88.9)
+    w(q2["E"], (66.04, 88.9)); w((66.04, 88.9), q3["B"]); w((66.04, 88.9), (66.04, 93.98)); w((66.04, 93.98), (66.04, 99.06))
+    for name, y, ref in (("A", 93.98, "D2A"), ("B", 99.06, "D2B")):
+        d = s.sym("Device:D_Schottky", ref, "", 60.96, y, ref_at=(59.69, y - 2.54))
+        w(d["A"], (66.04, y)); w((54.61, y), d["K"]); s.label(name, 54.61, y)
+    r3 = _R(s, "R3", "", 76.2, 40.64); w(r3["1"], (76.2, VCC))
+    w(r3["2"], (76.2, 50.8)); w((76.2, 50.8), (76.2, 58.42)); w((76.2, 58.42), (76.2, 73.66)); w((76.2, 73.66), q3["C"])
+    # Darlington pull-up Q6 / Q7 with R4 / R5
+    q6 = _Q(s, "structures:Q_NPN", "Q6", 83.82, 50.8); w((76.2, 50.8), q6["B"])
+    r4 = _R(s, "R4", "", 101.6, 36.83); w(r4["1"], (101.6, VCC))
+    r5 = _R(s, "R5", "", 101.6, 44.45)
+    w(q6["C"], (86.36, 40.64)); w((86.36, 40.64), r4["2"])
+    q7 = _Q(s, "structures:Q_NPN", "Q7", 104.14, 55.88)
+    w(r5["2"], (101.6, 50.8)); w((101.6, 50.8), q7["C"])
+    w(q6["E"], (96.52, 55.88)); w((96.52, 55.88), q7["B"])
+    w((96.52, 55.88), (96.52, 58.42)); w((96.52, 58.42), (96.52, 63.5))
+    r6 = _R(s, "R6", "", 96.52, 67.31); w((96.52, 63.5), r6["1"])
+    d7 = s.sym("Device:D_Schottky", "D7", "", 86.36, 58.42, ref_at=(85.09, 56.0))
+    w(d7["K"], (76.2, 58.42)); w(d7["A"], (96.52, 58.42))
+    d5 = s.sym("Device:D_Schottky", "D5", "", 86.36, 63.5, ref_at=(85.09, 61.1))
+    w(d5["K"], (66.04, 63.5)); w(d5["A"], (96.52, 63.5))
+    # output node, D3 back to Q3 collector, output clamp D4
+    d3 = s.sym("Device:D_Schottky", "D3", "", 86.36, 73.66, ref_at=(85.09, 71.2))
+    w(d3["K"], (76.2, 73.66)); w(d3["A"], (96.52, 73.66))
+    w(r6["2"], (96.52, 73.66)); w((96.52, 73.66), (106.68, 73.66))
+    w(q7["E"], (106.68, 73.66))
+    q5 = _Q(s, "structures:Q_NPN", "Q5", 104.14, 99.06)
+    w((106.68, 73.66), q5["C"]); w(q5["E"], (106.68, GND))
+    d4 = s.sym("Device:D_Schottky", "D4", "", 111.76, 83.82, rot=270, ref_at=(113.67, 82.55))
+    w((106.68, 73.66), (111.76, 73.66)); w((111.76, 73.66), d4["K"]); w(d4["A"], (111.76, GND))
+    w((111.76, 73.66), (121.92, 73.66)); s.label("Y", 121.92, 73.66, side="right")
+    # squaring network Q4 / R7 / R8 on the pull-down Q5
+    w(q3["E"], (76.2, 99.06)); w((76.2, 99.06), (91.44, 99.06)); w((91.44, 99.06), q5["B"])
+    r7 = _R(s, "R7", "", 76.2, 106.68); w((76.2, 99.06), r7["1"])
+    r8 = _R(s, "R8", "", 91.44, 105.41); w((91.44, 99.06), r8["1"])
+    q4 = _Q(s, "structures:Q_NPN", "Q4", 88.9, 116.84)
+    w(r7["2"], (76.2, 116.84)); w((76.2, 116.84), q4["B"]); w(r8["2"], q4["C"]); w(q4["E"], (91.44, GND))
+    vcc = s.sym("power:VCC", "#PWR01", "VCC", 25.4, VCC); w(vcc["1"], (101.6, VCC))
+    gnd_ = s.sym("power:GND", "#PWR02", "GND", 25.4, GND); w(gnd_["1"], (111.76, GND))
+    s.text("74ALS 2-input NAND (one gate of 74ALS00), after NSC AN-476 Fig. 4.\\n"
+           "Q1A/Q1B PNP inputs, D1A/D1B clamp transistors, Q2 follower,\\n"
+           "Q3 phase splitter, Q6/Q7 Darlington pull-up, Q5 pull-down\\n"
+           "with squaring network Q4/R7/R8. No resistor values in the source.", 25.4, 139.7)
+
+
+def transmission_gate(s):
+    # CMOS transmission gate; switch equivalent circuit of TC74HC4066 (Toshiba TC74HC Series 1986, p.591)
+    s.autoj = True
+    w = s.wire
+    p = s.sym("Device:Q_PMOS", "P1", "", 60.96, 45.72, rot=270, ref_at=(64.77, 40.64))
+    n = s.sym("Device:Q_NMOS", "N1", "", 60.96, 63.5, rot=90, ref_at=(64.77, 69.85))
+    w(p["S"], (50.8, 48.26)); w((50.8, 48.26), (50.8, 54.61)); w((50.8, 54.61), (50.8, 60.96)); w((50.8, 60.96), n["D"])
+    w(p["D"], (71.12, 48.26)); w((71.12, 48.26), (71.12, 54.61)); w((71.12, 54.61), (71.12, 60.96)); w((71.12, 60.96), n["S"])
+    w((40.64, 54.61), (50.8, 54.61)); s.label("IO1", 40.64, 54.61)
+    w((71.12, 54.61), (81.28, 54.61)); s.label("IO2", 81.28, 54.61, side="right")
+    w(p["G"], (60.96, 35.56)); s.label("~{C}", 60.96, 35.56, side="right")
+    w(n["G"], (60.96, 73.66)); s.label("C", 60.96, 73.66, side="right")
+    u = s.sym("structures:NOT", "U1", "", 35.56, 30.48, ref_at=(33.02, 26.67))
+    w((25.4, 30.48), u["I"]); s.label("C", 25.4, 30.48)
+    w(u["O"], (45.72, 30.48)); s.label("~{C}", 45.72, 30.48, side="right")
+    s.text("CMOS transmission gate: P1 and N1 in parallel, gates driven in\\n"
+           "antiphase. C = H turns both on (IO1 <-> IO2, either direction).\\n"
+           "N1 passes levels near GND well, P1 levels near VCC: together the\\n"
+           "on-resistance stays low over the whole 0..VCC range.", 25.4, 88.9)
+
+
 FIGS = [
     ("families/ttl_ls/nand_gate.kicad_sch", 137.16, 124.46, "74LS NAND gate (74LS00)", ls_nand),
     ("families/ttl_ls/input_pnp.kicad_sch", 106.68, 88.9, "74LS PNP input", ls_input_pnp),
@@ -311,6 +438,9 @@ FIGS = [
     ("families/cmos_hcu/unbuffered_inverter.kicad_sch", 106.68, 101.6, "CMOS unbuffered inverter (74HCU04)", hcu_inverter),
     ("families/cmos_hc/buffered_inverter.kicad_sch", 147.32, 101.6, "CMOS buffered inverter (74HC04)", hc_buffered_inverter),
     ("families/cmos_hct/input_stage.kicad_sch", 132.08, 104.14, "HC vs HCT input stage", hct_input_stage),
+    ("families/ttl_h/nand_gate.kicad_sch", 132.08, 124.46, "74H NAND gate (74H00)", h_nand),
+    ("families/ttl_als/nand_gate.kicad_sch", 142.24, 149.86, "74ALS NAND gate (74ALS00)", als_nand),
+    ("families/cmos_hc/transmission_gate.kicad_sch", 106.68, 96.52, "CMOS transmission gate", transmission_gate),
 ]
 
 NETS = {
@@ -339,4 +469,13 @@ NETS = {
         "P3.D N3.D Dp.A Dn.K", "Du.K P1.S P2.S P3.S Dp.K", "Dd.A N1.S N2.S N3.S Dn.A"],
     "families/cmos_hct/input_stage.kicad_sch": [
         "P1.G N1.G", "P1.D N1.D", "P2.G N2.G", "P2.D N2.D", "P1.S P2.S", "N1.S N2.S"],
+    "families/ttl_h/nand_gate.kicad_sch": [
+        "Q1.E2 D1.K", "Q1.E1 D2.K", "R1.2 Q1.B", "Q1.C Q2.B", "R2.2 Q2.C Q3.B", "Q2.E Q5.B R5.1",
+        "Q3.E Q4.B R4.1", "R3.2 Q3.C Q4.C", "Q4.E Q5.C", "R1.1 R2.1 R3.1", "D1.A D2.A R4.2 Q5.E R5.2"],
+    "families/ttl_als/nand_gate.kicad_sch": [
+        "Q1A.B D1A.C D2A.K", "Q1B.B D1B.C D2B.K", "R1.2 Q1A.E Q1B.E Q2.B", "R2.2 Q2.C D5.K",
+        "Q2.E Q3.B D2A.A D2B.A", "R3.2 Q3.C Q6.B D7.K D3.K", "Q6.C R4.2 R5.1", "R5.2 Q7.C",
+        "Q6.E Q7.B D7.A D5.A R6.1", "R6.2 D3.A Q7.E Q5.C D4.K", "Q3.E R7.1 R8.1 Q5.B", "R7.2 Q4.B", "R8.2 Q4.C",
+        "R1.1 R2.1 R3.1 R4.1", "Q1A.C Q1B.C D1A.B D1A.E D1B.B D1B.E Q4.E Q5.E D4.A"],
+    "families/cmos_hc/transmission_gate.kicad_sch": ["P1.S N1.D", "P1.D N1.S", "P1.G U1.O", "N1.G U1.I"],
 }

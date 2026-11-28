@@ -21,9 +21,11 @@
 ## 現在の内容
 
 - `families/ttl_std/` — 標準 TTL（74）: 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力、シュミットトリガインバータ（7414）
+- `families/ttl_h/` — 74H: 74H00 1 ゲート分の全体図、標準 TTL / 74S との比較
+- `families/ttl_als/` — 74ALS / 74AS: 74ALS00 1 ゲート分の全体図（PNP 入力）、74AS の追加回路の解説
 - `families/ttl_s/` — 74S: 74S00 1 ゲート分の全体図、3 ファミリの比較
 - `families/ttl_ls/` — 74LS: 74LS00 1 ゲート分の全体図、PNP 入力、シュミットトリガインバータ（74LS14）
-- `families/cmos_hc/` — 74HC: CMOS NAND（相補 MOS）、入力保護回路、バッファ付きインバータ（74HC04）
+- `families/cmos_hc/` — 74HC: CMOS NAND（相補 MOS）、入力保護回路、バッファ付きインバータ（74HC04）、トランスミッションゲート（74HC4066）
 - `families/cmos_hcu/` — 74HCU: アンバッファインバータ（74HCU04）と水晶発振・リニアアンプでの使い道
 - `families/cmos_hct/` — 74HCT: 入力段の寸法と TTL しきい値、ΔI_CC
 - `patterns/` — 構造の型 13 カテゴリ（バッファ / NAND・AND / NOR・OR / XOR / ラッチ・FF / デコーダ / マルチプレクサ / カウンタ / レジスタ / 算術 / パリティ / メモリ / 桁上げ先見）。一覧は [`patterns/README.md`](patterns/README.md)
@@ -54,3 +56,7 @@ KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）
 ## ライセンス
 
 MIT License（[LICENSE](LICENSE)）。文書・KiCAD ファイル・SVG・スクリプトすべてに適用します。
+
+- `lib/structures.kicad_sym` のシンボルは `scripts/gen_lib.py` で一から描いたもので、KiCAD 標準ライブラリから派生していません。
+- 図（`.kicad_sch` と SVG）には KiCAD 標準ライブラリの `Device` / `power` シンボル（抵抗・ダイオード・MOSFET・電源記号）が埋め込まれます。KiCAD ライブラリは CC-BY-SA 4.0 ですが、ライブラリを使った設計物と生成ファイルには同ライセンスの第 3 条を適用しない例外が付いているので、図は MIT のまま配布できます（[KiCAD ライブラリのライセンス](https://www.kicad.org/libraries/license/)）。
+- 回路図はメーカーの資料を参照して描き直したもので、出典を各 README に記載しています。

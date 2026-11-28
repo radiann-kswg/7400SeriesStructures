@@ -154,50 +154,45 @@ L36.4826 61.4586
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 55.8800,48.2600
-55.8800,51.4350
+55.8800,49.5300
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 57.7850,51.4350
-52.7050,51.4350
+d="M 57.9120,49.5300
+52.0700,49.5300
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 56.5150,51.4350
+d="M 56.6420,49.5300
 58.4200,53.3400
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 55.2450,51.4350
+d="M 55.1180,49.5300
 50.8000,55.8800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 52.7050,51.4350
+d="M 53.0860,49.5300
 50.8000,53.3400
 " /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 51.5620,52.0700
-52.0700,52.5780
-51.0540,53.0860
+d="M 51.3030,52.5020
+52.2550,51.7900
+51.4830,51.3270
 Z" /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="53.9750" cy="53.3400" r="4.6000" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 51.5620,54.6100
-52.0700,55.1180
-51.0540,55.6260
+d="M 51.7500,54.4830
+52.7410,53.8260
+51.9960,53.3200
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -538,37 +533,32 @@ L59.4230 39.6167
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 71.1200,58.4200
-74.2950,58.4200
+72.3900,58.4200
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 74.2950,56.5150
-74.2950,60.3250
+d="M 72.3900,56.3880
+72.3900,60.4520
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 74.2950,57.7850
+d="M 72.3900,57.6580
 76.2000,55.8800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 74.2950,59.0550
+d="M 72.3900,59.1820
 76.2000,60.9600
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="74.9300" cy="58.4200" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 74.9300,60.1980
-75.4380,59.6900
-75.9460,60.7060
+d="M 75.3620,60.5690
+74.5550,59.6960
+74.1750,60.5110
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -983,37 +973,32 @@ L81.5373 47.2167
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 91.4400,45.7200
-94.6150,45.7200
+92.7100,45.7200
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 94.6150,43.8150
-94.6150,47.6250
+d="M 92.7100,43.6880
+92.7100,47.7520
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 94.6150,45.0850
+d="M 92.7100,44.9580
 96.5200,43.1800
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 94.6150,46.3550
+d="M 92.7100,46.4820
 96.5200,48.2600
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="95.2500" cy="45.7200" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 95.2500,47.4980
-95.7580,46.9900
-96.2660,48.0060
+d="M 95.6820,47.8690
+94.8750,46.9960
+94.4950,47.8110
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -1325,37 +1310,32 @@ L101.4744 36.1095
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
 d="M 91.4400,68.5800
-94.6150,68.5800
+92.7100,68.5800
 " /> 
 <path style="fill:none; 
-stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
+stroke:#840000; stroke-width:0.3810; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 94.6150,66.6750
-94.6150,70.4850
+d="M 92.7100,66.5480
+92.7100,70.6120
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 94.6150,67.9450
+d="M 92.7100,67.8180
 96.5200,66.0400
 " /> 
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 94.6150,69.2150
+d="M 92.7100,69.3420
 96.5200,71.1200
 " /> 
-</g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<circle cx="95.2500" cy="68.5800" r="2.8194" /> 
 <path style="fill:#840000; fill-opacity:1.0000; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;fill-rule:evenodd;"
-d="M 95.2500,70.3580
-95.7580,69.8500
-96.2660,70.8660
+d="M 95.6820,70.7290
+94.8750,69.8560
+94.4950,70.6710
 Z" /> 
 </g>
 <g style="fill:none; 

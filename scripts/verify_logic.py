@@ -87,6 +87,10 @@ class Sim:
                 self.lastc[ref] = c
                 out(ref, "Q", self.state[ref])
                 if part != "TFF": out(ref, "QN", 1 - self.state[ref])
+            elif part == "DEC24":
+                g_, a, b = v(ref, "G"), v(ref, "A"), v(ref, "B")
+                for i in range(4):
+                    out(ref, "Y%d" % i, None if None in (g_, a, b) else (0 if g_ == 0 and a + 2 * b == i else 1))
             else: raise AssertionError("no model for %s (%s)" % (part, ref))
         new = {}
         for n in self.val:
