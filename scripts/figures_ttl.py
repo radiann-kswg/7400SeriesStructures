@@ -1,4 +1,4 @@
-"""Transistor-level figures for families/ttl_ls and families/ttl_s (absolute mm coordinates).
+"""Transistor-level figures for families/ttl_std, ttl_ls and ttl_s (absolute mm coordinates).
 
 Each function draws one figure on a gen_sch.Sch. NETS gives the intended connectivity as groups
 of "ref.pin" that must share a net; scripts/verify_logic.py compares it with KiCAD's netlist.
@@ -121,10 +121,109 @@ def ls_input_pnp(s):
            "low-level input current is far smaller than with a diode input.", 25.4, 83.82)
 
 
+def std_schmitt(s):
+    # one gate of SN7414 (TI Standard TTL Logic Data Book 1988, p.2-78)
+    s.autoj = True
+    w = s.wire
+    VCC, GND = 27.94, 101.6
+    s.label("A", 25.4, 66.04); w((25.4, 66.04), (30.48, 66.04))
+    d1 = s.sym("Device:D", "D1", "", 38.1, 66.04, ref_at=(36.83, 63.5)); w((30.48, 66.04), d1["K"])
+    d2 = s.sym("Device:D", "D2", "", 30.48, 86.36, rot=270, ref_at=(32.39, 85.09))
+    w((30.48, 66.04), d2["K"]); w(d2["A"], (30.48, GND))
+    # input node, emitter-coupled pair Q1/Q2 with common emitter resistor R3
+    r1 = _R(s, "R1", "6k", 45.72, 40.64); w(r1["1"], (45.72, VCC)); w(r1["2"], (45.72, 66.04))
+    w(d1["A"], (45.72, 66.04))
+    q1 = _Q(s, "Device:Q_NPN", "Q1", 53.34, 66.04); w((45.72, 66.04), q1["B"])
+    r2 = _R(s, "R2", "", 55.88, 45.72); w(r2["1"], (55.88, VCC)); w(r2["2"], (55.88, 55.88)); w((55.88, 55.88), q1["C"])
+    q2 = _Q(s, "Device:Q_NPN", "Q2", 66.04, 55.88); w((55.88, 55.88), q2["B"])
+    w(q1["E"], (55.88, 76.2)); w((55.88, 76.2), (68.58, 76.2)); w(q2["E"], (68.58, 76.2))
+    r3 = _R(s, "R3", "", 68.58, 83.82); w((68.58, 76.2), r3["1"]); w(r3["2"], (68.58, GND))
+    r4 = _R(s, "R4", "", 68.58, 38.1); w(r4["1"], (68.58, VCC)); w(r4["2"], (68.58, 45.72)); w((68.58, 45.72), q2["C"])
+    # level-shift diode D3, phase splitter Q3
+    d3 = s.sym("Device:D", "D3", "", 76.2, 45.72, mirror="y", ref_at=(74.93, 43.18))
+    w((68.58, 45.72), d3["A"]); w(d3["K"], (83.82, 45.72))
+    r5 = _R(s, "R5", "", 83.82, 83.82)
+    w((83.82, 45.72), (83.82, 55.88)); w((83.82, 55.88), r5["1"]); w(r5["2"], (83.82, GND))
+    q3 = _Q(s, "Device:Q_NPN", "Q3", 93.98, 55.88); w((83.82, 55.88), q3["B"])
+    r6 = _R(s, "R6", "", 96.52, 38.1); w(r6["1"], (96.52, VCC)); w(r6["2"], (96.52, 45.72)); w((96.52, 45.72), q3["C"])
+    # totem-pole output Q4 / D4 / Q5
+    q4 = _Q(s, "Device:Q_NPN", "Q4", 109.22, 45.72); w((96.52, 45.72), q4["B"])
+    r7 = _R(s, "R7", "100", 111.76, 33.02); w(r7["1"], (111.76, VCC)); w(r7["2"], q4["C"])
+    d4 = s.sym("Device:D", "D4", "", 111.76, 58.42, rot=90, ref_at=(113.67, 57.15)); w(q4["E"], d4["A"])
+    q5 = _Q(s, "Device:Q_NPN", "Q5", 109.22, 71.12)
+    w(d4["K"], q5["C"]); w(q5["C"], (121.92, 66.04)); s.label("Y", 121.92, 66.04, side="right")
+    w(q3["E"], (96.52, 71.12)); w((96.52, 71.12), q5["B"])
+    r8 = _R(s, "R8", "", 96.52, 83.82); w((96.52, 71.12), r8["1"]); w(r8["2"], (96.52, GND))
+    w(q5["E"], (111.76, GND))
+    _rails(s, VCC, GND, 111.76)
+    s.text("Standard TTL Schmitt-trigger inverter, one gate of 7414.\\n"
+           "Q1/Q2: emitter-coupled pair sharing R3 (feedback -> hysteresis).\\n"
+           "D3 level shift, Q3 phase splitter, Q4/D4/Q5 totem-pole output.\\n"
+           "Only R1 and R7 carry values in the source schematic.", 25.4, 116.84)
+
+
+def ls_schmitt(s):
+    # one gate of SN74LS14 (TI Standard TTL Logic Data Book 1988, p.2-78)
+    s.autoj = True
+    w = s.wire
+    VCC, GND = 27.94, 111.76
+    s.label("A", 25.4, 66.04); w((25.4, 66.04), (30.48, 66.04))
+    d1 = s.sym(SD, "D1", "", 38.1, 66.04, ref_at=(36.83, 63.5)); w((30.48, 66.04), d1["K"])
+    d2 = s.sym(SD, "D2", "", 30.48, 86.36, rot=270, ref_at=(32.39, 85.09))
+    w((30.48, 66.04), d2["K"]); w(d2["A"], (30.48, GND))
+    # input node, emitter-coupled pair Q1/Q2 with common emitter resistor R3
+    r1 = _R(s, "R1", "20k", 45.72, 40.64); w(r1["1"], (45.72, VCC)); w(r1["2"], (45.72, 66.04))
+    w(d1["A"], (45.72, 66.04))
+    q1 = _Q(s, SQ, "Q1", 53.34, 66.04); w((45.72, 66.04), q1["B"])
+    r2 = _R(s, "R2", "", 55.88, 45.72); w(r2["1"], (55.88, VCC)); w(r2["2"], (55.88, 55.88)); w((55.88, 55.88), q1["C"])
+    q2 = _Q(s, SQ, "Q2", 66.04, 55.88); w((55.88, 55.88), q2["B"])
+    w(q1["E"], (55.88, 76.2)); w((55.88, 76.2), (68.58, 76.2)); w(q2["E"], (68.58, 76.2))
+    r3 = _R(s, "R3", "", 68.58, 83.82); w((68.58, 76.2), r3["1"]); w(r3["2"], (68.58, GND))
+    r4 = _R(s, "R4", "", 68.58, 38.1); w(r4["1"], (68.58, VCC)); w(r4["2"], (68.58, 45.72)); w((68.58, 45.72), q2["C"])
+    # Darlington emitter follower Q3/Q4 (level shift)
+    q3 = _Q(s, SQ, "Q3", 78.74, 45.72); w((68.58, 45.72), q3["B"])
+    q4 = _Q(s, SQ, "Q4", 91.44, 55.88)
+    r5 = _R(s, "R5", "", 93.98, 36.83); w(r5["1"], (93.98, VCC)); w(q3["C"], r5["2"]); w(r5["2"], q4["C"])
+    w(q3["E"], (81.28, 55.88)); w((81.28, 55.88), q4["B"])
+    r6 = _R(s, "R6", "", 81.28, 63.5); w((81.28, 55.88), r6["1"]); w(r6["2"], (81.28, 71.12))
+    w((81.28, 71.12), (88.9, 71.12)); w((88.9, 71.12), (93.98, 71.12)); w(q4["E"], (93.98, 71.12))
+    r7 = _R(s, "R7", "", 88.9, 83.82); w((88.9, 71.12), r7["1"]); w(r7["2"], (88.9, GND))
+    # phase splitter Q5
+    q5 = _Q(s, SQ, "Q5", 104.14, 71.12); w((93.98, 71.12), q5["B"])
+    r8 = _R(s, "R8", "", 106.68, 38.1); w(r8["1"], (106.68, VCC))
+    w(r8["2"], (106.68, 45.72)); w((106.68, 45.72), (106.68, 55.88)); w((106.68, 55.88), (106.68, 63.5)); w((106.68, 63.5), q5["C"])
+    # Darlington pull-up Q6/Q9, speed-up diodes D3/D4, R9 to the output
+    q6 = _Q(s, SQ, "Q6", 116.84, 45.72); w((106.68, 45.72), q6["B"])
+    q9 = _Q(s, "Device:Q_NPN", "Q9", 129.54, 55.88)
+    w(q6["E"], (119.38, 55.88)); w((119.38, 55.88), q9["B"])
+    r10 = _R(s, "R10", "", 132.08, 36.83); w(r10["1"], (132.08, VCC)); w(q6["C"], r10["2"]); w(r10["2"], q9["C"])
+    d3 = s.sym(SD, "D3", "", 113.03, 55.88, ref_at=(111.76, 53.34)); w((106.68, 55.88), d3["K"]); w(d3["A"], (119.38, 55.88))
+    r9 = _R(s, "R9", "", 119.38, 59.69)
+    d4 = s.sym(SD, "D4", "", 113.03, 63.5, ref_at=(111.76, 60.96)); w((106.68, 63.5), d4["K"]); w(d4["A"], r9["2"])
+    # output node, pull-down Q8 with squaring network Q7 / R11 / R12
+    q8 = _Q(s, SQ, "Q8", 129.54, 76.2)
+    w(r9["2"], (132.08, 63.5)); w(q9["E"], (132.08, 63.5)); w((132.08, 63.5), q8["C"])
+    w((132.08, 63.5), (142.24, 63.5)); s.label("Y", 142.24, 63.5, side="right")
+    w(q8["E"], (132.08, GND))
+    w(q5["E"], (111.76, 76.2)); w((111.76, 76.2), (121.92, 76.2)); w((121.92, 76.2), q8["B"])
+    r11 = _R(s, "R11", "", 111.76, 83.82); w((111.76, 76.2), r11["1"])
+    r12 = _R(s, "R12", "", 121.92, 83.82); w((121.92, 76.2), r12["1"])
+    q7 = _Q(s, SQ, "Q7", 119.38, 96.52)
+    w(r12["2"], q7["C"]); w(r11["2"], (111.76, 96.52)); w((111.76, 96.52), q7["B"]); w(q7["E"], (121.92, GND))
+    _rails(s, VCC, GND, 132.08)
+    s.text("74LS Schmitt-trigger inverter, one gate of 74LS14.\\n"
+           "D1 diode input, Q1/Q2 emitter-coupled pair sharing R3 (hysteresis).\\n"
+           "Q3/Q4 Darlington level shift, Q5 phase splitter, Q6/Q9 pull-up,\\n"
+           "Q8 pull-down with squaring network Q7. Q9 is not Schottky-clamped.\\n"
+           "Only R1 carries a value in the source schematic.", 25.4, 129.54)
+
+
 FIGS = [
     ("families/ttl_ls/nand_gate.kicad_sch", 137.16, 124.46, "74LS NAND gate (74LS00)", ls_nand),
     ("families/ttl_ls/input_pnp.kicad_sch", 106.68, 88.9, "74LS PNP input", ls_input_pnp),
     ("families/ttl_s/nand_gate.kicad_sch", 132.08, 121.92, "74S NAND gate (74S00)", s_nand),
+    ("families/ttl_std/schmitt_inverter.kicad_sch", 137.16, 124.46, "Standard TTL Schmitt-trigger inverter (7414)", std_schmitt),
+    ("families/ttl_ls/schmitt_inverter.kicad_sch", 157.48, 137.16, "74LS Schmitt-trigger inverter (74LS14)", ls_schmitt),
 ]
 
 NETS = {
@@ -137,4 +236,13 @@ NETS = {
         "Q1.E2 D1.K", "Q1.E1 D2.K", "R1.2 Q1.B", "Q1.C Q2.B", "R2.2 Q2.C Q3.B", "Q2.E Q5.B R5.1 R6.1",
         "Q3.E Q4.B R4.1", "R3.2 Q3.C Q4.C", "Q4.E Q5.C", "R5.2 Q6.B", "R6.2 Q6.C",
         "R1.1 R2.1 R3.1", "D1.A D2.A R4.2 Q5.E Q6.E"],
+    "families/ttl_std/schmitt_inverter.kicad_sch": [
+        "D1.K D2.K", "D1.A R1.2 Q1.B", "R2.2 Q1.C Q2.B", "Q1.E Q2.E R3.1", "R4.2 Q2.C D3.A",
+        "D3.K R5.1 Q3.B", "R6.2 Q3.C Q4.B", "R7.2 Q4.C", "Q4.E D4.A", "D4.K Q5.C",
+        "Q3.E R8.1 Q5.B", "R1.1 R2.1 R4.1 R6.1 R7.1", "D2.A R3.2 R5.2 R8.2 Q5.E"],
+    "families/ttl_ls/schmitt_inverter.kicad_sch": [
+        "D1.K D2.K", "D1.A R1.2 Q1.B", "R2.2 Q1.C Q2.B", "Q1.E Q2.E R3.1", "R4.2 Q2.C Q3.B",
+        "Q3.C Q4.C R5.2", "Q3.E Q4.B R6.1", "R6.2 R7.1 Q4.E Q5.B", "R8.2 Q5.C Q6.B D3.K D4.K",
+        "Q6.E Q9.B D3.A R9.1", "Q6.C Q9.C R10.2", "R9.2 D4.A Q9.E Q8.C", "Q5.E Q8.B R11.1 R12.1",
+        "R11.2 Q7.B", "R12.2 Q7.C", "R1.1 R2.1 R4.1 R5.1 R8.1 R10.1", "D2.A R3.2 R7.2 Q7.E Q8.E"],
 }

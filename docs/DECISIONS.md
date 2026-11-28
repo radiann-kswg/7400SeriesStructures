@@ -22,8 +22,10 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 
 第 2 バッチ（2026-11-23）: `families/ttl_ls/` 2 図、`families/ttl_s/` 1 図、`patterns/` 12 カテゴリ 18 図、`parts/` 31 型番（Collection で pinspec 照合済みの型番）。74LS00 / 74S00 の回路と抵抗値は TI Standard TTL Logic Data Book（1988）印刷 p.2-4 で照合。全 30 図が `scripts/verify_logic.py` で 0 failure。
 
+第 3 バッチ（2026-11-28）: `families/ttl_std/` と `families/ttl_ls/` にシュミットトリガインバータ（'14 / 'LS14）の 1 ゲート分の図を追加。TI Standard TTL Logic Data Book（1988）印刷 p.2-78 で照合（'14 は 95%、'LS14 は 88%）。原図に値があるのは '14 の 6 kΩ / 100 Ω と 'LS14 の 20 kΩ だけなので、ほかの抵抗は値を書いていない。全 32 図が `scripts/verify_logic.py` で 0 failure。
+
 未着手・保留:
 
 - 型番専用の図（`parts/` 配下の `.kicad_sch`）はまだ無い。74x23・74x182・74x93・74x595 は対応する `patterns/` の図で代用している。データシートの論理図に忠実な専用図（74HC74 のトランスミッションゲート構成、74HC377 のクロックゲート、74x182 の AND-OR-INVERT 網など）を足すときは、`export_svg.py` / `verify_logic.py` の走査対象に `parts/` を加える。
 - 読み取り信頼度が 85〜88% の項目（74x23 のエキスパンダ接続先、74x82 / 74x182 / 74x381 / 74x385 の積項、74x189 / 74x227 のブロック）は、各 `parts/*.md` の「一次資料で確認したこと」に範囲を書いてある。細部を本文に足す前に再読する。
-- `families/` の残り: ttl_h / ttl_als / ttl_as / ttl_f、cmos_hcu / hct / ahc / act、bicmos_abt。標準 TTL / 74LS のシュミットトリガ（'14）の回路図も未作成。
+- `families/` の残り: ttl_h / ttl_als / ttl_as / ttl_f、cmos_hcu / hct / ahc / act、bicmos_abt。

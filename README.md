@@ -20,9 +20,9 @@
 
 ## 現在の内容
 
-- `families/ttl_std/` — 標準 TTL（74）: 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力
+- `families/ttl_std/` — 標準 TTL（74）: 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力、シュミットトリガインバータ（7414）
 - `families/ttl_s/` — 74S: 74S00 1 ゲート分の全体図、3 ファミリの比較
-- `families/ttl_ls/` — 74LS: 74LS00 1 ゲート分の全体図、PNP 入力
+- `families/ttl_ls/` — 74LS: 74LS00 1 ゲート分の全体図、PNP 入力、シュミットトリガインバータ（74LS14）
 - `families/cmos_hc/` — 74HC: CMOS NAND（相補 MOS）、入力保護回路
 - `patterns/` — 構造の型 13 カテゴリ（バッファ / NAND・AND / NOR・OR / XOR / ラッチ・FF / デコーダ / マルチプレクサ / カウンタ / レジスタ / 算術 / パリティ / メモリ / 桁上げ先見）。一覧は [`patterns/README.md`](patterns/README.md)
 - `parts/` — 型番別の補足 32 件。一覧は [`parts/README.md`](parts/README.md)
