@@ -1,4 +1,4 @@
-"""Transistor-level figures for families/ttl_std, ttl_ls and ttl_s (absolute mm coordinates).
+"""Transistor-level figures for families/ (bipolar TTL and CMOS; absolute mm coordinates).
 
 Each function draws one figure on a gen_sch.Sch. NETS gives the intended connectivity as groups
 of "ref.pin" that must share a net; scripts/verify_logic.py compares it with KiCAD's netlist.
@@ -218,12 +218,99 @@ def ls_schmitt(s):
            "Only R1 carries a value in the source schematic.", 25.4, 129.54)
 
 
+def _inv(s, k, x, y, vcc, gnd, pval="", nval=""):
+    """CMOS inverter stage k: gates joined at (x - 7.62, y), output at (x + 2.54, y)."""
+    w = lambda *pts: s.wire(*[(round(a, 2), round(b, 2)) for a, b in pts])
+    kw = dict(val_at=(x + 5.08, y - 6.35 + 1.27)) if pval else {}
+    p = s.sym("Device:Q_PMOS", "P%d" % k, pval, x, y - 7.62, mirror="x", ref_at=(x + 5.08, y - 9.53), **kw)
+    kw = dict(val_at=(x + 5.08, y + 8.89)) if nval else {}
+    n = s.sym("Device:Q_NMOS", "N%d" % k, nval, x, y + 7.62, ref_at=(x + 5.08, y + 6.35), **kw)
+    xi = round(x - 7.62, 2)
+    w((xi, y), (xi, y - 7.62)); w((xi, y - 7.62), p["G"]); w((xi, y), (xi, y + 7.62)); w((xi, y + 7.62), n["G"])
+    w(p["D"], (x + 2.54, y)); w((x + 2.54, y), n["D"])
+    w(p["S"], (x + 2.54, vcc)); w(n["S"], (x + 2.54, gnd))
+    return (xi, y), (round(x + 2.54, 2), y)
+
+
+def _cmos_in(s, y, vcc, gnd):
+    """Input A -> series resistor Rs -> clamp diodes Du / Dd; returns the protected node (45.72, y)."""
+    w = s.wire
+    s.label("A", 25.4, y)
+    rs = s.sym("Device:R", "Rs", "", 35.56, y, rot=90, ref_at=(34.29, y - 3.81))
+    w((25.4, y), rs["1"]); w(rs["2"], (45.72, y))
+    du = s.sym("Device:D", "Du", "", 45.72, y - 10.16, rot=270, ref_at=(47.63, y - 11.43))
+    dd = s.sym("Device:D", "Dd", "", 45.72, y + 10.16, rot=270, ref_at=(47.63, y + 8.89))
+    w(du["K"], (45.72, vcc)); w(du["A"], (45.72, y)); w((45.72, y), dd["K"]); w(dd["A"], (45.72, gnd))
+    return (45.72, y)
+
+
+def _cmos_out(s, node, xd, vcc, gnd):
+    """Output node -> parasitic drain diodes Dp / Dn at column xd -> label Y."""
+    w = lambda *pts: s.wire(*[(round(a, 2), round(b, 2)) for a, b in pts])
+    y = node[1]
+    dp = s.sym("Device:D", "Dp", "", xd, y - 10.16, rot=270, ref_at=(xd + 1.91, y - 11.43))
+    dn = s.sym("Device:D", "Dn", "", xd, y + 10.16, rot=270, ref_at=(xd + 1.91, y + 8.89))
+    w(node, (xd, y)); w(dp["K"], (xd, vcc)); w(dp["A"], (xd, y)); w((xd, y), dn["K"]); w(dn["A"], (xd, gnd))
+    w((xd, y), (xd + 10.16, y)); s.label("Y", round(xd + 10.16, 2), y, side="right")
+
+
+def hcu_inverter(s):
+    # one gate of TC74HCU04 (Toshiba TC74HC Series data book 1986, p.29 "circuit schematic")
+    s.autoj = True
+    VCC, GND, Y = 33.02, 78.74, 55.88
+    x_in = _cmos_in(s, Y, VCC, GND)
+    i, o = _inv(s, 1, 60.96, Y, VCC, GND)
+    s.wire(x_in, i)
+    _cmos_out(s, o, 76.2, VCC, GND)
+    _rails(s, VCC, GND, 76.2)
+    s.text("74HCU04, one gate: a single CMOS inverter P1/N1 (unbuffered).\\n"
+           "Rs/Du/Dd: input protection. Dp/Dn: drain junctions of P1/N1.\\n"
+           "Low gain without re-squaring stages: usable as a linear amp.", 25.4, 93.98)
+
+
+def hc_buffered_inverter(s):
+    # one gate of TC74HC04 (Toshiba TC74HC Series data book 1986, p.24: three-inverter
+    # logic diagram + input/output equivalent circuit)
+    s.autoj = True
+    VCC, GND, Y = 33.02, 78.74, 55.88
+    node = _cmos_in(s, Y, VCC, GND)
+    for k, x in ((1, 60.96), (2, 81.28), (3, 101.6)):
+        i, o = _inv(s, k, x, Y, VCC, GND)
+        s.wire(node, i)
+        node = o
+    _cmos_out(s, node, 116.84, VCC, GND)
+    _rails(s, VCC, GND, 116.84)
+    s.text("74HC04, one gate: three CMOS inverters in series (buffered).\\n"
+           "Stage 1 sees the input pin, stage 3 drives the output pin.\\n"
+           "Rs/Du/Dd: input protection. Dp/Dn: drain junctions of P3/N3.", 25.4, 93.98)
+
+
+def hct_input_stage(s):
+    # first inverter of an HC vs an HCT input; relative widths after TI SCLA011 (1996) pp.6-7
+    s.autoj = True
+    VCC, GND, Y = 33.02, 78.74, 55.88
+    for k, x, name, pv, nv in ((1, 50.8, "HC", "Wp=2", "Wn=1"), (2, 99.06, "HCT", "Wp=1", "Wn=7")):
+        i, o = _inv(s, k, x, Y, VCC, GND, pv, nv)
+        xl, xr = round(i[0] - 7.62, 2), round(o[0] + 7.62, 2)
+        s.wire((xl, Y), i); s.label("IN_" + name, xl, Y)
+        s.wire(o, (xr, Y)); s.label("OUT_" + name, xr, Y, side="right")
+    _rails(s, VCC, GND, 101.6)
+    s.text("First input stage, HC (left) vs HCT (right).\\n"
+           "Values: relative channel widths after TI SCLA011.\\n"
+           "HC: p ~2x n -> threshold ~50% VCC.\\n"
+           "HCT: n ~7x p -> threshold ~30% VCC (~1.5 V at 5 V).\\n"
+           "TTL high (2.4 V) leaves P2 partly on -> extra supply current.", 25.4, 96.52)
+
+
 FIGS = [
     ("families/ttl_ls/nand_gate.kicad_sch", 137.16, 124.46, "74LS NAND gate (74LS00)", ls_nand),
     ("families/ttl_ls/input_pnp.kicad_sch", 106.68, 88.9, "74LS PNP input", ls_input_pnp),
     ("families/ttl_s/nand_gate.kicad_sch", 132.08, 121.92, "74S NAND gate (74S00)", s_nand),
     ("families/ttl_std/schmitt_inverter.kicad_sch", 137.16, 124.46, "Standard TTL Schmitt-trigger inverter (7414)", std_schmitt),
     ("families/ttl_ls/schmitt_inverter.kicad_sch", 157.48, 137.16, "74LS Schmitt-trigger inverter (74LS14)", ls_schmitt),
+    ("families/cmos_hcu/unbuffered_inverter.kicad_sch", 106.68, 101.6, "CMOS unbuffered inverter (74HCU04)", hcu_inverter),
+    ("families/cmos_hc/buffered_inverter.kicad_sch", 147.32, 101.6, "CMOS buffered inverter (74HC04)", hc_buffered_inverter),
+    ("families/cmos_hct/input_stage.kicad_sch", 132.08, 104.14, "HC vs HCT input stage", hct_input_stage),
 ]
 
 NETS = {
@@ -245,4 +332,11 @@ NETS = {
         "Q3.C Q4.C R5.2", "Q3.E Q4.B R6.1", "R6.2 R7.1 Q4.E Q5.B", "R8.2 Q5.C Q6.B D3.K D4.K",
         "Q6.E Q9.B D3.A R9.1", "Q6.C Q9.C R10.2", "R9.2 D4.A Q9.E Q8.C", "Q5.E Q8.B R11.1 R12.1",
         "R11.2 Q7.B", "R12.2 Q7.C", "R1.1 R2.1 R4.1 R5.1 R8.1 R10.1", "D2.A R3.2 R7.2 Q7.E Q8.E"],
+    "families/cmos_hcu/unbuffered_inverter.kicad_sch": [
+        "Rs.1", "Rs.2 Du.A Dd.K P1.G N1.G", "P1.D N1.D Dp.A Dn.K", "Du.K P1.S Dp.K", "Dd.A N1.S Dn.A"],
+    "families/cmos_hc/buffered_inverter.kicad_sch": [
+        "Rs.1", "Rs.2 Du.A Dd.K P1.G N1.G", "P1.D N1.D P2.G N2.G", "P2.D N2.D P3.G N3.G",
+        "P3.D N3.D Dp.A Dn.K", "Du.K P1.S P2.S P3.S Dp.K", "Dd.A N1.S N2.S N3.S Dn.A"],
+    "families/cmos_hct/input_stage.kicad_sch": [
+        "P1.G N1.G", "P1.D N1.D", "P2.G N2.G", "P2.D N2.D", "P1.S P2.S", "N1.S N2.S"],
 }

@@ -24,8 +24,11 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 
 第 3 バッチ（2026-11-28）: `families/ttl_std/` と `families/ttl_ls/` にシュミットトリガインバータ（'14 / 'LS14）の 1 ゲート分の図を追加。TI Standard TTL Logic Data Book（1988）印刷 p.2-78 で照合（'14 は 95%、'LS14 は 88%）。原図に値があるのは '14 の 6 kΩ / 100 Ω と 'LS14 の 20 kΩ だけなので、ほかの抵抗は値を書いていない。全 32 図が `scripts/verify_logic.py` で 0 failure。
 
+第 4 バッチ（2026-11-28）: `families/cmos_hc/` に 74HC04 のバッファ付きインバータ、`families/cmos_hcu/` に 74HCU04、`families/cmos_hct/` に HC と HCT の 1 段目の比較を追加。段構成は Toshiba TC74HC Series データブック（1986）、HCT の寸法比は TI SCLA011（文字層のみで確認、図は未目視）、HCU の利得と応用は Nexperia 74HCU04 Rev. 10。全 35 図が `scripts/verify_logic.py` で 0 failure。
+
 未着手・保留:
 
 - 型番専用の図（`parts/` 配下の `.kicad_sch`）はまだ無い。74x23・74x182・74x93・74x595 は対応する `patterns/` の図で代用している。データシートの論理図に忠実な専用図（74HC74 のトランスミッションゲート構成、74HC377 のクロックゲート、74x182 の AND-OR-INVERT 網など）を足すときは、`export_svg.py` / `verify_logic.py` の走査対象に `parts/` を加える。
 - 読み取り信頼度が 85〜88% の項目（74x23 のエキスパンダ接続先、74x82 / 74x182 / 74x381 / 74x385 の積項、74x189 / 74x227 のブロック）は、各 `parts/*.md` の「一次資料で確認したこと」に範囲を書いてある。細部を本文に足す前に再読する。
-- `families/` の残り: ttl_h / ttl_als / ttl_as / ttl_f、cmos_hcu / hct / ahc / act、bicmos_abt。
+- `families/` の残り: ttl_h / ttl_als / ttl_as / ttl_f、cmos_ahc / act、bicmos_abt。
+- TI SCLA011 の Figure 6（HC / HCT の入力段の寸法）は PDF を入手して目視で再確認する。
