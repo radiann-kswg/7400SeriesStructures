@@ -16,10 +16,11 @@ def _Q(s, lib, ref, x, y, **kw):
     return s.sym(lib, ref, "", x, y, ref_at=(x + 5.08, y - 1.9), **kw)
 
 
-def _rails(s, vcc_y, gnd_y, x_end):
+def _rails(s, vcc_y, gnd_y, x_end, gnd_end=None):
+    """VCC and GND rails from x = 25.4 mm; gnd_end when the GND rail runs further than VCC."""
     vcc = s.sym("power:VCC", "#PWR01", "VCC", 25.4, vcc_y)
     gnd = s.sym("power:GND", "#PWR02", "GND", 25.4, gnd_y)
-    s.wire(vcc["1"], (x_end, vcc_y)); s.wire(gnd["1"], (x_end, gnd_y))
+    s.wire(vcc["1"], (x_end, vcc_y)); s.wire(gnd["1"], (gnd_end or x_end, gnd_y))
 
 
 def ls_nand(s):
@@ -220,8 +221,8 @@ def ls_schmitt(s):
 
 def _inv(s, k, x, y, vcc, gnd, pval="", nval=""):
     """CMOS inverter stage k: gates joined at (x - 7.62, y), output at (x + 2.54, y)."""
-    w = lambda *pts: s.wire(*[(round(a, 2), round(b, 2)) for a, b in pts])
-    kw = dict(val_at=(x + 5.08, y - 6.35 + 1.27)) if pval else {}
+    w = s.wire
+    kw = dict(val_at=(x + 5.08, y - 5.08)) if pval else {}
     p = s.sym("Device:Q_PMOS", "P%d" % k, pval, x, y - 7.62, mirror="x", ref_at=(x + 5.08, y - 9.53), **kw)
     kw = dict(val_at=(x + 5.08, y + 8.89)) if nval else {}
     n = s.sym("Device:Q_NMOS", "N%d" % k, nval, x, y + 7.62, ref_at=(x + 5.08, y + 6.35), **kw)
@@ -246,7 +247,7 @@ def _cmos_in(s, y, vcc, gnd):
 
 def _cmos_out(s, node, xd, vcc, gnd):
     """Output node -> parasitic drain diodes Dp / Dn at column xd -> label Y."""
-    w = lambda *pts: s.wire(*[(round(a, 2), round(b, 2)) for a, b in pts])
+    w = s.wire
     y = node[1]
     dp = s.sym("Device:D", "Dp", "", xd, y - 10.16, rot=270, ref_at=(xd + 1.91, y - 11.43))
     dn = s.sym("Device:D", "Dn", "", xd, y + 10.16, rot=270, ref_at=(xd + 1.91, y + 8.89))
@@ -336,7 +337,7 @@ def h_nand(s):
 def als_nand(s):
     # one gate of DM74ALS00 (National Semiconductor AN-476 "Guide to ALS and AS", Figure 4)
     s.autoj = True
-    w = lambda *pts: s.wire(*[(round(a, 2), round(b, 2)) for a, b in pts])
+    w = s.wire
     VCC, GND = 27.94, 124.46
     gnd = [0]
     def G(x, y):
@@ -379,7 +380,7 @@ def als_nand(s):
     w(r5["2"], (101.6, 50.8)); w((101.6, 50.8), q7["C"])
     w(q6["E"], (96.52, 55.88)); w((96.52, 55.88), q7["B"])
     w((96.52, 55.88), (96.52, 58.42)); w((96.52, 58.42), (96.52, 63.5))
-    r6 = _R(s, "R6", "", 96.52, 67.31); w((96.52, 63.5), r6["1"])
+    r6 = _R(s, "R6", "", 96.52, 67.31)   # pin 1 sits on the Q7 base node at y = 63.5
     d7 = s.sym("Device:D_Schottky", "D7", "", 86.36, 58.42, ref_at=(85.09, 56.0))
     w(d7["K"], (76.2, 58.42)); w(d7["A"], (96.52, 58.42))
     d5 = s.sym("Device:D_Schottky", "D5", "", 86.36, 63.5, ref_at=(85.09, 61.1))
@@ -400,8 +401,7 @@ def als_nand(s):
     r8 = _R(s, "R8", "", 91.44, 105.41); w((91.44, 99.06), r8["1"])
     q4 = _Q(s, "structures:Q_NPN", "Q4", 88.9, 116.84)
     w(r7["2"], (76.2, 116.84)); w((76.2, 116.84), q4["B"]); w(r8["2"], q4["C"]); w(q4["E"], (91.44, GND))
-    vcc = s.sym("power:VCC", "#PWR01", "VCC", 25.4, VCC); w(vcc["1"], (101.6, VCC))
-    gnd_ = s.sym("power:GND", "#PWR02", "GND", 25.4, GND); w(gnd_["1"], (111.76, GND))
+    _rails(s, VCC, GND, 101.6, gnd_end=111.76)
     s.text("74ALS 2-input NAND (one gate of 74ALS00), after NSC AN-476 Fig. 4.\\n"
            "Q1A/Q1B PNP inputs, D1A/D1B clamp transistors, Q2 follower,\\n"
            "Q3 phase splitter, Q6/Q7 Darlington pull-up, Q5 pull-down\\n"

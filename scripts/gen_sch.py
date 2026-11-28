@@ -119,7 +119,10 @@ class Sch:
         return pins
 
     def wire(self, *pts):
+        # round to the 0.01 mm the file stores, so that sums like 55.88 + 2.54 compare equal
+        pts = [(round(x, 2), round(y, 2)) for x, y in pts]
         for a, b in zip(pts, pts[1:]):
+            assert a != b, "zero-length wire at %s in %s" % (a, self.name)
             self.n += 1
             self.wire_pts += [a, b]
             self.items.append('  (wire (pts (xy %s %s) (xy %s %s)) (stroke (width 0) (type default)) (uuid "%s"))'
@@ -325,9 +328,9 @@ def cmos_input_protection(s):
     s.wire((55.88, 50.8), (55.88, 40.64), pm["G"]); s.wire((55.88, 50.8), (55.88, 60.96), nm["G"])
     s.wire(pm["D"], nm["D"]); s.junction(68.58, 50.8); s.wire((68.58, 50.8), (78.74, 50.8)); s.label("to logic", 78.74, 50.8, side="right")
     vcc = s.sym("power:VCC", "#PWR01", "VCC", 50.8, 35.56)
-    s.wire(du["K"], vcc["1"]); s.wire(vcc["1"], (68.58, 35.56), pm["S"]); s.junction(50.8, 35.56)
+    s.wire(du["K"], vcc["1"]); s.wire(vcc["1"], pm["S"]); s.junction(50.8, 35.56)
     gnd = s.sym("power:GND", "#PWR02", "GND", 60.96, 66.04)
-    s.wire(dd["A"], (50.8, 66.04), gnd["1"]); s.wire(gnd["1"], (68.58, 66.04), nm["S"]); s.junction(60.96, 66.04)
+    s.wire(dd["A"], (50.8, 66.04), gnd["1"]); s.wire(gnd["1"], nm["S"]); s.junction(60.96, 66.04)
     s.text("Input protection (typical CMOS): series resistor + clamp diodes to VCC/GND, then the first inverter stage.\\nThis is why an unused CMOS input must not float and why input voltage must stay within VCC/GND.", 25.4, 78.74)
 
 def nand2(s, ref, x, y):

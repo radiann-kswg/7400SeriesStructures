@@ -29,6 +29,8 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 
 第 5 バッチ（2026-11-28）: トランジスタ記号を自作に置き換え（D14）。`families/ttl_h/`（74H00、TI The TTL Data Book 第 2 版 1981）、`families/ttl_als/`（74ALS00、NSC AN-476。74AS は文章のみ）、`families/cmos_hc/` のトランスミッションゲート（TC74HC4066 の等価回路）を追加。全 38 図が `scripts/verify_logic.py` で 0 failure。続けて `patterns/` の「図なし」だった 4 項目（デコーダのツリー構成、プライオリティエンコーダ、パラレルレジスタ、直列加算）に図を追加。デコーダのツリー構成のために 2 → 4 デコーダの箱 `DEC24` を `lib/` と `verify_logic.py` のシミュレータに追加。全 42 図で 0 failure。
 
+レビュー（2026-11-28）: 第 3〜5 バッチの全体を検証。回路面は kicad-happy の回路図アナライザ（KiCAD とは別のパーサ）でトランジスタレベルの 9 図の素子数・ネット数・接続を `figures_ttl.NETS` と照合して全一致（DS-001 / SS-001 / RS-001 は説明用の図なので対象外）。コードレビューの指摘で、`Sch.wire` が座標を 0.01 mm に丸めて長さ 0 の配線を拒否するようにし（既存の入力保護の図と 74ALS の図に長さ 0 の配線が残っていたのを削除）、`_rails` に GND 側の終端を指定できる引数を追加、2 → 4 デコーダの模型を「無効なら全出力 H」に修正、多エミッタ PNP を `gen_lib.py` で拒否。全 42 図で 0 failure。
+
 未着手・保留:
 
 - 型番専用の図（`parts/` 配下の `.kicad_sch`）はまだ無い。74x23・74x182・74x93・74x595 は対応する `patterns/` の図で代用している。データシートの論理図に忠実な専用図（74HC74 のトランスミッションゲート構成、74HC377 のクロックゲート、74x182 の AND-OR-INVERT 網など）を足すときは、`export_svg.py` / `verify_logic.py` の走査対象に `parts/` を加える。

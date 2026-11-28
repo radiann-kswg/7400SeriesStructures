@@ -43,7 +43,7 @@ python scripts/export_svg.py ttl_std    # パスに ttl_std を含むものだ�
 python scripts/verify_logic.py          # ネットリストの論理検証 + ERC（全部）
 ```
 
-`verify_logic.py` は、ゲートレベルの図については KiCAD が書き出したネットリストをシミュレートして真理値表・クロック列と照合し、トランジスタレベルの図（74LS / 74S）については素子の接続を期待値と照合します。
+`verify_logic.py` は、ゲートレベルの図については KiCAD が書き出したネットリストをシミュレートして真理値表・クロック列と照合し、トランジスタレベルの図（`families/` の全図）については素子の接続を期待値と照合します。どちらも最後に ERC をかけます。
 
 `gen_sch.py` は KiCAD 同梱の `Device` / `power` シンボルライブラリを読みます（場所は `$KICAD_SYMBOL_DIR` で指定可）。
 

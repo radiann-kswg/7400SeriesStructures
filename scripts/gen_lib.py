@@ -121,8 +121,10 @@ def arrow(a, b, frac=0.78, length=1.1, width=0.9):
 
 
 def npn(name, desc, emitters, schottky, pnp=False):
-    """NPN drawn for this repository. Pins: B (-5.08, 0), C (2.54, 5.08), E (2.54, -5.08)
-    or E1 (5.08, -7.62) / E2 (2.54, -7.62) for two emitters, as the figures expect."""
+    """Bipolar transistor drawn for this repository (NPN, or PNP with pnp=True: the emitter
+    arrow points in). Pins: B (-5.08, 0), C (2.54, 5.08), E (2.54, -5.08), or E1 (5.08, -7.62) /
+    E2 (2.54, -7.62) for two emitters, as the figures expect."""
+    assert not (pnp and emitters != 1), "multi-emitter PNP is not drawn"
     xb, top = -1.27, 2.032
     bot = -2.032 if emitters == 1 else -3.81
     thin = lambda *p: "(polyline (pts %s) (stroke (width 0) (type default)) (fill (type none)))" % " ".join(
