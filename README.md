@@ -57,6 +57,8 @@ KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）
 
 MIT License（[LICENSE](LICENSE)）。文書・KiCAD ファイル・SVG・スクリプトすべてに適用します。
 
+**創作ロールプレイプロンプトは、このリポジトリの MIT ライセンスの対象に含みません。** 外部またはプロジェクト設定から参照するキャラクター設定とプロンプトは、出典で示された権利者の利用条件に従います。百花繚乱研究所のキャラクターについては、[百花繚乱研究所ガイドライン](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md)を参照してください。
+
 - `lib/structures.kicad_sym` のシンボルは `scripts/gen_lib.py` で一から描いたもので、KiCAD 標準ライブラリから派生していません。
 - 図（`.kicad_sch` と SVG）には KiCAD 標準ライブラリの `Device` / `power` シンボル（抵抗・ダイオード・MOSFET・電源記号）が埋め込まれます。KiCAD ライブラリは CC-BY-SA 4.0 ですが、ライブラリを使った設計物と生成ファイルには同ライセンスの第 3 条を適用しない例外が付いているので、図は MIT のまま配布できます（[KiCAD ライブラリのライセンス](https://www.kicad.org/libraries/license/)）。
 - 回路図はメーカーの資料を参照して描き直したもので、出典を各 README に記載しています。
