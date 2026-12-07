@@ -12,7 +12,7 @@
 
 74x00（2 入力 NAND が 4 回路）を例にすると、次の 2 枚が「2 つの深さ」にあたります。型番からの入口は [`parts/74x00.md`](parts/74x00.md) です。
 
-ゲートレベル: 74x00 の 2 ゲートをたすき掛けにすると ~S~R ラッチになります（[`patterns/05_flipflops_latches/`](patterns/05_flipflops_latches/README.md)）。
+ゲートレベル: 74x00 の 2 ゲートをたすき掛けにすると \~S\~R ラッチになります（[`patterns/05_flipflops_latches/`](patterns/05_flipflops_latches/README.md)）。
 
 ![SR latch (NAND)](patterns/05_flipflops_latches/svg/sr_latch_nand.svg)
 
