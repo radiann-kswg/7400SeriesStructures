@@ -1,9 +1,24 @@
 # 7400SeriesStructures — 7400 シリーズ IC の回路構造
 
-7400 シリーズ汎用ロジック IC の **中身の構造** をまとめた資料です。
-「このゲートはトランジスタでどう組まれているか」（物理構造）と「この機能はゲートでどう組まれているか」（構造の型）を、KiCAD で描き直した図と短い解説で押さえます。
+**7400 シリーズ汎用ロジック IC の中身の構造を、ゲートレベルとトランジスタレベルの 2 つの深さで読むための資料です。**
+
+「この機能はゲートでどう組まれているか」（構造の型）と「このゲートはトランジスタでどう組まれているか」（物理構造）を、KiCAD で描き直した図と短い解説で押さえます。型番から読み始めるときは、型番別の補足がその 2 つへ案内します。
+
+![図1　parts/ が型番から patterns/（ゲートレベル）と families/（トランジスタレベル）へ案内する](docs/design/images/two_depths.png)
 
 ピン配置・真理値表・電気特性・入手情報は扱いません。それらは [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) の `usage/` が担当しており、本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
+
+## 図の例: 74x00 を 2 つの深さで読む
+
+74x00（2 入力 NAND が 4 回路）を例にすると、次の 2 枚が「2 つの深さ」にあたります。型番からの入口は [`parts/74x00.md`](parts/74x00.md) です。
+
+ゲートレベル: 74x00 の 2 ゲートをたすき掛けにすると ~S~R ラッチになります（[`patterns/05_flipflops_latches/`](patterns/05_flipflops_latches/README.md)）。
+
+![SR latch (NAND)](patterns/05_flipflops_latches/svg/sr_latch_nand.svg)
+
+トランジスタレベル: その 1 ゲートの中身は、標準 TTL ならマルチエミッタ入力、位相分割、トーテムポール出力です（[`families/ttl_std/`](families/ttl_std/README.md)）。
+
+![Standard TTL NAND gate](families/ttl_std/svg/nand_gate.svg)
 
 ## 構成
 
@@ -15,25 +30,37 @@
 | [`lib/`](lib/) | KiCAD 標準に無いシンボル（マルチエミッタ NPN、ショットキークランプ NPN、汎用ゲート、フリップフロップの箱） |
 | [`scripts/`](scripts/) | `gen_lib.py` — シンボルライブラリを生成 / `gen_sch.py` — 図の定義から全 `.kicad_sch` を生成 / `export_svg.py` — `svg/` を再生成 / `verify_logic.py` — 図が意図どおりの回路かを検証 |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | 設計上の決定事項 |
+| [`docs/design/images/`](docs/design/images/README.md) | 概要の図（この README の図1・図2）。Claude Design で作図して PNG に書き出したもので、回路の図ではない |
 
-各図は `scripts/gen_sch.py` の図定義から `.kicad_sch` を生成し、GitHub 上で読めるように SVG もコミットしています。
+回路の各図は `scripts/gen_sch.py` の図定義から `.kicad_sch` を生成し、GitHub 上で読めるように SVG もコミットしています。
 
 ## 現在の内容
 
-- `families/ttl_std/` — 標準 TTL（74）: 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力、シュミットトリガインバータ（7414）
-- `families/ttl_h/` — 74H: 74H00 1 ゲート分の全体図、標準 TTL / 74S との比較
-- `families/ttl_als/` — 74ALS / 74AS: 74ALS00 1 ゲート分の全体図（PNP 入力）、74AS の追加回路の解説
-- `families/ttl_s/` — 74S: 74S00 1 ゲート分の全体図、3 ファミリの比較
-- `families/ttl_ls/` — 74LS: 74LS00 1 ゲート分の全体図、PNP 入力、シュミットトリガインバータ（74LS14）
-- `families/cmos_hc/` — 74HC: CMOS NAND（相補 MOS）、入力保護回路、バッファ付きインバータ（74HC04）、トランスミッションゲート（74HC4066）
-- `families/cmos_hcu/` — 74HCU: アンバッファインバータ（74HCU04）と水晶発振・リニアアンプでの使い道
-- `families/cmos_hct/` — 74HCT: 入力段の寸法と TTL しきい値、ΔI_CC
+物理構造（`families/`）:
+
+| ディレクトリ | ファミリ | 図と解説 |
+|---|---|---|
+| [`families/ttl_std/`](families/ttl_std/README.md) | 標準 TTL（74） | 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力、シュミットトリガインバータ（7414） |
+| [`families/ttl_h/`](families/ttl_h/README.md) | 74H | 74H00 1 ゲート分の全体図、標準 TTL / 74S との比較 |
+| [`families/ttl_als/`](families/ttl_als/README.md) | 74ALS / 74AS | 74ALS00 1 ゲート分の全体図（PNP 入力）、74AS の追加回路の解説 |
+| [`families/ttl_s/`](families/ttl_s/README.md) | 74S | 74S00 1 ゲート分の全体図、3 ファミリの比較 |
+| [`families/ttl_ls/`](families/ttl_ls/README.md) | 74LS | 74LS00 1 ゲート分の全体図、PNP 入力、シュミットトリガインバータ（74LS14） |
+| [`families/cmos_hc/`](families/cmos_hc/README.md) | 74HC | CMOS NAND（相補 MOS）、入力保護回路、バッファ付きインバータ（74HC04）、トランスミッションゲート（74HC4066） |
+| [`families/cmos_hcu/`](families/cmos_hcu/README.md) | 74HCU | アンバッファインバータ（74HCU04）と水晶発振・リニアアンプでの使い道 |
+| [`families/cmos_hct/`](families/cmos_hct/README.md) | 74HCT | 入力段の寸法と TTL しきい値、ΔI_CC |
+
+構造の型と型番別の補足:
+
 - `patterns/` — 構造の型 13 カテゴリ（バッファ / NAND・AND / NOR・OR / XOR / ラッチ・FF / デコーダ / マルチプレクサ / カウンタ / レジスタ / 算術 / パリティ / メモリ / 桁上げ先見）。一覧は [`patterns/README.md`](patterns/README.md)
 - `parts/` — 型番別の補足 32 件。一覧は [`parts/README.md`](parts/README.md)
 
 対象ファミリは、標準 TTL と手持ちにあるファミリ（H / S / LS / ALS / AS / F / HC / HCU / HCT / AHC / ACT / ABT）を優先し、その後に AC / LV / LVC などの主要ファミリへ広げる予定です。
 
 ## 図の再生成
+
+回路の図は手で描かず、Python の図定義から KiCAD の回路図と SVG を生成し、意図どおりの回路かを機械で確かめます。
+
+![図2　図の定義から .kicad_sch と SVG を生成し、verify_logic.py で検証する流れ](docs/design/images/figure_pipeline.png)
 
 ```
 python scripts/gen_lib.py               # lib/structures.kicad_sym（シンボルを足したときだけ）
