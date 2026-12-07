@@ -18,6 +18,7 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 | D12 | ゲート・バッファ・フリップフロップの箱のシンボルは `scripts/gen_lib.py` で生成する（ピンを 2.54 mm 格子に載せるため）。手描きのトランジスタ系シンボルはそのまま保持する（2026-11-23） |
 | D13 | `parts/` は、Collection でピン仕様を照合済みの型番から順に追加する。専用図は固有の構造を持つ型番だけに描き、それ以外は `patterns/` の図へリンクする。資料に内部の論理図が無い型番は、無いと明記して推測で埋めない（2026-11-23） |
 | D14 | `lib/structures.kicad_sym` のトランジスタ記号（Q_NPN / Q_PNP / Q_NPN_2E / Q_NPN_Schottky / Q_NPN_2E_Schottky）は `scripts/gen_lib.py` で一から生成する。以前の手描き版は KiCAD の Device:Q_NPN の座標を流用しており、改変版をライブラリとして配布すると CC-BY-SA 4.0 の例外が及ばないため描き直した。図の中の NPN / PNP も KiCAD の記号から自作の記号へ切り替えた（MOSFET・抵抗・ダイオード・電源記号は KiCAD 標準のまま。設計物に使う分には例外の範囲内）（2026-11-28） |
+| D15 | リポジトリの読み方や図の生成の流れを示す「概要の図」は、回路の図（D4・D10）とは別に扱う。Claude Design のキャンバスで作図して PNG に書き出し、`docs/design/images/` に置く。回路ではないので `gen_sch.py` / `verify_logic.py` の対象外で、図中の文字は日本語でよい。正本は README などの本文で、図は閲覧用。一覧と直し方は `docs/design/images/README.md`（2026-12-07） |
 
 パイロット（2026-10-08）: `families/ttl_std/` 4 図、`families/cmos_hc/` 2 図、`patterns/05_flipflops_latches/` 3 図、`parts/74x00.md`。標準 TTL の抵抗値は TI SDLS029C p.4 で照合済み。
 
