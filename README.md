@@ -86,8 +86,9 @@ KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）
 
 ![図3　回路図と型番の等価モデルからカタログを生成し、同じテストベクトルを JavaScript と .NET で照合する流れ](docs/design/images/virtual_ic.png)
 
-- モデルは 2 種類です。`patterns/` の回路図を KiCAD のネットリストにして読んだもの（名前は `pattern/<図の名前>`）と、型番の等価モデル（名前は `74xNN`。出典は [`scripts/virtual_part_sources.json`](scripts/virtual_part_sources.json)）です。
+- モデルは 2 種類です。`patterns/` の回路図を KiCAD のネットリストにして読んだもの（名前は `pattern/<図の名前>`）と、型番の等価モデル（名前は `74xNN`。定義は `scripts/virtual_*.py`、出典は [`scripts/virtual_part_sources.json`](scripts/virtual_part_sources.json)）です。
 - 信号は L・H・X・Z の 4 値です。扱うのは論理レベルと状態遷移で、伝搬時間・しきい値・トランジスタの電流と電圧は `families/` の資料で読みます。
+- 単安定回路（`74x123` など）と発振器（`74x124`）は、外付けの RC の代わりに、パルス幅や半周期をステップ数で指定します。
 - 導入方法と使用例は [`unity/Documentation~/usage.md`](unity/Documentation~/usage.md) にあります。
 
 ```
