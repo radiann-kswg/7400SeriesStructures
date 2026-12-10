@@ -6,7 +6,9 @@
 
 ![図1　parts/ が型番から patterns/（ゲートレベル）と families/（トランジスタレベル）へ案内する](docs/design/images/two_depths.png)
 
-ピン配置・真理値表・電気特性・入手情報は扱いません。それらは [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) の `usage/` が担当しており、本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
+型番の資料と入手情報は [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) を参照してください。本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
+
+Unity・.NET・JavaScript で動く仮想 IC と KiCad 回路の導入方法は [仮想 IC プラグイン](unity/Documentation~/usage.md) に記載しています。
 
 ## 図の例: 74x00 を 2 つの深さで読む
 
