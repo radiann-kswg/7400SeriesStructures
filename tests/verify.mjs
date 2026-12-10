@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Circuit, Logic, models } from '../js/index.mjs';
+import { addCombinationalVectors } from './comb-vectors.mjs';
 
 const vectors = JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, ''));
 const { X, Z } = Logic;
@@ -264,6 +265,8 @@ vectors.push(
     { drive: { CLK: 1 }, expect: { Q: 1 } },
   ] },
 );
+
+addCombinationalVectors(part, pins);
 
 const pinout244 = vectors.find(vector => vector.id === '74x244');
 pinout244.steps.push(

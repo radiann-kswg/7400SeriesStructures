@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from virtual_combinational import MODELS as COMBINATIONAL_MODELS
+
 
 class Device:
     def __init__(self, record):
@@ -248,8 +250,11 @@ SIMPLE = {
     "04": ("NOT", 6, "A"),
     "08": ("AND", 4, "AB"),
     "10": ("NAND", 3, "ABC"),
+    "11": ("AND", 3, "ABC"),
     "14": ("NOT", 6, "A"),
+    "20": ("NAND", 2, "ABCD"),
     "21": ("AND", 2, "ABCD"),
+    "132": ("NAND", 4, "AB"),
     "1000": ("NAND", 4, "AB"),
     "1002": ("NOR", 4, "AB"),
     "1032": ("OR", 4, "AB"),
@@ -260,6 +265,8 @@ SIMPLE = {
 def build(device, part):
     if part in SIMPLE:
         gates(device, *SIMPLE[part])
+    elif part in COMBINATIONAL_MODELS:
+        COMBINATIONAL_MODELS[part](device)
     elif part == "23":
         for i in (1, 2):
             data = device.gate("OR", *(f"{i}{letter}" for letter in "ABCD"))

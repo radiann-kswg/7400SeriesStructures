@@ -48,6 +48,18 @@
     "pinLayout": "1A:input 1B:input 2A:input 2B:input 2C:input 2Y:output GND:ground 3Y:output 3A:input 3B:input 3C:input 1Y:output 1C:input VCC:power"
   },
   {
+    "part": "74x11",
+    "manufacturer": "TI",
+    "variant": "SN74HC11N",
+    "package": "PDIP-14",
+    "document": "SCLS084E, 2021-04",
+    "pages": "pp.3, 10",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc11.pdf",
+    "pinLayout": "1A:input 1B:input 2A:input 2B:input 2C:input 2Y:output GND:ground 3Y:output 3A:input 3B:input 3C:input 1Y:output 1C:input VCC:power"
+  },
+  {
     "part": "74x14",
     "manufacturer": "XBLW",
     "variant": "SN74HC14N",
@@ -58,6 +70,18 @@
     "confidence": 95,
     "url": "https://datasheet.lcsc.com/datasheet/pdf/d90d8bf8dfe1207f2f38daed7d213ef6.pdf?productCode=C18723505",
     "pinLayout": "1A:input 1Y:output 2A:input 2Y:output 3A:input 3Y:output GND:ground 4Y:output 4A:input 5Y:output 5A:input 6Y:output 6A:input VCC:power"
+  },
+  {
+    "part": "74x20",
+    "manufacturer": "TI",
+    "variant": "SN74LS20N",
+    "package": "PDIP-14",
+    "document": "SDLS079, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls20.pdf",
+    "pinLayout": "1A:input 1B:input NC:nc 1C:input 1D:input 1Y:output GND:ground 2Y:output 2A:input 2B:input NC:nc 2C:input 2D:input VCC:power"
   },
   {
     "part": "74x21",
@@ -82,6 +106,18 @@
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn5423.pdf",
     "pinLayout": "1X:expander 1A:input 1B:input 1G:input 1C:input 1D:input 1Y:output GND:ground 2Y:output 2A:input 2B:input 2G:input 2C:input 2D:input 1XN:expander VCC:power"
+  },
+  {
+    "part": "74x30",
+    "manufacturer": "Philips",
+    "variant": "74HC30N",
+    "package": "PDIP-14",
+    "document": "Product specification, 1990-12",
+    "pages": "pp.3–4",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://datasheet.octopart.com/74HC30N-Philips-datasheet-7824480.pdf",
+    "pinLayout": "A:input B:input C:input D:input E:input F:input GND:ground Y:output NC:nc NC:nc G:input H:input NC:nc VCC:power"
   },
   {
     "part": "74x74",
@@ -144,6 +180,102 @@
     "pinLayout": "1OE:input 1A:input 1Y:tri_state 2OE:input 2A:input 2Y:tri_state GND:ground 3Y:tri_state 3A:input 3OE:input 4Y:tri_state 4A:input 4OE:input VCC:power"
   },
   {
+    "part": "74x132",
+    "manufacturer": "TI",
+    "variant": "SN74HC132N",
+    "package": "PDIP-14",
+    "document": "SCLS034H, 2021-01",
+    "pages": "pp.3, 10",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+    "pinLayout": "1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3Y:output 3A:input 3B:input 4Y:output 4A:input 4B:input VCC:power"
+  },
+  {
+    "part": "74x138",
+    "manufacturer": "TI",
+    "variant": "SN74HC138N",
+    "package": "PDIP-16",
+    "document": "SCLS107G, 2021-10",
+    "pages": "pp.3, 10",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc138.pdf",
+    "pinLayout": "A:input B:input C:input ~{G2A}:input ~{G2B}:input G1:input ~{Y7}:output GND:ground ~{Y6}:output ~{Y5}:output ~{Y4}:output ~{Y3}:output ~{Y2}:output ~{Y1}:output ~{Y0}:output VCC:power"
+  },
+  {
+    "part": "74x139",
+    "manufacturer": "TI",
+    "variant": "SN74HC139N",
+    "package": "PDIP-16",
+    "document": "SCLS108E, 2022-02",
+    "pages": "pp.3, 7",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc139.pdf",
+    "pinLayout": "~{1G}:input 1A:input 1B:input ~{1Y0}:output ~{1Y1}:output ~{1Y2}:output ~{1Y3}:output GND:ground ~{2Y3}:output ~{2Y2}:output ~{2Y1}:output ~{2Y0}:output 2B:input 2A:input ~{2G}:input VCC:power"
+  },
+  {
+    "part": "74x151",
+    "manufacturer": "TI",
+    "variant": "SN74HC151N",
+    "package": "PDIP-16",
+    "document": "SCLS110F, 2022-02",
+    "pages": "pp.3, 9",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc151.pdf",
+    "pinLayout": "D3:input D2:input D1:input D0:input Y:output W:output ~{G}:input GND:ground C:input B:input A:input D7:input D6:input D5:input D4:input VCC:power"
+  },
+  {
+    "part": "74x153",
+    "manufacturer": "TI",
+    "variant": "SN74HC153N",
+    "package": "PDIP-16",
+    "document": "SCLS112E, 2022-02",
+    "pages": "pp.3, 9",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc153.pdf",
+    "pinLayout": "~{1G}:input B:input 1C3:input 1C2:input 1C1:input 1C0:input 1Y:output GND:ground 2Y:output 2C0:input 2C1:input 2C2:input 2C3:input A:input ~{2G}:input VCC:power"
+  },
+  {
+    "part": "74x155",
+    "manufacturer": "TI",
+    "variant": "SN74LS155AN",
+    "package": "PDIP-16",
+    "document": "SDLS057, 1988-03",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls155a.pdf",
+    "pinLayout": "1C:input ~{1G}:input B:input ~{1Y3}:output ~{1Y2}:output ~{1Y1}:output ~{1Y0}:output GND:ground ~{2Y0}:output ~{2Y1}:output ~{2Y2}:output ~{2Y3}:output A:input ~{2G}:input ~{2C}:input VCC:power"
+  },
+  {
+    "part": "74x156",
+    "manufacturer": "TI",
+    "variant": "SN74LS156N",
+    "package": "PDIP-16",
+    "document": "SDLS057, 1988-03",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls156.pdf",
+    "pinLayout": "1C:input ~{1G}:input B:input ~{1Y3}:open_collector ~{1Y2}:open_collector ~{1Y1}:open_collector ~{1Y0}:open_collector GND:ground ~{2Y0}:open_collector ~{2Y1}:open_collector ~{2Y2}:open_collector ~{2Y3}:open_collector A:input ~{2G}:input ~{2C}:input VCC:power"
+  },
+  {
+    "part": "74x157",
+    "manufacturer": "TI",
+    "variant": "SN74HC157N",
+    "package": "PDIP-16",
+    "document": "SCLS113F, 2025-02",
+    "pages": "pp.3, 9",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc157.pdf",
+    "pinLayout": "~{A}/B:input 1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3Y:output 3B:input 3A:input 4Y:output 4B:input 4A:input ~{G}:input VCC:power"
+  },
+  {
     "part": "74x182",
     "manufacturer": "TI",
     "variant": "SN74S182N",
@@ -180,6 +312,30 @@
     "pinLayout": "OE:input IRE:input IR:output LDCK:input D0:input NC:nc D1:input D2:input D3:input GND:ground CLR:input Q3:open_collector Q2:open_collector Q1:open_collector NC:nc Q0:open_collector OR:output ORE:input UNCK:input VCC:power"
   },
   {
+    "part": "74x240",
+    "manufacturer": "Toshiba",
+    "variant": "TC74HC240AP",
+    "package": "PDIP-20",
+    "document": "2014-03-01",
+    "pages": "p.2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://toshiba.semicon-storage.com/info/TC74HC240AP_datasheet_ja_20140301.pdf?did=13546&prodName=TC74HC240AP",
+    "pinLayout": "~{1G}:input 1A1:input ~{2Y4}:tri_state 1A2:input ~{2Y3}:tri_state 1A3:input ~{2Y2}:tri_state 1A4:input ~{2Y1}:tri_state GND:ground 2A1:input ~{1Y4}:tri_state 2A2:input ~{1Y3}:tri_state 2A3:input ~{1Y2}:tri_state 2A4:input ~{1Y1}:tri_state ~{2G}:input VCC:power"
+  },
+  {
+    "part": "74x241",
+    "manufacturer": "TI",
+    "variant": "SN74HC241N",
+    "package": "PDIP-20",
+    "document": "SCLS300E, 2022-05",
+    "pages": "pp.3, 8",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc241.pdf",
+    "pinLayout": "~{1OE}:input 1A1:input 2Y4:tri_state 1A2:input 2Y3:tri_state 1A3:input 2Y2:tri_state 1A4:input 2Y1:tri_state GND:ground 2A1:input 1Y4:tri_state 2A2:input 1Y3:tri_state 2A3:input 1Y2:tri_state 2A4:input 1Y1:tri_state 2OE:input VCC:power"
+  },
+  {
     "part": "74x244",
     "manufacturer": "TI",
     "variant": "SN74HC244N",
@@ -190,6 +346,18 @@
     "confidence": 96,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc244.pdf",
     "pinLayout": "1OE:input 1A1:input 2Y4:tri_state 1A2:input 2Y3:tri_state 1A3:input 2Y2:tri_state 1A4:input 2Y1:tri_state GND:ground 2A1:input 1Y4:tri_state 2A2:input 1Y3:tri_state 2A3:input 1Y2:tri_state 2A4:input 1Y1:tri_state 2OE:input VCC:power"
+  },
+  {
+    "part": "74x257",
+    "manufacturer": "TI",
+    "variant": "SN74HC257N",
+    "package": "PDIP-16",
+    "document": "SCLS224B, 2003-09",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc257.pdf",
+    "pinLayout": "~{A}/B:input 1A:input 1B:input 1Y:tri_state 2A:input 2B:input 2Y:tri_state GND:ground 3Y:tri_state 3B:input 3A:input 4Y:tri_state 4B:input 4A:input ~{G}:input VCC:power"
   },
   {
     "part": "74x265",
@@ -264,6 +432,18 @@
     "pinLayout": "SER:input A:input B:input C:input D:input LD/SH:input GND:ground OC:input CLK:input QD:tri_state QC:tri_state QB:tri_state QA:tri_state VCC:power"
   },
   {
+    "part": "74x354",
+    "manufacturer": "TI",
+    "variant": "CD74HC354E",
+    "package": "PDIP-20",
+    "document": "SCHS277D, 2003-05",
+    "pages": "pp.1–3",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc354.pdf",
+    "pinLayout": "D7:input D6:input D5:input D4:input D3:input D2:input D1:input D0:input ~{E}:input GND:ground ~{LE}:input S2:input S1:input S0:input ~{OE1}:input ~{OE2}:input OE3:input ~{Y}:tri_state Y:tri_state VCC:power"
+  },
+  {
     "part": "74x374",
     "manufacturer": "XBLW",
     "variant": "SN74HC374N",
@@ -310,6 +490,30 @@
     "confidence": 95,
     "url": "https://sapr.asvcorp.ru/datasheets/97/03/00000000397.pdf",
     "pinLayout": "CLK:input 1SUM:output 1S/A:input 1B:input 1A:input 2A:input 2B:input 2S/A:input 2SUM:output GND:ground CLR:input 3SUM:output 3S/A:input 3B:input 3A:input 4A:input 4B:input 4S/A:input 4SUM:output VCC:power"
+  },
+  {
+    "part": "74x540",
+    "manufacturer": "TI",
+    "variant": "SN74HC540N",
+    "package": "PDIP-20",
+    "document": "SCLS007F, 2022-07",
+    "pages": "pp.3, 8",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc540.pdf",
+    "pinLayout": "~{OE1}:input A1:input A2:input A3:input A4:input A5:input A6:input A7:input A8:input GND:ground Y8:tri_state Y7:tri_state Y6:tri_state Y5:tri_state Y4:tri_state Y3:tri_state Y2:tri_state Y1:tri_state ~{OE2}:input VCC:power"
+  },
+  {
+    "part": "74x541",
+    "manufacturer": "TI",
+    "variant": "SN74HC541N",
+    "package": "PDIP-20",
+    "document": "SCLS305E, 2022-05",
+    "pages": "pp.3, 11",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc541.pdf",
+    "pinLayout": "~{OE1}:input A1:input A2:input A3:input A4:input A5:input A6:input A7:input A8:input GND:ground Y8:tri_state Y7:tri_state Y6:tri_state Y5:tri_state Y4:tri_state Y3:tri_state Y2:tri_state Y1:tri_state ~{OE2}:input VCC:power"
   },
   {
     "part": "74x574",
