@@ -4,7 +4,26 @@ const names = (prefix, count) => Array.from({ length: count }, (_, index) => pre
 
 export function addCombinationalVectors(part, pins) {
   for (const [id, lanes, inputs, evaluate] of [
+    ['02', 4, 'AB', x => Number(x === 0)],
+    ['03', 4, 'AB', x => x === 3 ? 0 : highZ],
+    ['05', 6, 'A', x => x ? 0 : highZ],
+    ['06', 6, 'A', x => x ? 0 : highZ],
+    ['07', 6, 'A', x => x ? highZ : 0],
+    ['09', 4, 'AB', x => x === 3 ? highZ : 0],
     ['11', 3, 'ABC', x => Number(x === 7)],
+    ['12', 3, 'ABC', x => x === 7 ? 0 : highZ],
+    ['26', 4, 'AB', x => x === 3 ? 0 : highZ],
+    ['27', 3, 'ABC', x => Number(x === 0)],
+    ['32', 4, 'AB', x => Number(x !== 0)],
+    ['33', 4, 'AB', x => x ? 0 : highZ],
+    ['37', 4, 'AB', x => Number(x !== 3)],
+    ['38', 4, 'AB', x => x === 3 ? 0 : highZ],
+    ['86', 4, 'AB', x => Number(x === 1 || x === 2)],
+    ['136', 4, 'AB', x => x === 1 || x === 2 ? highZ : 0],
+    ['260', 2, 'ABCDE', x => Number(x === 0)],
+    ['804', 6, 'AB', x => Number(x !== 3)],
+    ['1004', 6, 'A', x => 1 ^ x],
+    ['1034', 6, 'A', x => x],
     ['20', 2, 'ABCD', x => Number(x !== 15)],
     ['132', 4, 'AB', x => Number(x !== 3)],
   ]) {
@@ -19,6 +38,21 @@ export function addCombinationalVectors(part, pins) {
   const nand8 = part('74x30');
   for (let value = 0; value < 256; value++) {
     nand8(pins([...'ABCDEFGH'], value), { Y: Number(value !== 255) });
+  }
+
+  const buffer126 = part('74x126');
+  for (let lane = 1; lane <= 4; lane++) {
+    for (let mode = 0; mode < 4; mode++) {
+      buffer126(pins([lane + 'OE', lane + 'A'], mode),
+        { [lane + 'Y']: bit(mode, 0) ? bit(mode, 1) : highZ });
+    }
+  }
+
+  const nand13 = part('74x133');
+  const nand13Input = [...'ABCDEFGHIJKLM'];
+  nand13(pins(nand13Input, 0x1fff), { Y: 0 });
+  for (let bit = 0; bit < 13; bit++) {
+    nand13(pins(nand13Input, 0x1fff ^ (1 << bit)), { Y: 1 });
   }
 
   const decoder138 = part('74x138');

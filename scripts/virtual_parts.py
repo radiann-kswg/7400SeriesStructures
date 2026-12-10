@@ -62,14 +62,21 @@ class Device:
         return record["part"], f'{prefix}; {assessed}; {record["url"]}', self.ports, self.gates, 2
 
 
-def gates(device, operation, count, inputs):
+def gates(device, operation, count, inputs, open_collector=False):
     for index in range(1, count + 1):
-        device.gate(operation, *(f"{index}{letter}" for letter in inputs), into=f"{index}Y")
+        args = [f"{index}{letter}" for letter in inputs]
+        output = f"{index}Y"
+        if open_collector:
+            device.gate("OC", device.gate(operation, *args), into=output)
+        else:
+            device.gate(operation, *args, into=output)
 
 
-def buffered(device, groups, width):
+def buffered(device, groups, width, *, active_high=False):
     for group in range(1, groups + 1):
-        enable = device.invert(f"{group}OE")
+        enable = f"{group}OE"
+        if not active_high:
+            enable = device.invert(enable)
         for bit in range(1, width + 1):
             suffix = "" if width == 1 else str(bit)
             device.tri(f"{group}Y{suffix}", f"{group}A{suffix}", enable)
@@ -246,6 +253,25 @@ def counter93(device):
 
 
 SIMPLE = {
+    "02": ("NOR", 4, "AB"),
+    "03": ("NAND", 4, "AB", True),
+    "05": ("NOT", 6, "A", True),
+    "06": ("NOT", 6, "A", True),
+    "07": ("BUF", 6, "A", True),
+    "09": ("AND", 4, "AB", True),
+    "12": ("NAND", 3, "ABC", True),
+    "26": ("NAND", 4, "AB", True),
+    "27": ("NOR", 3, "ABC"),
+    "32": ("OR", 4, "AB"),
+    "33": ("NOR", 4, "AB", True),
+    "37": ("NAND", 4, "AB"),
+    "38": ("NAND", 4, "AB", True),
+    "86": ("XOR", 4, "AB"),
+    "136": ("XOR", 4, "AB", True),
+    "260": ("NOR", 2, "ABCDE"),
+    "804": ("NAND", 6, "AB"),
+    "1004": ("NOT", 6, "A"),
+    "1034": ("BUF", 6, "A"),
     "00": ("NAND", 4, "AB"),
     "04": ("NOT", 6, "A"),
     "08": ("AND", 4, "AB"),
@@ -284,8 +310,8 @@ def build(device, part):
         memory(device, part)
     elif part == "93":
         counter93(device)
-    elif part == "125":
-        buffered(device, 4, 1)
+    elif part in {"125", "126"}:
+        buffered(device, 4, 1, active_high=part == "126")
     elif part == "182":
         carry182(device)
     elif part == "227":

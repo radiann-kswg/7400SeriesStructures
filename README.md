@@ -56,7 +56,7 @@
 構造の型と型番別の補足:
 
 - `patterns/` — 構造の型 13 カテゴリ（バッファ / NAND・AND / NOR・OR / XOR / ラッチ・FF / デコーダ / マルチプレクサ / カウンタ / レジスタ / 算術 / パリティ / メモリ / 桁上げ先見）。一覧は [`patterns/README.md`](patterns/README.md)
-- `parts/` — 型番別の補足 32 件。一覧は [`parts/README.md`](parts/README.md)
+- `parts/` — 型番別の構造・仮想モデルの補足。一覧は [`parts/README.md`](parts/README.md)
 
 対象ファミリは、標準 TTL と手持ちにあるファミリ（H / S / LS / ALS / AS / F / HC / HCU / HCT / AHC / ACT / ABT）を優先し、その後に AC / LV / LVC などの主要ファミリへ広げる予定です。
 

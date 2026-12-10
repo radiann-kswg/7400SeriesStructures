@@ -87,6 +87,7 @@ def buffer_540_541(device, part):
 
 MODELS = {
     "30": lambda device: device.gate("NAND", *"ABCDEFGH", into="Y"),
+    "133": lambda device: device.gate("NAND", *"ABCDEFGHIJKLM", into="Y"),
     "138": decoder_138,
     "139": lambda device: dual_decoder(device, "139"),
     "151": mux_151,
