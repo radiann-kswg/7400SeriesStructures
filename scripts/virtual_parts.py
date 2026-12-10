@@ -220,8 +220,8 @@ def alu381_382(device, part):
     b = [f"B{i}" for i in range(4)]
     not_a, not_b = [device.invert(bit) for bit in a], [device.invert(bit) for bit in b]
     results = [["#0"] * 4]
-    group_g, group_p = ["#X"], ["#X"]
-    carry_out, overflow = ["#X"], ["#X"]
+    flag_outputs = ("G", "P") if part == "381" else ("CN4", "OVR")
+    flags = {pin: ["#X"] for pin in flag_outputs}
     for lhs, rhs in ((b, not_a), (a, not_b), (a, b)):
         carry, generate, propagate = "CN", "#0", []
         result = []
@@ -229,20 +229,22 @@ def alu381_382(device, part):
             carry_in = carry
             value, carry = device.sum_bit(x, y, carry)
             result.append(value)
-            p = device.gate("XOR", x, y)
-            propagate.append(p)
-            generate = device.gate("OR", device.gate("AND", x, y), device.gate("AND", p, generate))
+            if part == "381":
+                p = device.gate("XOR", x, y)
+                propagate.append(p)
+                generate = device.gate("OR", device.gate("AND", x, y), device.gate("AND", p, generate))
         results.append(result)
-        group_g.append(device.invert(generate))
-        group_p.append(device.gate("NAND", *propagate))
-        carry_out.append(carry)
-        overflow.append(device.gate("XOR", carry_in, carry))
+        if part == "381":
+            flags["G"].append(device.invert(generate))
+            flags["P"].append(device.gate("NAND", *propagate))
+        else:
+            flags["CN4"].append(carry)
+            flags["OVR"].append(device.gate("XOR", carry_in, carry))
     for op in ("XOR", "OR", "AND"):
         results.append([device.gate(op, x, y) for x, y in zip(a, b)])
     results.append(["#1"] * 4)
     for bit, choices in enumerate(zip(*results)):
         device.gate("BUF", device.select(select, list(choices)), into=f"F{bit}")
-    flags = {"G": group_g, "P": group_p} if part == "381" else {"CN4": carry_out, "OVR": overflow}
     for pin, choices in flags.items():
         device.gate("BUF", device.select(select, choices + ["#X"] * 4), into=pin)
 
