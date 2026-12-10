@@ -42,6 +42,36 @@ function combinational(op, inputs) {
   }
 }
 
+const timedOperations = ['OSC', 'PULSE', 'PULSE_ONCE', 'PULSE_NO_CLEAR'];
+
+function nextTimed(op, [enable, clear], previous, ticks, advance) {
+  let remaining = Math.max(0, previous.remaining - Number(advance));
+  if (op === 'OSC') {
+    let q = previous.q;
+    if (enable !== High) {
+      q = invert(enable);
+      remaining = 0;
+    } else if (!remaining) {
+      q = previous.clock === High ? invert(q) : Low;
+      remaining = ticks;
+    }
+    return { q, qn: invert(q), clock: enable, remaining };
+  }
+
+  let armed = previous.armed;
+  if (clear !== High) {
+    armed = clear === Low && (armed || enable === Low);
+    const q = clear === Low ? Low : X;
+    return { q, qn: invert(q), clock: enable, clear, remaining: 0, armed };
+  }
+  const clearReleased = previous.clear === Low;
+  const trigger = previous.clock === Low || (clearReleased && op !== 'PULSE_NO_CLEAR' &&
+    (op !== 'PULSE_ONCE' || armed));
+  if (enable === High && trigger && (op !== 'PULSE_ONCE' || !remaining)) remaining = ticks;
+  const q = remaining > 0 ? High : Low;
+  return { q, qn: invert(q), clock: enable, clear, remaining, armed: false };
+}
+
 function nextMemory(op, [d, trigger, pre, clr], previous) {
   const { q, qn, clock } = previous;
   const edge = op === 'FALL' ? clock === High && trigger === Low : clock === Low && trigger === High;
@@ -67,17 +97,23 @@ export class Circuit {
   #nets = new Set(constants.keys());
   #values = new Map(constants);
 
-  add(instance, modelId, connections = {}) {
+  add(instance, modelId, connections = {}, timingTicks = null) {
     if (typeof instance !== 'string' || !instance || instance.startsWith('#') || instance.includes('/@') ||
         this.#instances.has(instance))
       throw new RangeError('Invalid or duplicate instance name: ' + instance);
     const entry = catalog.get(modelId);
     if (!entry) throw new RangeError('Unknown model: ' + modelId);
     const ports = new Map(entry.model.ports.map(port => [port.pin, port]));
+    if (timingTicks !== null) {
+      const channels = entry.gates.filter(row => timedOperations.includes(row.split('|', 1)[0])).length;
+      if (!Array.isArray(timingTicks) || timingTicks.length !== channels ||
+          Array.from(timingTicks).some(tick => !Number.isInteger(tick) || tick < 1 || tick > 0x7fffffff))
+        throw new RangeError('Provide a positive tick count for each timing channel');
+    }
     const assigned = new Map();
     for (const [pin, net] of Object.entries(connections)) {
       const port = ports.get(pin);
-      if (!port || ['power', 'ground', 'nc', 'expander'].includes(port.direction))
+      if (!port || ['power', 'ground', 'nc', 'expander', 'analog'].includes(port.direction))
         throw new RangeError('Pin cannot be connected: ' + pin);
       if (typeof net !== 'string' || !net || net.startsWith('#') || net.includes('/@'))
         throw new RangeError('Invalid net name: ' + net);
@@ -88,6 +124,7 @@ export class Circuit {
       if (!port) throw new RangeError('Unknown pin: ' + key);
       if (port.direction === 'power') return '#1';
       if (port.direction === 'ground') return '#0';
+      if (port.direction === 'analog') return '#Z';
       return assigned.get(port.pin) ?? instance + '.' + port.pin;
     };
     const wire = key => {
@@ -97,11 +134,13 @@ export class Circuit {
       return net;
     };
     for (const pin of ports.keys()) wire(pin);
+    let channel = 0;
     for (const row of entry.gates) {
       const [op, output, input] = row.split('|');
-      const sequential = ['RISE', 'FALL', 'LATCH'].includes(op);
-      const memory = sequential ? { q: entry.initial, qn: invert(entry.initial), clock: X } : null;
-      this.#nodes.push({ op, output: output.split(' ').map(wire), input: input.split(' ').map(wire), memory });
+      const ticks = timedOperations.includes(op) ? (timingTicks?.[channel++] ?? 1) : 0;
+      const sequential = ticks > 0 || ['RISE', 'FALL', 'LATCH'].includes(op);
+      const memory = sequential ? { q: entry.initial, qn: invert(entry.initial), clock: X, clear: X, remaining: 0, armed: false } : null;
+      this.#nodes.push({ op, output: output.split(' ').map(wire), input: input.split(' ').map(wire), memory, ticks });
     }
     this.#instances.add(instance);
     return Object.freeze({ model: entry.model, net: terminal, read: pin => this.read(terminal(pin)) });
@@ -136,8 +175,14 @@ export class Circuit {
     let memory = new Map(sequential.map(node => [node, node.memory]));
     for (let round = 0; round < 512; round++) {
       values = this.#settle(values, memory);
-      const next = new Map(sequential.map(node => [node,
-        nextMemory(node.op, node.input.map(net => values.get(net) ?? Z), memory.get(node))]));
+      const next = new Map(sequential.map(node => {
+        const input = node.input.map(net => values.get(net) ?? Z);
+        const previous = memory.get(node);
+        const state = node.ticks
+          ? nextTimed(node.op, input, previous, node.ticks, round === 0)
+          : nextMemory(node.op, input, previous);
+        return [node, state];
+      }));
       const changed = sequential.some(node => {
         const before = memory.get(node), after = next.get(node);
         return before.q !== after.q || before.qn !== after.qn;

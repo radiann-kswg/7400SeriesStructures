@@ -1,3 +1,4 @@
+import { addTimingVectors } from './timing-vectors.mjs';
 import { addRareVectors } from './rare-vectors.mjs';
 import { addLegacyVectors } from './legacy-vectors.mjs';
 import { addBusVectors } from './bus-vectors.mjs';
@@ -16,7 +17,7 @@ const pins = (names, word, open = false) => Object.fromEntries(names.map((name, 
   [name, bit(word, i) && open ? Z : bit(word, i)]));
 const word = (prefix, length, offset = 0) => Array.from({ length }, (_, i) => prefix + (i + offset));
 
-function part(id, connect) {
+function part(id, connect, timingTicks) {
   const model = models.find(model => model.id === id);
   const mapped = new Map(model.ports.filter(port => port.direction !== 'nc').map(port => [port.name, port.pin]));
   const translate = values => Object.fromEntries(Object.entries(values).map(([name, value]) => {
@@ -24,7 +25,7 @@ function part(id, connect) {
     return [mapped.get(name), value];
   }));
   const steps = [];
-  vectors.push({ id, connect, steps });
+  vectors.push({ id, connect, timingTicks, steps });
   return (drive, expect = {}) => steps.push({ drive: translate(drive), expect: translate(expect) });
 }
 
@@ -279,6 +280,7 @@ addCounterVectors(part, pins);
 addBusVectors(part, pins);
 addLegacyVectors(part, pins);
 addRareVectors(part, pins);
+addTimingVectors(part);
 
 const pinout244 = vectors.find(vector => vector.id === '74x244');
 pinout244.steps.push(
@@ -286,8 +288,8 @@ pinout244.steps.push(
   { drive: { 11: 0, 17: 1 }, expect: { 3: 1, 5: 0, 7: 0, 9: 0 } },
 );
 
-for (const { id, connect, steps } of vectors) {
-  const circuit = new Circuit(), device = circuit.add('D', id, connect);
+for (const { id, connect, timingTicks, steps } of vectors) {
+  const circuit = new Circuit(), device = circuit.add('D', id, connect, timingTicks);
   for (const [index, { drive, expect }] of steps.entries()) {
     for (const [pin, value] of Object.entries(drive)) circuit.drive(device.net(pin), value);
     circuit.step();

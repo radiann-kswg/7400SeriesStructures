@@ -600,6 +600,30 @@
     "pinLayout": "CLR:input 1K:input 1J:input 1PRE:input 1Q:output 1QN:output GND:ground 2QN:output 2Q:output 2PRE:input 2J:input 2K:input CLK:input VCC:power"
   },
   {
+    "part": "74x123",
+    "manufacturer": "Toshiba",
+    "variant": "TC74HC123AP",
+    "package": "PDIP-16",
+    "document": "TC74HC123AP/AF, 2016-12-02",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://toshiba-semicon-storage.com/info/TC74HC123AP_datasheet_en_20161202.pdf?did=8561&prodName=TC74HC123AP",
+    "pinLayout": "1AN:input 1B:input 1CLR:input 1QN:output 2Q:output 2CX:analog 2RX_CX:analog GND:ground 2AN:input 2B:input 2CLR:input 2QN:output 1Q:output 1CX:analog 1RX_CX:analog VCC:power"
+  },
+  {
+    "part": "74x124",
+    "manufacturer": "TI",
+    "variant": "SN74S124N",
+    "package": "PDIP-16",
+    "document": "SDLS201A, 2004-04",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn54s124.pdf",
+    "pinLayout": "2FC:analog 1FC:analog 1RNG:analog 1CX1:analog 1CX2:analog 1EN:input 1Y:output OSC_GND:ground GND:ground 2Y:output 2EN:input 2CX1:analog 2CX2:analog 2RNG:analog OSC_VCC:power VCC:power"
+  },
+  {
     "part": "74x125",
     "manufacturer": "TI",
     "variant": "SN74HC125N",
@@ -1054,6 +1078,18 @@
     "confidence": 92,
     "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=581",
     "pinLayout": "CLR:input J:input KN:input A:input B:input C:input D:input GND:ground LOAD:input CLK:input QDN:output QD:output QC:output QB:output QA:output VCC:power"
+  },
+  {
+    "part": "74x221",
+    "manufacturer": "TI",
+    "variant": "CD74HC221E",
+    "package": "PDIP-16",
+    "document": "SCHS166F, 2003-10",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc221.pdf",
+    "pinLayout": "1AN:input 1B:input 1CLR:input 1QN:output 2Q:output 2CX:analog 2RX_CX:analog GND:ground 2AN:input 2B:input 2CLR:input 2QN:output 1Q:output 1CX:analog 1RX_CX:analog VCC:power"
   },
   {
     "part": "74x227",
@@ -1666,6 +1702,18 @@
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls399.pdf",
     "pinLayout": "WS:input QA:output A1:input A2:input B2:input B1:input QB:output GND:ground CLK:input QC:output C1:input C2:input D2:input D1:input QD:output VCC:power"
+  },
+  {
+    "part": "74x423",
+    "manufacturer": "Toshiba",
+    "variant": "TC74HC423AP",
+    "package": "PDIP-16",
+    "document": "TC74HC423AP/AF, 2014-03-01",
+    "pages": "pp.1–3",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://toshiba.semicon-storage.com/jp/semiconductor/product/general-purpose-logic-ics/detail.TC74HC423AP.html",
+    "pinLayout": "1AN:input 1B:input 1CLR:input 1QN:output 2Q:output 2CX:analog 2RX_CX:analog GND:ground 2AN:input 2B:input 2CLR:input 2QN:output 1Q:output 1CX:analog 1RX_CX:analog VCC:power"
   },
   {
     "part": "74x461",

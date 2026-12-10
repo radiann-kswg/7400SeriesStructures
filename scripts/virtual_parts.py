@@ -307,6 +307,16 @@ SIMPLE = {
 }
 
 
+def timing_device(device, part):
+    for lane in (1, 2):
+        if part == "124":
+            device.add("OSC", [f"{lane}Y"], device.invert(f"{lane}EN"))
+        else:
+            op = {"123": "PULSE", "221": "PULSE_ONCE", "423": "PULSE_NO_CLEAR"}[part]
+            trigger = device.gate("AND", device.invert(f"{lane}AN"), f"{lane}B")
+            device.add(op, [f"{lane}Q", f"{lane}QN"], trigger, f"{lane}CLR")
+
+
 def build(device, part):
     if part in SIMPLE:
         gates(device, *SIMPLE[part])
@@ -322,6 +332,8 @@ def build(device, part):
         LEGACY_LOGIC[part](device)
     elif part in RARE_MODELS:
         RARE_MODELS[part](device, part)
+    elif part in {"123", "124", "221", "423"}:
+        timing_device(device, part)
     elif part == "23":
         for i in (1, 2):
             data = device.gate("OR", *(f"{i}{letter}" for letter in "ABCD"))

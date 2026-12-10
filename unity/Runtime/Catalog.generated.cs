@@ -902,6 +902,26 @@ namespace RadianN.Logic7400
                     "MUX|n4|9 11 n3",
                     "FALL|9 8|n4 13 10 1",
                 }, (Level)2),
+            new Model("74x123", "Toshiba TC74HC123AP PDIP-16, TC74HC123AP/AF, 2016-12-02 pp.1–2; reviewed 2026-12-10 (95%); https://toshiba-semicon-storage.com/info/TC74HC123AP_datasheet_en_20161202.pdf?did=8561&prodName=TC74HC123AP",
+                new[] { "1|1AN|input", "2|1B|input", "3|1CLR|input", "4|1QN|output", "5|2Q|output", "6|2CX|analog", "7|2RX_CX|analog", "8|GND|ground", "9|2AN|input", "10|2B|input", "11|2CLR|input", "12|2QN|output", "13|1Q|output", "14|1CX|analog", "15|1RX_CX|analog", "16|VCC|power" },
+                new[]
+                {
+                    "NOT|n1|1",
+                    "AND|n2|n1 2",
+                    "PULSE|13 4|n2 3",
+                    "NOT|n3|9",
+                    "AND|n4|n3 10",
+                    "PULSE|5 12|n4 11",
+                }, (Level)2),
+            new Model("74x124", "TI SN74S124N PDIP-16, SDLS201A, 2004-04 pp.1–2; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/sn54s124.pdf",
+                new[] { "1|2FC|analog", "2|1FC|analog", "3|1RNG|analog", "4|1CX1|analog", "5|1CX2|analog", "6|1EN|input", "7|1Y|output", "8|OSC_GND|ground", "9|GND|ground", "10|2Y|output", "11|2EN|input", "12|2CX1|analog", "13|2CX2|analog", "14|2RNG|analog", "15|OSC_VCC|power", "16|VCC|power" },
+                new[]
+                {
+                    "NOT|n1|6",
+                    "OSC|7|n1",
+                    "NOT|n2|11",
+                    "OSC|10|n2",
+                }, (Level)2),
             new Model("74x125", "TI SN74HC125N PDIP-14, SCLS104F, 2021-04 pp.3, 11; reviewed 2026-12-10 (96%); https://www.ti.com/lit/ds/symlink/sn74hc125.pdf",
                 new[] { "1|1OE|input", "2|1A|input", "3|1Y|tri_state", "4|2OE|input", "5|2A|input", "6|2Y|tri_state", "7|GND|ground", "8|3Y|tri_state", "9|3A|input", "10|3OE|input", "11|4Y|tri_state", "12|4A|input", "13|4OE|input", "14|VCC|power" },
                 new[]
@@ -2379,6 +2399,17 @@ namespace RadianN.Logic7400
                     "RISE|13|n4 10 #1 1",
                     "MUX|n5|9 7 13",
                     "RISE|12 11|n5 10 #1 1",
+                }, (Level)2),
+            new Model("74x221", "TI CD74HC221E PDIP-16, SCHS166F, 2003-10 pp.1–2; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/cd74hc221.pdf",
+                new[] { "1|1AN|input", "2|1B|input", "3|1CLR|input", "4|1QN|output", "5|2Q|output", "6|2CX|analog", "7|2RX_CX|analog", "8|GND|ground", "9|2AN|input", "10|2B|input", "11|2CLR|input", "12|2QN|output", "13|1Q|output", "14|1CX|analog", "15|1RX_CX|analog", "16|VCC|power" },
+                new[]
+                {
+                    "NOT|n1|1",
+                    "AND|n2|n1 2",
+                    "PULSE_ONCE|13 4|n2 3",
+                    "NOT|n3|9",
+                    "AND|n4|n3 10",
+                    "PULSE_ONCE|5 12|n4 11",
                 }, (Level)2),
             new Model("74x227", "TI SN74LS227N PDIP-20, March 1985 revision PDF pp.2–4 (print pp.2-13–2-15); reviewed 2026-12-10 (90%); https://cdn.semikey.com/upload/pdfs/38/00/38000a8f1a33203ab5110604491913be.pdf#page=2",
                 new[] { "1|OE|input", "2|IRE|input", "3|IR|output", "4|LDCK|input", "5|D0|input", "6|NC|nc", "7|D1|input", "8|D2|input", "9|D3|input", "10|GND|ground", "11|CLR|input", "12|Q3|open_collector", "13|Q2|open_collector", "14|Q1|open_collector", "15|NC|nc", "16|Q0|open_collector", "17|OR|output", "18|ORE|input", "19|UNCK|input", "20|VCC|power" },
@@ -4715,6 +4746,17 @@ namespace RadianN.Logic7400
                     "RISE|10|n3 9 #1 #1",
                     "MUX|n4|1 14 13",
                     "RISE|15|n4 9 #1 #1",
+                }, (Level)2),
+            new Model("74x423", "Toshiba TC74HC423AP PDIP-16, TC74HC423AP/AF, 2014-03-01 pp.1–3; reviewed 2026-12-10 (95%); https://toshiba.semicon-storage.com/jp/semiconductor/product/general-purpose-logic-ics/detail.TC74HC423AP.html",
+                new[] { "1|1AN|input", "2|1B|input", "3|1CLR|input", "4|1QN|output", "5|2Q|output", "6|2CX|analog", "7|2RX_CX|analog", "8|GND|ground", "9|2AN|input", "10|2B|input", "11|2CLR|input", "12|2QN|output", "13|1Q|output", "14|1CX|analog", "15|1RX_CX|analog", "16|VCC|power" },
+                new[]
+                {
+                    "NOT|n1|1",
+                    "AND|n2|n1 2",
+                    "PULSE_NO_CLEAR|13 4|n2 3",
+                    "NOT|n3|9",
+                    "AND|n4|n3 10",
+                    "PULSE_NO_CLEAR|5 12|n4 11",
                 }, (Level)2),
             new Model("74x461", "MMI SN74LS461NS PDIP-24, MMI Bipolar LSI Databook, 4th ed. 印刷 pp.8-4–8-5 / PDF pp.187–188; reviewed 2026-12-10 (92%); https://ftpmirror.your.org/pub/misc/bitsavers/components/mmi/_dataBooks/1981_MMI_Biploar_LSI_Databook_4ed.pdf#page=187",
                 new[] { "1|CLK|input", "2|I0|input", "3|D0|input", "4|D1|input", "5|D2|input", "6|D3|input", "7|D4|input", "8|D5|input", "9|D6|input", "10|D7|input", "11|I1|input", "12|GND|ground", "13|OC|input", "14|CO|output", "15|Q7|output", "16|Q6|output", "17|Q5|output", "18|Q4|output", "19|Q3|output", "20|Q2|output", "21|Q1|output", "22|Q0|output", "23|CI|input", "24|VCC|power" },

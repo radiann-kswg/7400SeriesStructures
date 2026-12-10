@@ -58,6 +58,8 @@
 | [74x112](74x112.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期プリセットとクリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x113](74x113.md) | 非同期プリセット付きの立ち下がり JK フリップフロップを2回路。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x114](74x114.md) | クロックと非同期クリアを共有する2回路の JK フリップフロップ。個別にプリセットできる。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x123](74x123.md) | 再トリガ可能な単安定回路。A の立ち下がり、B の立ち上がりと有効条件下でのクリア解除でパルスを開始する。幅はシミュレーションステップ数で指定する。 | [08](../patterns/08_counters/README.md) |
+| [74x124](74x124.md) | 2チャネルのデジタル発振出力。半周期をシミュレーションステップ数で指定し、停止中の出力を High にする。周波数端子の電圧や外付けコンデンサはホスト側で指定した半周期に置き換える。 | [08](../patterns/08_counters/README.md) |
 | [74x125](74x125.md) | Quad bus buffer with 3-state outputs | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x126](74x126.md) | チャネルごとに High で有効になる三状態バッファを4回路。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x132](74x132.md) | シュミット入力の2入力NANDを4回路収録する。仮想モデルは確定した論理レベルを入力として扱う。 | [02](../patterns/02_nand_and_gates/README.md) |
@@ -96,6 +98,7 @@
 | [74x193](74x193.md) | 上下独立のクロックと非同期ロード・クリアを備える4ビット2進カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x194](74x194.md) | 左右シフト、保持、並列ロードと非同期クリアを持つ4ビットシフトレジスタ。 | [09](../patterns/09_registers/README.md) |
 | [74x195](74x195.md) | 同期並列ロードと非同期クリア付きの4ビットシフトレジスタ。先頭段に J と負論理 K の入力を持つ。 | [09](../patterns/09_registers/README.md) |
+| [74x221](74x221.md) | パルスの途中で新しいトリガを受けても延長しない単安定回路。幅はシミュレーションステップ数で指定する。 | [08](../patterns/08_counters/README.md) |
 | [74x227](74x227.md) | 16 x 4 synchronous FIFO memory (open-collector outputs) | [12](../patterns/12_memory_storage/README.md) |
 | [74x237](74x237.md) | アドレスラッチ付き3→8デコーダ。選択出力は High。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x238](74x238.md) | 3本のストローブを備え、選択出力が High になる3→8デコーダ。 | [06](../patterns/06_encoders_decoders/README.md) |
@@ -147,6 +150,7 @@
 | [74x395](74x395.md) | 立ち下がりでシフトまたは並列ロードする4ビットレジスタ。出力禁止中にも直列出力を利用できる。 | [09](../patterns/09_registers/README.md) |
 | [74x396](74x396.md) | 4ビット×2段の並列アクセスシフトレジスタ。ストローブ禁止中は出力を Low にする。 | [09](../patterns/09_registers/README.md) |
 | [74x399](74x399.md) | 2本の4ビット入力から選んだ語をクロックの立ち上がりで保存する。 | [09](../patterns/09_registers/README.md) |
+| [74x423](74x423.md) | 再トリガ可能な単安定回路。A または B の条件付きエッジで動作し、クリア解除単独ではパルスを開始しない。 | [08](../patterns/08_counters/README.md) |
 | [74x461](74x461.md) | 同期クリア・保持・ロード・加算を選べるカスケード対応の8ビットカウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x521](74x521.md) | 8ビットがすべて一致し、イネーブルが Low のとき一致出力が Low になる。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x533](74x533.md) | 8回路の反転 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |

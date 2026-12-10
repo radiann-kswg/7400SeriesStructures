@@ -15,7 +15,10 @@ foreach (var scenario in document.RootElement.EnumerateArray())
         ? map.EnumerateObject().ToDictionary(property => property.Name, property => property.Value.GetString())
         : null;
     var circuit = new Circuit();
-    Device device = circuit.Add("D", id, connections);
+    var ticks = scenario.TryGetProperty("timingTicks", out var configuration)
+        ? configuration.EnumerateArray().Select(value => value.GetInt32()).ToArray()
+        : null;
+    Device device = circuit.Add("D", id, connections, ticks);
     foreach (JsonElement step in scenario.GetProperty("steps").EnumerateArray())
     {
         count++;

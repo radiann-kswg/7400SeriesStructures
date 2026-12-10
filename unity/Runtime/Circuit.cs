@@ -81,13 +81,23 @@ namespace RadianN.Logic7400
         private static Level Read(Dictionary<string, Level> net, string key) =>
             net.TryGetValue(key, out var value) ? value : Z;
 
-        public Device Add(string instance, string modelId, IReadOnlyDictionary<string, string> connections = null)
+        public Device Add(string instance, string modelId, IReadOnlyDictionary<string, string> connections = null) =>
+            Add(instance, modelId, connections, null);
+
+        public Device Add(string instance, string modelId, IReadOnlyDictionary<string, string> connections,
+            IReadOnlyList<int> timingTicks)
         {
             if (string.IsNullOrEmpty(instance) || instance.StartsWith("#", StringComparison.Ordinal) ||
                 instance.Contains("/@") || instances.Contains(instance))
                 throw new ArgumentException("Invalid or duplicate instance name", nameof(instance));
             if (!Catalog.TryGetValue(modelId, out var model))
                 throw new ArgumentException("Unknown model: " + modelId, nameof(modelId));
+            if (timingTicks != null)
+            {
+                int channels = model.Gates.Count(row => IsTimed(row.Substring(0, row.IndexOf('|'))));
+                if (timingTicks.Count != channels || timingTicks.Any(tick => tick < 1))
+                    throw new ArgumentException("Provide a positive tick count for each timing channel", nameof(timingTicks));
+            }
             var ports = model.Ports.ToDictionary(port => port.Pin, StringComparer.Ordinal);
             if (connections != null)
             {
@@ -95,7 +105,7 @@ namespace RadianN.Logic7400
                 {
                     if (!ports.TryGetValue(connection.Key, out var port) ||
                         port.Direction == "power" || port.Direction == "ground" || port.Direction == "nc" ||
-                        port.Direction == "expander")
+                        port.Direction == "expander" || port.Direction == "analog")
                         throw new ArgumentException("Pin cannot be connected: " + connection.Key, nameof(connections));
                     var name = connection.Value;
                     if (string.IsNullOrEmpty(name) || name.StartsWith("#", StringComparison.Ordinal) || name.Contains("/@"))
@@ -109,6 +119,7 @@ namespace RadianN.Logic7400
                 string name = instance + "." + port.Pin;
                 if (port.Direction == "power") name = "#1";
                 else if (port.Direction == "ground") name = "#0";
+                else if (port.Direction == "analog") name = "#Z";
                 else if (connections != null && connections.TryGetValue(port.Pin, out var assigned)) name = assigned;
                 terminals.Add(port.Pin, name);
                 nets.Add(name);
@@ -121,12 +132,14 @@ namespace RadianN.Logic7400
                 return name;
             }
 
+            int channel = 0;
             foreach (var row in model.Gates)
             {
                 var fields = row.Split('|');
                 var output = fields[1].Split(' ').Select(Wire).ToArray();
                 var input = fields[2].Split(' ').Select(Wire).ToArray();
-                nodes.Add(new Node(fields[0], output, input, model.Initial));
+                int ticks = IsTimed(fields[0]) ? (timingTicks?[channel++] ?? 1) : 0;
+                nodes.Add(new Node(fields[0], output, input, model.Initial, ticks));
             }
             instances.Add(instance);
             return new Device(this, model, terminals);
@@ -173,7 +186,9 @@ namespace RadianN.Logic7400
                 foreach (var node in sequential)
                 {
                     State before = memory[node];
-                    State after = NextMemory(node, candidate, before);
+                    State after = node.Ticks == 0
+                        ? NextMemory(node, candidate, before)
+                        : NextTimed(node, candidate, before, round == 0);
                     changed |= before.Q != after.Q || before.Qn != after.Qn;
                     next.Add(node, after);
                 }
@@ -252,6 +267,41 @@ namespace RadianN.Logic7400
             }
         }
 
+        private static bool IsTimed(string op) =>
+            op == "OSC" || op == "PULSE" || op == "PULSE_ONCE" || op == "PULSE_NO_CLEAR";
+
+        private static State NextTimed(Node node, Dictionary<string, Level> candidate, State before, bool advance)
+        {
+            Level enable = Read(candidate, node.Input[0]);
+            int remaining = Math.Max(0, before.Remaining - (advance ? 1 : 0));
+            if (node.Operation == "OSC")
+            {
+                if (enable != High)
+                {
+                    Level idle = Invert(enable);
+                    return new State(idle, Invert(idle), enable);
+                }
+                if (remaining > 0) return new State(before.Q, Invert(before.Q), enable, remaining);
+                Level wave = before.Clock == High ? Invert(before.Q) : Low;
+                return new State(wave, Invert(wave), enable, node.Ticks);
+            }
+
+            Level clear = Read(candidate, node.Input[1]);
+            if (clear != High)
+            {
+                Level inactive = clear == Low ? Low : X;
+                bool armed = clear == Low && (before.Armed || enable == Low);
+                return new State(inactive, Invert(inactive), enable, 0, clear, armed);
+            }
+            bool once = node.Operation == "PULSE_ONCE";
+            bool resetTrigger = before.Control == Low && node.Operation != "PULSE_NO_CLEAR" &&
+                (!once || before.Armed);
+            if (enable == High && (before.Clock == Low || resetTrigger) && (!once || remaining == 0))
+                remaining = node.Ticks;
+            Level value = remaining > 0 ? High : Low;
+            return new State(value, Invert(value), enable, remaining, clear);
+        }
+
         private static State NextMemory(Node node, Dictionary<string, Level> candidate, State before)
         {
             Level d = Read(candidate, node.Input[0]);
@@ -278,13 +328,18 @@ namespace RadianN.Logic7400
 
         private readonly struct State
         {
-            public readonly Level Q, Qn, Clock;
+            public readonly Level Q, Qn, Clock, Control;
+            public readonly int Remaining;
+            public readonly bool Armed;
 
-            public State(Level q, Level qn, Level clock)
+            public State(Level q, Level qn, Level clock, int remaining = 0, Level control = X, bool armed = false)
             {
                 Q = q;
                 Qn = qn;
                 Clock = clock;
+                Control = control;
+                Remaining = remaining;
+                Armed = armed;
             }
         }
 
@@ -293,14 +348,16 @@ namespace RadianN.Logic7400
             public readonly string Operation;
             public readonly string[] Output, Input;
             public readonly bool Sequential;
+            public readonly int Ticks;
             public State Memory;
 
-            public Node(string operation, string[] output, string[] input, Level initial)
+            public Node(string operation, string[] output, string[] input, Level initial, int ticks)
             {
                 Operation = operation;
                 Output = output;
                 Input = input;
-                Sequential = operation == "RISE" || operation == "FALL" || operation == "LATCH";
+                Ticks = ticks;
+                Sequential = ticks > 0 || operation == "RISE" || operation == "FALL" || operation == "LATCH";
                 Memory = new State(initial, Invert(initial), X);
             }
         }
