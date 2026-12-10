@@ -1,0 +1,12 @@
+{
+  "name": "@radiann-kswg/7400-series-structures",
+  "version": "0.1.0",
+  "description": "Digital logic IC and KiCad-derived circuit models",
+  "type": "module",
+  "exports": "./js/index.mjs",
+  "files": [
+    "js",
+    "unity/Documentation~/usage.md"
+  ],
+  "license": "MIT"
+}
