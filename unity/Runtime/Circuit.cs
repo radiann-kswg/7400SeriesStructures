@@ -232,6 +232,7 @@ namespace RadianN.Logic7400
             switch (node.Operation)
             {
                 case "BUF": return Binary(a);
+                case "DEFAULT": return Binary(a == Z ? input[1] : a);
                 case "NOT": return Invert(a);
                 case "AND": return Fold(input, Low);
                 case "NAND": return Invert(Fold(input, Low));

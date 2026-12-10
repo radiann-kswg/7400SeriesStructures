@@ -28,6 +28,7 @@ function combinational(op, inputs) {
   const [a, b, c] = inputs;
   switch (op) {
     case 'BUF': return binary(a);
+    case 'DEFAULT': return binary(a === Z ? b : a);
     case 'NOT': return invert(a);
     case 'AND': return fold(inputs, Low);
     case 'NAND': return invert(fold(inputs, Low));

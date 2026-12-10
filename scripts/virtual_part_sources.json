@@ -156,6 +156,18 @@
     "pinLayout": "1A:input 1Y:output 2A:input 2Y:output 3A:input 3Y:output GND:ground 4Y:output 4A:input 5Y:output 5A:input 6Y:output 6A:input VCC:power"
   },
   {
+    "part": "74x15",
+    "manufacturer": "TI",
+    "variant": "SN74ALS15AN",
+    "package": "PDIP-14",
+    "document": "1986 ALS/AS Logic Data Book, 1986-05 改訂",
+    "pages": "印刷 p.2-37 / PDF p.76",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf#page=76",
+    "pinLayout": "1A:input 1B:input 2A:input 2B:input 2C:input 2Y:output GND:ground 3Y:output 3A:input 3B:input 3C:input 1Y:output 1C:input VCC:power"
+  },
+  {
     "part": "74x20",
     "manufacturer": "TI",
     "variant": "SN74LS20N",
@@ -189,7 +201,7 @@
     "checked": "2026-12-10",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn5423.pdf",
-    "pinLayout": "1X:expander 1A:input 1B:input 1G:input 1C:input 1D:input 1Y:output GND:ground 2Y:output 2A:input 2B:input 2G:input 2C:input 2D:input 1XN:expander VCC:power"
+    "pinLayout": "1X:input 1A:input 1B:input 1G:input 1C:input 1D:input 1Y:output GND:ground 2Y:output 2A:input 2B:input 2G:input 2C:input 2D:input 1XN:input VCC:power"
   },
   {
     "part": "74x26",
@@ -252,6 +264,30 @@
     "pinLayout": "1Y:output 1A:input 1B:input 2Y:output 2A:input 2B:input GND:ground 3A:input 3B:input 3Y:output 4A:input 4B:input 4Y:output VCC:power"
   },
   {
+    "part": "74x34",
+    "manufacturer": "TI",
+    "variant": "SN74ALS34N",
+    "package": "PDIP-14",
+    "document": "D2261, 1986-05 改訂",
+    "pages": "印刷 p.2-65 / PDF p.104",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf#page=104",
+    "pinLayout": "1A:input 1Y:output 2A:input 2Y:output 3A:input 3Y:output GND:ground 4Y:output 4A:input 5Y:output 5A:input 6Y:output 6A:input VCC:power"
+  },
+  {
+    "part": "74x36",
+    "manufacturer": "TI",
+    "variant": "SN74F36N",
+    "package": "PDIP-14",
+    "document": "D2932, 1987-03",
+    "pages": "印刷 p.2-25 / PDF p.47",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1987_TI_F_Logic_Data_Book.pdf#page=47",
+    "pinLayout": "1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3Y:output 3A:input 3B:input 4Y:output 4A:input 4B:input VCC:power"
+  },
+  {
     "part": "74x37",
     "manufacturer": "TI",
     "variant": "SN74LS37N",
@@ -276,6 +312,18 @@
     "pinLayout": "1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3Y:output 3A:input 3B:input 4Y:output 4A:input 4B:input VCC:power"
   },
   {
+    "part": "74x40",
+    "manufacturer": "TI",
+    "variant": "SN74LS40N",
+    "package": "PDIP-14",
+    "document": "1981 TTL Data Book, 2nd ed.",
+    "pages": "印刷 p.5-14 / PDF p.87",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=87",
+    "pinLayout": "1A:input 1B:input NC:nc 1C:input 1D:input 1Y:output GND:ground 2Y:output 2A:input 2B:input NC:nc 2C:input 2D:input VCC:power"
+  },
+  {
     "part": "74x42",
     "manufacturer": "Toshiba",
     "variant": "TC74HC42AP",
@@ -286,6 +334,90 @@
     "confidence": 95,
     "url": "https://toshiba-semicon-storage.com/info/TC74HC42AP_datasheet_en_20140301.pdf?did=16292&prodName=TC74HC42AP",
     "pinLayout": "Y0:output Y1:output Y2:output Y3:output Y4:output Y5:output Y6:output GND:ground Y7:output Y8:output Y9:output D:input C:input B:input A:input VCC:power"
+  },
+  {
+    "part": "74x47",
+    "manufacturer": "TI",
+    "variant": "SN74LS47N",
+    "package": "PDIP-16",
+    "document": "SDLS111, 1988-03",
+    "pages": "pp.1–3",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls47.pdf",
+    "pinLayout": "B:input C:input LT:input BI_RBO:inout RBI:input D:input A:input GND:ground e:output d:output c:output b:output a:output g:output f:output VCC:power"
+  },
+  {
+    "part": "74x50",
+    "manufacturer": "TI",
+    "variant": "SN7450N",
+    "package": "PDIP-14",
+    "document": "1981 TTL Data Book, 2nd ed.",
+    "pages": "印刷 p.5-16 / PDF p.89",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=89",
+    "pinLayout": "1A:input 2A:input 2B:input 2C:input 2D:input 2Y:output GND:ground 1Y:output 1C:input 1D:input X:input XN:input 1B:input VCC:power"
+  },
+  {
+    "part": "74x51",
+    "manufacturer": "TI",
+    "variant": "SN74LS51N",
+    "package": "PDIP-14",
+    "document": "1981 TTL Data Book, 2nd ed.",
+    "pages": "印刷 p.5-16 / PDF p.89",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=89",
+    "pinLayout": "1A:input 2A:input 2B:input 2C:input 2D:input 2Y:output GND:ground 1Y:output 1D:input 1E:input 1F:input 1B:input 1C:input VCC:power"
+  },
+  {
+    "part": "74x53",
+    "manufacturer": "TI",
+    "variant": "SN7453N",
+    "package": "PDIP-14",
+    "document": "1981 TTL Data Book, 2nd ed.",
+    "pages": "印刷 p.5-17 / PDF p.90",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=90",
+    "pinLayout": "A:input C:input D:input E:input F:input NC:nc GND:ground Y:output G:input H:input X:input XN:input B:input VCC:power"
+  },
+  {
+    "part": "74x54",
+    "manufacturer": "TI",
+    "variant": "SN74LS54N",
+    "package": "PDIP-14",
+    "document": "1981 TTL Data Book, 2nd ed.",
+    "pages": "印刷 p.5-18 / PDF p.91",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=91",
+    "pinLayout": "A:input B:input C:input D:input E:input Y:output GND:ground NC:nc F:input G:input H:input I:input J:input VCC:power"
+  },
+  {
+    "part": "74x60",
+    "manufacturer": "TI",
+    "variant": "SN7460N",
+    "package": "PDIP-14",
+    "document": "SN5460/SN54H60/SN7460/SN74H60, 1983-12 改訂",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.pulsar-cad.com/datasheets/33/02/00000000233.pdf",
+    "pinLayout": "1A:input 1B:input 1C:input 2A:input 2B:input 2C:input GND:ground 2D:input 2XN:output 2X:output 1X:output 1XN:output 1D:input VCC:power"
+  },
+  {
+    "part": "74x64",
+    "manufacturer": "TI",
+    "variant": "SN74S64N",
+    "package": "PDIP-14",
+    "document": "1981 TTL Data Book, 2nd ed.",
+    "pages": "印刷 p.5-20 / PDF p.93",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=93",
+    "pinLayout": "A:input E:input F:input G:input H:input I:input GND:ground Y:output J:input K:input B:input C:input D:input VCC:power"
   },
   {
     "part": "74x73",
@@ -346,6 +478,18 @@
     "confidence": 95,
     "url": "https://pulsar-cad.com/datasheets/39/02/00000000239.pdf",
     "pinLayout": "SUM1:output A1:input B1:input VCC:power C0:input NC:nc NC:nc NC:nc NC:nc C2:output GND:ground SUM2:output B2:input A2:input"
+  },
+  {
+    "part": "74x85",
+    "manufacturer": "TI",
+    "variant": "SN74LS85N",
+    "package": "PDIP-16",
+    "document": "SDLS123, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls85.pdf",
+    "pinLayout": "B3:input LT_IN:input EQ_IN:input GT_IN:input GT:output EQ:output LT:output GND:ground B0:input A0:input B1:input A1:input A2:input B2:input A3:input VCC:power"
   },
   {
     "part": "74x86",
@@ -538,6 +682,18 @@
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc139.pdf",
     "pinLayout": "~{1G}:input 1A:input 1B:input ~{1Y0}:output ~{1Y1}:output ~{1Y2}:output ~{1Y3}:output GND:ground ~{2Y3}:output ~{2Y2}:output ~{2Y1}:output ~{2Y0}:output 2B:input 2A:input ~{2G}:input VCC:power"
+  },
+  {
+    "part": "74x141",
+    "manufacturer": "TI",
+    "variant": "SN74141N",
+    "package": "PDIP-16",
+    "document": "DL-S 7211801, 1972-12",
+    "pages": "印刷 p.7-138 / PDF p.395",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=395",
+    "pinLayout": "Y8:output Y9:output A:input D:input VCC:power B:input C:input Y2:output Y3:output Y7:output Y6:output GND:ground Y4:output Y5:output Y1:output Y0:output"
   },
   {
     "part": "74x145",
@@ -972,6 +1128,30 @@
     "pinLayout": "DIR:input A1:inout A2:inout A3:inout A4:inout A5:inout A6:inout A7:inout A8:inout GND:ground B8:inout B7:inout B6:inout B5:inout B4:inout B3:inout B2:inout B1:inout OE:input VCC:power"
   },
   {
+    "part": "74x247",
+    "manufacturer": "TI",
+    "variant": "SN74LS247N",
+    "package": "PDIP-16",
+    "document": "SDLS083, 1988-03",
+    "pages": "pp.1–3",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls247.pdf",
+    "pinLayout": "B:input C:input LT:input BI_RBO:inout RBI:input D:input A:input GND:ground e:output d:output c:output b:output a:output g:output f:output VCC:power"
+  },
+  {
+    "part": "74x249",
+    "manufacturer": "TI",
+    "variant": "SN74LS249N",
+    "package": "PDIP-16",
+    "document": "DL-S 7612078, 1976-10 改訂",
+    "pages": "印刷 pp.7-351–7-353 / PDF pp.608–610",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=608",
+    "pinLayout": "B:input C:input LT:input BI_RBO:inout RBI:input D:input A:input GND:ground e:output d:output c:output b:output a:output g:output f:output VCC:power"
+  },
+  {
     "part": "74x251",
     "manufacturer": "TI",
     "variant": "SN74HC251N",
@@ -1344,6 +1524,18 @@
     "pinLayout": "CLK:input 1SUM:output 1S/A:input 1B:input 1A:input 2A:input 2B:input 2S/A:input 2SUM:output GND:ground CLR:input 3SUM:output 3S/A:input 3B:input 3A:input 4A:input 4B:input 4S/A:input 4SUM:output VCC:power"
   },
   {
+    "part": "74x386",
+    "manufacturer": "TI",
+    "variant": "SN74LS386N",
+    "package": "PDIP-14",
+    "document": "DL-S 7612118, 1976-10 改訂",
+    "pages": "印刷 p.7-487 / PDF p.744",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf#page=744",
+    "pinLayout": "1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3A:input 3B:input 3Y:output 4Y:output 4A:input 4B:input VCC:power"
+  },
+  {
     "part": "74x390",
     "manufacturer": "TI",
     "variant": "CD74HC390E",
@@ -1654,6 +1846,18 @@
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc688.pdf",
     "pinLayout": "OE:input P0:input Q0:input P1:input Q1:input P2:input Q2:input P3:input Q3:input GND:ground P4:input Q4:input P5:input Q5:input P6:input Q6:input P7:input Q7:input EQ_N:output VCC:power"
+  },
+  {
+    "part": "74x725",
+    "manufacturer": "Signetics",
+    "variant": "N74F725N",
+    "package": "PDIP-24",
+    "document": "853-1369, 1989-09-20",
+    "pages": "印刷 pp.143–146 / PDF pp.156–159",
+    "checked": "2026-12-10",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/signetics/_dataBooks/1990_Signetics_FAST_Supplement.pdf#page=156",
+    "pinLayout": "D0a:input D0b:input D0c:input D0d:input Q0:output Q1:output GND:ground Q2:output Q3:output D3a:input D3b:input D3c:input D3d:input D2d:input D2c:input D2b:input D2a:input VCC:power D1d:input D1c:input D1b:input D1a:input S1:input S0:input"
   },
   {
     "part": "74x760",

@@ -21,6 +21,7 @@
 | [74x11](74x11.md) | 3入力ANDを3回路収録する。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x12](74x12.md) | 3入力 NAND のオープンコレクタ出力を3回路。 解放時の出力はZ。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x14](74x14.md) | Hex Schmitt-trigger inverter | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x15](74x15.md) | 3入力 AND のオープンコレクタ出力を3回路。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x20](74x20.md) | 4入力NANDを2回路収録する。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x21](74x21.md) | Dual 4-input AND gate | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x23](74x23.md) | Expandable dual 4-input NOR gate with strobe | [03](../patterns/03_nor_or_gates/README.md) |
@@ -29,14 +30,25 @@
 | [74x30](74x30.md) | 8入力NANDを1回路収録する。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x32](74x32.md) | 2入力 OR を4回路。 | [03](../patterns/03_nor_or_gates/README.md) |
 | [74x33](74x33.md) | 2入力 NOR のオープンコレクタ出力を4回路。 解放時の出力はZ。 | [03](../patterns/03_nor_or_gates/README.md) |
+| [74x34](74x34.md) | 非反転バッファを6回路。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x36](74x36.md) | 2入力 NOR を4回路。SN74F36N の配列に従う。 | [03](../patterns/03_nor_or_gates/README.md) |
 | [74x37](74x37.md) | 2入力 NAND ドライバを4回路。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x38](74x38.md) | 2入力 NAND ドライバのオープンコレクタ出力を4回路。 解放時の出力はZ。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x40](74x40.md) | 4入力 NAND のドライバを2回路。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x42](74x42.md) | BCD で指定した1本を Low にし、範囲外では全出力を High にする。 | [06](../patterns/06_encoders_decoders/README.md) |
+| [74x47](74x47.md) | 負論理の7セグメント出力と連鎖ブランキング。6と9は端の横線を省く字形。 | [06](../patterns/06_encoders_decoders/README.md) |
+| [74x50](74x50.md) | 2組の2入力 AND-OR-INVERT。第1回路に 74x60 の論理等価の拡張出力を接続できる。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x51](74x51.md) | 2組の AND-OR-INVERT。第1回路は3入力の積項を2組、第2回路は2入力の積項を2組持つ。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x53](74x53.md) | 2入力の積項4組を持つ AND-OR-INVERT。74x60 の論理等価の拡張出力を接続できる。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x54](74x54.md) | 2・3・3・2入力の積項を持つ AND-OR-INVERT。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x60](74x60.md) | 4入力積項を2組持つ拡張器。仮想 X/XN は 74x23・74x50・74x53 の拡張入力へ接続するデジタル等価信号。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x64](74x64.md) | 4・2・3・2入力の積項を持つ AND-OR-INVERT。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x73](74x73.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期クリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x74](74x74.md) | Dual D-type positive-edge-triggered flip-flop | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x75](74x75.md) | 2ビットずつ独立したイネーブルを持つ4ビット D ラッチ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x76](74x76.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期プリセットとクリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x82](74x82.md) | 2-bit binary full adder | [10](../patterns/10_arithmetic/README.md) |
+| [74x85](74x85.md) | 4ビットの大小・一致比較。3本のカスケード入力を備える。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x86](74x86.md) | 2入力 XOR を4回路。 | [04](../patterns/04_xor_xnor_gates/README.md) |
 | [74x89](74x89.md) | 64-bit (16 x 4) random-access memory | [12](../patterns/12_memory_storage/README.md) |
 | [74x90](74x90.md) | 独立した2分周・5分周段を持つ10進カウンタ。零クリアと9プリセットを備える。 | [08](../patterns/08_counters/README.md) |
@@ -53,6 +65,7 @@
 | [74x137](74x137.md) | アドレスラッチ付き3→8デコーダ。選択出力は Low。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x138](74x138.md) | 3ビットをデコードする。有効時は選択出力だけL、無効時は全出力Hになる。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x139](74x139.md) | 独立した2→4デコーダ2回路。有効時は選択出力だけL、無効時は全出力Hになる。 | [06](../patterns/06_encoders_decoders/README.md) |
+| [74x141](74x141.md) | ニキシー管向け BCD デコーダ。数字を指定すると1本だけ Low、範囲外では全出力を解放する。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x145](74x145.md) | BCD で指定した1本を Low にするオープンコレクタ出力。範囲外では全出力を解放する。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x147](74x147.md) | Low の入力のうち番号が最大のものを反転 BCD で出力する。全入力 High は0を表す。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x148](74x148.md) | Low の入力のうち番号が最大のものを反転3ビットで出力し、カスケード信号も出力する。 | [06](../patterns/06_encoders_decoders/README.md) |
@@ -89,6 +102,8 @@
 | [74x243](74x243.md) | 4ビット非反転トランシーバ。両方向を有効にすると直前のデータをバスに保持する。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x244](74x244.md) | Octal buffer / line driver with 3-state outputs | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x245](74x245.md) | 方向指定と出力許可を持つ8ビット非反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x247](74x247.md) | 負論理の7セグメント出力と連鎖ブランキング。6と9に端の横線を持つ。 | [06](../patterns/06_encoders_decoders/README.md) |
+| [74x249](74x249.md) | 正論理の7セグメント出力と連鎖ブランキング。オープンコレクタの点灯側を Z で表す。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x251](74x251.md) | 8→1マルチプレクサの正相・反転出力。禁止時は両出力を解放する。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x253](74x253.md) | 共通アドレスと個別の三状態制御を持つ4→1マルチプレクサを2回路。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x257](74x257.md) | 共通の選択線で4回路のAまたはBを選ぶ。出力イネーブルが無効なら全出力Z。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
@@ -120,6 +135,7 @@
 | [74x379](74x379.md) | 共通ロード許可と相補出力を持つ4回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x381](74x381.md) | 4-bit arithmetic logic unit / function generator | [10](../patterns/10_arithmetic/README.md) |
 | [74x385](74x385.md) | Quad serial adder / subtractor | [10](../patterns/10_arithmetic/README.md) |
+| [74x386](74x386.md) | 2入力 XOR を4回路。第3回路のピン配置が 74x86 と異なる。 | [04](../patterns/04_xor_xnor_gates/README.md) |
 | [74x390](74x390.md) | 2分周・5分周段を2組持つ10進カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x393](74x393.md) | 別々のクロックと非同期クリアを持つ4ビット2進リップルカウンタを2回路。 | [08](../patterns/08_counters/README.md) |
 | [74x396](74x396.md) | 4ビット×2段の並列アクセスシフトレジスタ。ストローブ禁止中は出力を Low にする。 | [09](../patterns/09_registers/README.md) |
@@ -146,6 +162,7 @@
 | [74x670](74x670.md) | 独立した読み書きアドレスと三状態出力を持つ4語×4ビットのレジスタファイル。 | [12](../patterns/12_memory_storage/README.md) |
 | [74x682](74x682.md) | 8ビットの大小比較で一致と大なりをそれぞれ負論理で出力する。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x688](74x688.md) | 8ビットがすべて一致し、イネーブルが Low のとき一致出力が Low になる。 | [10](../patterns/10_arithmetic/README.md) |
+| [74x725](74x725.md) | 2本の共通選択線を持つ4回路の4→1マルチプレクサ。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x760](74x760.md) | 4回路ずつ個別に有効化できる非反転のオープンコレクタドライバ。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x804](74x804.md) | 2入力 NAND ドライバを6回路。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x841](74x841.md) | 10回路を一括制御する正相 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |

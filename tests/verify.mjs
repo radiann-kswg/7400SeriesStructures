@@ -1,3 +1,4 @@
+import { addLegacyVectors } from './legacy-vectors.mjs';
 import { addBusVectors } from './bus-vectors.mjs';
 import { addCounterVectors } from './counter-vectors.mjs';
 import { addStorageVectors } from './storage-vectors.mjs';
@@ -275,6 +276,7 @@ addRoutingVectors(part, pins);
 addStorageVectors(part, pins);
 addCounterVectors(part, pins);
 addBusVectors(part, pins);
+addLegacyVectors(part, pins);
 
 const pinout244 = vectors.find(vector => vector.id === '74x244');
 pinout244.steps.push(

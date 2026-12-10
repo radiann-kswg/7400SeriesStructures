@@ -5,6 +5,7 @@ from pathlib import Path
 from virtual_bus import MODELS as BUS_MODELS
 from virtual_combinational import MODELS as COMBINATIONAL_MODELS
 from virtual_counters import MODELS as COUNTER_MODELS
+from virtual_legacy_logic import MODELS as LEGACY_LOGIC, expanded_term
 from virtual_storage import MODELS as STORAGE_MODELS
 
 
@@ -256,6 +257,11 @@ def counter93(device):
 
 
 SIMPLE = {
+    "15": ("AND", 3, "ABC", True),
+    "34": ("BUF", 6, "A"),
+    "36": ("NOR", 4, "AB"),
+    "40": ("NAND", 2, "ABCD"),
+    "386": ("XOR", 4, "AB"),
     "02": ("NOR", 4, "AB"),
     "03": ("NAND", 4, "AB", True),
     "05": ("NOT", 6, "A", True),
@@ -302,10 +308,14 @@ def build(device, part):
         COUNTER_MODELS[part](device, part)
     elif part in BUS_MODELS:
         BUS_MODELS[part](device, part)
+    elif part in LEGACY_LOGIC:
+        LEGACY_LOGIC[part](device)
     elif part == "23":
         for i in (1, 2):
             data = device.gate("OR", *(f"{i}{letter}" for letter in "ABCD"))
-            device.gate("NAND", f"{i}G", data, into=f"{i}Y")
+            strobed = device.gate("AND", f"{i}G", data)
+            expansion = expanded_term(device, "1X", "1XN") if i == 1 else "#0"
+            device.gate("NOR", strobed, expansion, into=f"{i}Y")
     elif part == "74":
         for i in (1, 2):
             device.flip(f"{i}D", f"{i}CLK", into=f"{i}Q", complement=f"~{{{i}Q}}",
