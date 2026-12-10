@@ -32,11 +32,18 @@
 | [74x37](74x37.md) | 2入力 NAND ドライバを4回路。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x38](74x38.md) | 2入力 NAND ドライバのオープンコレクタ出力を4回路。 解放時の出力はZ。 | [02](../patterns/02_nand_and_gates/README.md) |
 | [74x42](74x42.md) | BCD で指定した1本を Low にし、範囲外では全出力を High にする。 | [06](../patterns/06_encoders_decoders/README.md) |
+| [74x73](74x73.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期クリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x74](74x74.md) | Dual D-type positive-edge-triggered flip-flop | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x75](74x75.md) | 2ビットずつ独立したイネーブルを持つ4ビット D ラッチ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x76](74x76.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期プリセットとクリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x82](74x82.md) | 2-bit binary full adder | [10](../patterns/10_arithmetic/README.md) |
 | [74x86](74x86.md) | 2入力 XOR を4回路。 | [04](../patterns/04_xor_xnor_gates/README.md) |
 | [74x89](74x89.md) | 64-bit (16 x 4) random-access memory | [12](../patterns/12_memory_storage/README.md) |
 | [74x93](74x93.md) | 4-bit binary counter (divide-by-2 and divide-by-8) | [08](../patterns/08_counters/README.md) |
+| [74x107](74x107.md) | 個別の非同期クリアを持つ JK フリップフロップを2回路。立ち下がりで状態を更新する。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x109](74x109.md) | 反転 K 入力の JK フリップフロップを2回路。立ち上がりで状態を更新する。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x112](74x112.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期プリセットとクリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x114](74x114.md) | クロックと非同期クリアを共有する2回路の JK フリップフロップ。個別にプリセットできる。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x125](74x125.md) | Quad bus buffer with 3-state outputs | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x126](74x126.md) | チャネルごとに High で有効になる三状態バッファを4回路。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x132](74x132.md) | シュミット入力の2入力NANDを4回路収録する。仮想モデルは確定した論理レベルを入力として扱う。 | [02](../patterns/02_nand_and_gates/README.md) |
@@ -55,6 +62,9 @@
 | [74x156](74x156.md) | 74x155と同じ選択論理をオープンコレクタで出力する。解放された線は仮想モデルではZになる。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x157](74x157.md) | 共通の選択線で4回路のAまたはBを選ぶ。ストローブが無効なら全出力L。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x158](74x158.md) | 反転出力の2→1マルチプレクサを4回路。禁止時の出力は High。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
+| [74x173](74x173.md) | 入力保持、非同期クリアと独立した三状態出力制御を持つ4ビットレジスタ。 | [09](../patterns/09_registers/README.md) |
+| [74x174](74x174.md) | 共通非同期クリアを持つ6回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x175](74x175.md) | 共通非同期クリアと相補出力を持つ4回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x182](74x182.md) | Look-ahead carry generator | [18](../patterns/18_carry_generators/README.md) |
 | [74x189](74x189.md) | 64-bit (16 x 4) random-access memory with 3-state outputs | [12](../patterns/12_memory_storage/README.md) |
 | [74x227](74x227.md) | 16 x 4 synchronous FIFO memory (open-collector outputs) | [12](../patterns/12_memory_storage/README.md) |
@@ -67,9 +77,11 @@
 | [74x253](74x253.md) | 共通アドレスと個別の三状態制御を持つ4→1マルチプレクサを2回路。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x257](74x257.md) | 共通の選択線で4回路のAまたはBを選ぶ。出力イネーブルが無効なら全出力Z。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x258](74x258.md) | 反転三状態出力の2→1マルチプレクサを4回路。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
+| [74x259](74x259.md) | アドレス指定ラッチ。デマルチプレクサ、保持、クリアとしても動作する。 | [09](../patterns/09_registers/README.md) |
 | [74x260](74x260.md) | 5入力 NOR を2回路。 | [03](../patterns/03_nor_or_gates/README.md) |
 | [74x265](74x265.md) | Quad complementary-output elements | [04](../patterns/04_xor_xnor_gates/README.md) |
 | [74x273](74x273.md) | Octal D-type flip-flop with clear | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x279](74x279.md) | Low が有効な SR ラッチを4回路。1・3番はセット入力を2本持つ。セットとリセットの同時解除後は等価モデルの状態に依存する。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x280](74x280.md) | 9-bit odd / even parity generator / checker | [11](../patterns/11_error_detection_correction/README.md) |
 | [74x283](74x283.md) | 4ビットの2進数とキャリー入力を加算し、和とキャリーを出力する。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x284](74x284.md) | 4-bit by 4-bit parallel binary multiplier (upper 4 bits of product) | [10](../patterns/10_arithmetic/README.md) |
@@ -80,13 +92,21 @@
 | [74x366](74x366.md) | 6回路の反転三状態バッファを2本のイネーブルで一括制御する。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x367](74x367.md) | 非反転三状態バッファを4回路と2回路のグループに分けて制御する。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x368](74x368.md) | 反転三状態バッファを4回路と2回路のグループに分けて制御する。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x373](74x373.md) | 8回路の非反転 D ラッチ。三状態出力の有効化は保持動作と独立している。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x374](74x374.md) | Octal D-type flip-flop with 3-state outputs | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x375](74x375.md) | 共通イネーブルの2ビット D ラッチを2組。電源端子を対角に配置する。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x377](74x377.md) | Octal D-type flip-flop with clock enable | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x378](74x378.md) | 共通ロード許可を持つ6回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x379](74x379.md) | 共通ロード許可と相補出力を持つ4回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x381](74x381.md) | 4-bit arithmetic logic unit / function generator | [10](../patterns/10_arithmetic/README.md) |
 | [74x385](74x385.md) | Quad serial adder / subtractor | [10](../patterns/10_arithmetic/README.md) |
 | [74x521](74x521.md) | 8ビットがすべて一致し、イネーブルが Low のとき一致出力が Low になる。 | [10](../patterns/10_arithmetic/README.md) |
+| [74x533](74x533.md) | 8回路の反転 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x540](74x540.md) | 8回路の反転バッファ。2本のイネーブルが両方Lで出力し、どちらかがHなら全出力Z。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x541](74x541.md) | 8回路の非反転バッファ。2本のイネーブルが両方Lで出力し、どちらかがHなら全出力Z。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x563](74x563.md) | 入力と出力をパッケージの左右に分けた8回路の反転 D ラッチ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x564](74x564.md) | 立ち上がりでラッチする反転出力の8ビット D レジスタ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x573](74x573.md) | 入力と出力をパッケージの左右に分けた8回路の非反転 D ラッチ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x574](74x574.md) | Octal D-type flip-flop with 3-state outputs (flow-through pinout) | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x595](74x595.md) | 8-bit shift register with 3-state output register | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x682](74x682.md) | 8ビットの大小比較で一致と大なりをそれぞれ負論理で出力する。 | [10](../patterns/10_arithmetic/README.md) |

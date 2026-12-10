@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from virtual_combinational import MODELS as COMBINATIONAL_MODELS
+from virtual_storage import MODELS as STORAGE_MODELS
 
 
 class Device:
@@ -293,6 +294,8 @@ def build(device, part):
         gates(device, *SIMPLE[part])
     elif part in COMBINATIONAL_MODELS:
         COMBINATIONAL_MODELS[part](device)
+    elif part in STORAGE_MODELS:
+        STORAGE_MODELS[part](device, part)
     elif part == "23":
         for i in (1, 2):
             data = device.gate("OR", *(f"{i}{letter}" for letter in "ABCD"))

@@ -288,6 +288,18 @@
     "pinLayout": "Y0:output Y1:output Y2:output Y3:output Y4:output Y5:output Y6:output GND:ground Y7:output Y8:output Y9:output D:input C:input B:input A:input VCC:power"
   },
   {
+    "part": "74x73",
+    "manufacturer": "TI",
+    "variant": "CD74HC73E",
+    "package": "PDIP-14",
+    "document": "SCHS134G, 2022-10",
+    "pages": "pp.3, 9",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc73.pdf",
+    "pinLayout": "1CLK:input 1CLR:input 1K:input VCC:power 2CLK:input 2CLR:input 2J:input 2QN:output 2Q:output 2K:input GND:ground 1Q:output 1QN:output 1J:input"
+  },
+  {
     "part": "74x74",
     "manufacturer": "XBLW",
     "variant": "SN74HC74N",
@@ -298,6 +310,30 @@
     "confidence": 95,
     "url": "https://datasheet.lcsc.com/datasheet/pdf/e0bfda0b7e524b411623fd5c0eb5bd99.pdf?productCode=C18723532",
     "pinLayout": "1CLR:input 1D:input 1CLK:input 1PRE:input 1Q:output ~{1Q}:output GND:ground ~{2Q}:output 2Q:output 2PRE:input 2CLK:input 2D:input 2CLR:input VCC:power"
+  },
+  {
+    "part": "74x75",
+    "manufacturer": "TI",
+    "variant": "CD74HC75E",
+    "package": "PDIP-16",
+    "document": "SCHS135F, 2003-10",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc75.pdf",
+    "pinLayout": "1Q0N:output 1D0:input 1D1:input 2E:input VCC:power 2D0:input 2D1:input 2Q1N:output 2Q1:output 2Q0:output 2Q0N:output GND:ground 1E:input 1Q1N:output 1Q1:output 1Q0:output"
+  },
+  {
+    "part": "74x76",
+    "manufacturer": "TI",
+    "variant": "SN74LS76AN",
+    "package": "PDIP-16",
+    "document": "SDLS121, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn54ls76a.pdf",
+    "pinLayout": "1CLK:input 1PRE:input 1CLR:input 1J:input VCC:power 2CLK:input 2PRE:input 2CLR:input 2J:input 2QN:output 2Q:output 2K:input GND:ground 1QN:output 1Q:output 1K:input"
   },
   {
     "part": "74x82",
@@ -346,6 +382,54 @@
     "confidence": 96,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls93.pdf#page=13",
     "pinLayout": "CKB:input R0(1):input R0(2):input NC:nc VCC:power NC:nc NC:nc QC:output QB:output GND:ground QD:output QA:output NC:nc CKA:input"
+  },
+  {
+    "part": "74x107",
+    "manufacturer": "TI",
+    "variant": "CD74HC107E",
+    "package": "PDIP-14",
+    "document": "SCHS139D, 2003-10",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc107.pdf",
+    "pinLayout": "1J:input 1QN:output 1Q:output 1K:input 2Q:output 2QN:output GND:ground 2J:input 2CLK:input 2CLR:input 2K:input 1CLK:input 1CLR:input VCC:power"
+  },
+  {
+    "part": "74x109",
+    "manufacturer": "TI",
+    "variant": "SN74HC109N",
+    "package": "PDIP-16",
+    "document": "SCLS470C, 2022-06",
+    "pages": "pp.3, 8",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc109.pdf",
+    "pinLayout": "1CLR:input 1J:input 1KN:input 1CLK:input 1PRE:input 1Q:output 1QN:output GND:ground 2QN:output 2Q:output 2PRE:input 2CLK:input 2KN:input 2J:input 2CLR:input VCC:power"
+  },
+  {
+    "part": "74x112",
+    "manufacturer": "TI",
+    "variant": "SN74HC112N",
+    "package": "PDIP-16",
+    "document": "SCLS099I, 2024-09",
+    "pages": "pp.2, 7",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc112.pdf",
+    "pinLayout": "1CLK:input 1K:input 1J:input 1PRE:input 1Q:output 1QN:output 2QN:output GND:ground 2Q:output 2PRE:input 2J:input 2K:input 2CLK:input 2CLR:input 1CLR:input VCC:power"
+  },
+  {
+    "part": "74x114",
+    "manufacturer": "TI",
+    "variant": "SN74LS114AN",
+    "package": "PDIP-14",
+    "document": "SDLS010, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://unicornelectronics.com/ftp/Data%20Sheets/74ls114.pdf",
+    "pinLayout": "CLR:input 1K:input 1J:input 1PRE:input 1Q:output 1QN:output GND:ground 2QN:output 2Q:output 2PRE:input 2J:input 2K:input CLK:input VCC:power"
   },
   {
     "part": "74x125",
@@ -564,6 +648,42 @@
     "pinLayout": "~{A}/B:input 1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3Y:output 3B:input 3A:input 4Y:output 4B:input 4A:input ~{G}:input VCC:power"
   },
   {
+    "part": "74x173",
+    "manufacturer": "TI",
+    "variant": "SN74LS173AN",
+    "package": "PDIP-16",
+    "document": "SDLS067A, 1999-06",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls173a.pdf",
+    "pinLayout": "M:input N:input 1Q:output 2Q:output 3Q:output 4Q:output CLK:input GND:ground G1:input G2:input 4D:input 3D:input 2D:input 1D:input CLR:input VCC:power"
+  },
+  {
+    "part": "74x174",
+    "manufacturer": "TI",
+    "variant": "SN74HC174N",
+    "package": "PDIP-16",
+    "document": "SCLS119E, 2022-02",
+    "pages": "pp.3, 8",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc174.pdf",
+    "pinLayout": "CLR:input 1Q:output 1D:input 2D:input 2Q:output 3D:input 3Q:output GND:ground CLK:input 4Q:output 4D:input 5Q:output 5D:input 6D:input 6Q:output VCC:power"
+  },
+  {
+    "part": "74x175",
+    "manufacturer": "Toshiba",
+    "variant": "TC74HC175AP",
+    "package": "PDIP-16",
+    "document": "TC74HC175AP/AF, 2014-03-01",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://toshiba.semicon-storage.com/us/semiconductor/product/general-purpose-logic-ics/detail.TC74HC175AP.html",
+    "pinLayout": "CLR:input 1Q:output 1QN:output 1D:input 2D:input 2QN:output 2Q:output GND:ground CLK:input 3Q:output 3QN:output 3D:input 4D:input 4QN:output 4Q:output VCC:power"
+  },
+  {
     "part": "74x182",
     "manufacturer": "TI",
     "variant": "SN74S182N",
@@ -708,6 +828,18 @@
     "pinLayout": "~{A}/B:input 1A:input 1B:input 1Y:output 2A:input 2B:input 2Y:output GND:ground 3Y:output 3B:input 3A:input 4Y:output 4B:input 4A:input ~{G}:input VCC:power"
   },
   {
+    "part": "74x259",
+    "manufacturer": "TI",
+    "variant": "SN74HC259N",
+    "package": "PDIP-16",
+    "document": "SCLS134F, 2022-03",
+    "pages": "pp.3, 9",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc259.pdf",
+    "pinLayout": "S0:input S1:input S2:input Q0:output Q1:output Q2:output Q3:output GND:ground Q4:output Q5:output Q6:output Q7:output D:input G:input CLR:input VCC:power"
+  },
+  {
     "part": "74x260",
     "manufacturer": "TI",
     "variant": "SN74S260N",
@@ -742,6 +874,18 @@
     "confidence": 95,
     "url": "https://datasheet.lcsc.com/datasheet/pdf/96787ada003e9aafa9de9ba344a02278.pdf?productCode=C18723521",
     "pinLayout": "CLR:input 1Q:output 1D:input 2D:input 2Q:output 3Q:output 3D:input 4D:input 4Q:output GND:ground CLK:input 5Q:output 5D:input 6D:input 6Q:output 7Q:output 7D:input 8D:input 8Q:output VCC:power"
+  },
+  {
+    "part": "74x279",
+    "manufacturer": "TI",
+    "variant": "SN74LS279AN",
+    "package": "PDIP-16",
+    "document": "SDLS093, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls279a.pdf",
+    "pinLayout": "1R:input 1S1:input 1S2:input 1Q:output 2R:input 2S:input 2Q:output GND:ground 3Q:output 3R:input 3S1:input 3S2:input 4Q:output 4R:input 4S:input VCC:power"
   },
   {
     "part": "74x280",
@@ -864,6 +1008,18 @@
     "pinLayout": "~{1OE}:input 1A1:input 1Y1:output 1A2:input 1Y2:output 1A3:input 1Y3:output GND:ground 1Y4:output 1A4:input 2Y1:output 2A1:input 2Y2:output 2A2:input ~{2OE}:input VCC:power"
   },
   {
+    "part": "74x373",
+    "manufacturer": "TI",
+    "variant": "SN74HC373N",
+    "package": "PDIP-20",
+    "document": "SCLS140G, 2025-02",
+    "pages": "pp.3, 9",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc373.pdf",
+    "pinLayout": "OE:input 1Q:output 1D:input 2D:input 2Q:output 3Q:output 3D:input 4D:input 4Q:output GND:ground LE:input 5Q:output 5D:input 6D:input 6Q:output 7Q:output 7D:input 8D:input 8Q:output VCC:power"
+  },
+  {
     "part": "74x374",
     "manufacturer": "XBLW",
     "variant": "SN74HC374N",
@@ -876,6 +1032,18 @@
     "pinLayout": "OE:input 1Q:tri_state 1D:input 2D:input 2Q:tri_state 3Q:tri_state 3D:input 4D:input 4Q:tri_state GND:ground CLK:input 5Q:tri_state 5D:input 6D:input 6Q:tri_state 7Q:tri_state 7D:input 8D:input 8Q:tri_state VCC:power"
   },
   {
+    "part": "74x375",
+    "manufacturer": "TI",
+    "variant": "SN74LS375N",
+    "package": "PDIP-16",
+    "document": "SDLS166, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls375.pdf",
+    "pinLayout": "1D:input 1QN:output 1Q:output E12:input 2Q:output 2QN:output 2D:input GND:ground 3D:input 3QN:output 3Q:output E34:input 4Q:output 4QN:output 4D:input VCC:power"
+  },
+  {
     "part": "74x377",
     "manufacturer": "TI",
     "variant": "SN74HC377N",
@@ -886,6 +1054,30 @@
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc377.pdf",
     "pinLayout": "CLKEN:input 1Q:output 1D:input 2D:input 2Q:output 3Q:output 3D:input 4D:input 4Q:output GND:ground CLK:input 5Q:output 5D:input 6D:input 6Q:output 7Q:output 7D:input 8D:input 8Q:output VCC:power"
+  },
+  {
+    "part": "74x378",
+    "manufacturer": "TI",
+    "variant": "SN74LS378N",
+    "package": "PDIP-16",
+    "document": "SDLS167, 1988-03",
+    "pages": "p.1",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls377.pdf",
+    "pinLayout": "G:input 1Q:output 1D:input 2D:input 2Q:output 3D:input 3Q:output GND:ground CLK:input 4Q:output 4D:input 5Q:output 5D:input 6D:input 6Q:output VCC:power"
+  },
+  {
+    "part": "74x379",
+    "manufacturer": "TI",
+    "variant": "SN74LS379N",
+    "package": "PDIP-16",
+    "document": "SDLS167, 1988-03",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls377.pdf",
+    "pinLayout": "G:input 1Q:output 1QN:output 1D:input 2D:input 2QN:output 2Q:output GND:ground CLK:input 3Q:output 3QN:output 3D:input 4D:input 4QN:output 4Q:output VCC:power"
   },
   {
     "part": "74x381",
@@ -924,6 +1116,18 @@
     "pinLayout": "G:input P0:input Q0:input P1:input Q1:input P2:input Q2:input P3:input Q3:input GND:ground P4:input Q4:input P5:input Q5:input P6:input Q6:input P7:input Q7:input EQ_N:output VCC:power"
   },
   {
+    "part": "74x533",
+    "manufacturer": "TI",
+    "variant": "CD74HC533E",
+    "package": "PDIP-20",
+    "document": "SCHS187C, 2003-07",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc533.pdf",
+    "pinLayout": "OE:input 0Q:output 0D:input 1D:input 1Q:output 2Q:output 2D:input 3D:input 3Q:output GND:ground LE:input 4Q:output 4D:input 5D:input 5Q:output 6Q:output 6D:input 7D:input 7Q:output VCC:power"
+  },
+  {
     "part": "74x540",
     "manufacturer": "TI",
     "variant": "SN74HC540N",
@@ -946,6 +1150,42 @@
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc541.pdf",
     "pinLayout": "~{OE1}:input A1:input A2:input A3:input A4:input A5:input A6:input A7:input A8:input GND:ground Y8:tri_state Y7:tri_state Y6:tri_state Y5:tri_state Y4:tri_state Y3:tri_state Y2:tri_state Y1:tri_state ~{OE2}:input VCC:power"
+  },
+  {
+    "part": "74x563",
+    "manufacturer": "TI",
+    "variant": "CD74HC563E",
+    "package": "PDIP-20",
+    "document": "SCHS187C, 2003-07",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc563.pdf",
+    "pinLayout": "OE:input 0D:input 1D:input 2D:input 3D:input 4D:input 5D:input 6D:input 7D:input GND:ground LE:input 7Q:output 6Q:output 5Q:output 4Q:output 3Q:output 2Q:output 1Q:output 0Q:output VCC:power"
+  },
+  {
+    "part": "74x564",
+    "manufacturer": "TI",
+    "variant": "CD74HC564E",
+    "package": "PDIP-20",
+    "document": "SCHS188E, 2022-10",
+    "pages": "pp.3, 10",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc564.pdf",
+    "pinLayout": "OE:input 0D:input 1D:input 2D:input 3D:input 4D:input 5D:input 6D:input 7D:input GND:ground CP:input 7Q:output 6Q:output 5Q:output 4Q:output 3Q:output 2Q:output 1Q:output 0Q:output VCC:power"
+  },
+  {
+    "part": "74x573",
+    "manufacturer": "TI",
+    "variant": "SN74HC573AN",
+    "package": "PDIP-20",
+    "document": "SCLS147E, 2003-09",
+    "pages": "pp.1–2",
+    "checked": "2026-12-10",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc573a.pdf",
+    "pinLayout": "OE:input 1D:input 2D:input 3D:input 4D:input 5D:input 6D:input 7D:input 8D:input GND:ground LE:input 8Q:output 7Q:output 6Q:output 5Q:output 4Q:output 3Q:output 2Q:output 1Q:output VCC:power"
   },
   {
     "part": "74x574",

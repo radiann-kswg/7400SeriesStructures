@@ -1,3 +1,4 @@
+import { addStorageVectors } from './storage-vectors.mjs';
 import { addRoutingVectors } from './routing-vectors.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -269,6 +270,7 @@ vectors.push(
 
 addCombinationalVectors(part, pins);
 addRoutingVectors(part, pins);
+addStorageVectors(part, pins);
 
 const pinout244 = vectors.find(vector => vector.id === '74x244');
 pinout244.steps.push(
