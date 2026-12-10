@@ -6,7 +6,7 @@ from virtual_combinational import numbered
 def jk_pair(device, part):
     for lane in (1, 2):
         clock = "CLK" if part == "114" else f"{lane}CLK"
-        clear = "CLR" if part == "114" else f"{lane}CLR"
+        clear = "#1" if part == "113" else "CLR" if part == "114" else f"{lane}CLR"
         preset = "#1" if part in {"73", "107"} else f"{lane}PRE"
         output = f"{lane}Q"
         k_n = f"{lane}KN" if part == "109" else device.invert(f"{lane}K")
@@ -82,7 +82,7 @@ def octal_storage(device, part):
 
 
 MODELS = {
-    **{part: jk_pair for part in ("73", "76", "107", "109", "112", "114")},
+    **{part: jk_pair for part in ("73", "76", "107", "109", "112", "113", "114")},
     **{part: gated_latches for part in ("75", "375")},
     **{part: d_register for part in ("174", "175", "378", "379")},
     **{part: octal_storage for part in ("373", "533", "563", "564", "573")},

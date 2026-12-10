@@ -7,6 +7,7 @@ from virtual_combinational import MODELS as COMBINATIONAL_MODELS
 from virtual_counters import MODELS as COUNTER_MODELS
 from virtual_legacy_logic import MODELS as LEGACY_LOGIC, expanded_term
 from virtual_storage import MODELS as STORAGE_MODELS
+from virtual_rare import MODELS as RARE_MODELS
 
 
 class Device:
@@ -134,7 +135,7 @@ def carry182(device):
     device.gate("NOT", group_carry, into="G")
 
 
-def multiply(device, start):
+def multiply(device, start, *, full=False):
     product = ["#0"] * 8
     for offset, digit in enumerate("ABCD"):
         carry = "#0"
@@ -144,8 +145,13 @@ def multiply(device, start):
                 term = device.gate("AND", f"1{digit}", "2" + "ABCD"[column - offset])
             product[column], carry = device.sum_bit(product[column], term, carry)
     disabled = device.gate("OR", "GA", "GB")
-    for bit in range(start, start + 4):
-        device.gate("OC", device.gate("OR", disabled, product[bit]), into=f"Y{bit}")
+    if full:
+        enabled = device.invert(disabled)
+        for bit, result in enumerate(product):
+            device.tri(f"Y{bit}", result, enabled)
+    else:
+        for bit in range(start, start + 4):
+            device.gate("OC", device.gate("OR", disabled, product[bit]), into=f"Y{bit}")
 
 
 def memory(device, part):
@@ -208,17 +214,19 @@ def fifo227(device):
         device.gate("OC", device.gate("MUX", "OE", "#1", valid), into=f"Q{bit}")
 
 
-def alu381(device):
+def alu381_382(device, part):
     select = [f"S{i}" for i in range(3)]
     a = [f"A{i}" for i in range(4)]
     b = [f"B{i}" for i in range(4)]
     not_a, not_b = [device.invert(bit) for bit in a], [device.invert(bit) for bit in b]
     results = [["#0"] * 4]
     group_g, group_p = ["#X"], ["#X"]
+    carry_out, overflow = ["#X"], ["#X"]
     for lhs, rhs in ((b, not_a), (a, not_b), (a, b)):
         carry, generate, propagate = "CN", "#0", []
         result = []
         for x, y in zip(lhs, rhs):
+            carry_in = carry
             value, carry = device.sum_bit(x, y, carry)
             result.append(value)
             p = device.gate("XOR", x, y)
@@ -227,14 +235,16 @@ def alu381(device):
         results.append(result)
         group_g.append(device.invert(generate))
         group_p.append(device.gate("NAND", *propagate))
+        carry_out.append(carry)
+        overflow.append(device.gate("XOR", carry_in, carry))
     for op in ("XOR", "OR", "AND"):
         results.append([device.gate(op, x, y) for x, y in zip(a, b)])
     results.append(["#1"] * 4)
     for bit, choices in enumerate(zip(*results)):
         device.gate("BUF", device.select(select, list(choices)), into=f"F{bit}")
-    # G and P are specified cascade outputs in the three arithmetic modes.
-    device.gate("BUF", device.select(select, group_g + ["#X"] * 4), into="G")
-    device.gate("BUF", device.select(select, group_p + ["#X"] * 4), into="P")
+    flags = {"G": group_g, "P": group_p} if part == "381" else {"CN4": carry_out, "OVR": overflow}
+    for pin, choices in flags.items():
+        device.gate("BUF", device.select(select, choices + ["#X"] * 4), into=pin)
 
 
 def serial385(device):
@@ -310,15 +320,18 @@ def build(device, part):
         BUS_MODELS[part](device, part)
     elif part in LEGACY_LOGIC:
         LEGACY_LOGIC[part](device)
+    elif part in RARE_MODELS:
+        RARE_MODELS[part](device, part)
     elif part == "23":
         for i in (1, 2):
             data = device.gate("OR", *(f"{i}{letter}" for letter in "ABCD"))
             strobed = device.gate("AND", f"{i}G", data)
             expansion = expanded_term(device, "1X", "1XN") if i == 1 else "#0"
             device.gate("NOR", strobed, expansion, into=f"{i}Y")
-    elif part == "74":
+    elif part in {"74", "5074"}:
         for i in (1, 2):
-            device.flip(f"{i}D", f"{i}CLK", into=f"{i}Q", complement=f"~{{{i}Q}}",
+            opposite = f"~{{{i}Q}}" if part == "74" else f"{i}QN"
+            device.flip(f"{i}D", f"{i}CLK", into=f"{i}Q", complement=opposite,
                         clear=f"{i}CLR", preset=f"{i}PRE")
     elif part == "82":
         first, carry = device.sum_bit("A1", "B1", "C0")
@@ -335,7 +348,7 @@ def build(device, part):
         carry182(device)
     elif part == "227":
         fifo227(device)
-    elif part == "244":
+    elif part in {"244", "1244"}:
         buffered(device, 2, 4)
     elif part == "265":
         for i in range(1, 5):
@@ -348,12 +361,12 @@ def build(device, part):
     elif part == "280":
         device.gate("XOR", *"ABCDEFGHI", into="ODD")
         device.gate("NOT", "ODD", into="EVEN")
-    elif part in {"284", "285"}:
-        multiply(device, 4 if part == "284" else 0)
+    elif part in {"274", "284", "285"}:
+        multiply(device, 4 if part == "284" else 0, full=part == "274")
     elif part == "295":
         shift295(device)
-    elif part == "381":
-        alu381(device)
+    elif part in {"381", "382"}:
+        alu381_382(device, part)
     elif part == "385":
         serial385(device)
     elif part == "595":

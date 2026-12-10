@@ -56,6 +56,7 @@
 | [74x107](74x107.md) | 個別の非同期クリアを持つ JK フリップフロップを2回路。立ち下がりで状態を更新する。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x109](74x109.md) | 反転 K 入力の JK フリップフロップを2回路。立ち上がりで状態を更新する。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x112](74x112.md) | 立ち下がりで動作する2回路の JK フリップフロップ。個別の非同期プリセットとクリアを持つ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x113](74x113.md) | 非同期プリセット付きの立ち下がり JK フリップフロップを2回路。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x114](74x114.md) | クロックと非同期クリアを共有する2回路の JK フリップフロップ。個別にプリセットできる。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x125](74x125.md) | Quad bus buffer with 3-state outputs | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x126](74x126.md) | チャネルごとに High で有効になる三状態バッファを4回路。 | [01](../patterns/01_buffers_inverters/README.md) |
@@ -86,6 +87,7 @@
 | [74x173](74x173.md) | 入力保持、非同期クリアと独立した三状態出力制御を持つ4ビットレジスタ。 | [09](../patterns/09_registers/README.md) |
 | [74x174](74x174.md) | 共通非同期クリアを持つ6回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x175](74x175.md) | 共通非同期クリアと相補出力を持つ4回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x181](74x181.md) | 算術16モードと論理16モードを持つ4ビット ALU。正論理データの解釈を採用し、一致出力はオープンコレクタ。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x182](74x182.md) | Look-ahead carry generator | [18](../patterns/18_carry_generators/README.md) |
 | [74x189](74x189.md) | 64-bit (16 x 4) random-access memory with 3-state outputs | [12](../patterns/12_memory_storage/README.md) |
 | [74x190](74x190.md) | 非同期ロードと方向入力を備える BCD アップダウンカウンタ。 | [08](../patterns/08_counters/README.md) |
@@ -93,6 +95,7 @@
 | [74x192](74x192.md) | 上下独立のクロックと非同期ロード・クリアを備える BCD カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x193](74x193.md) | 上下独立のクロックと非同期ロード・クリアを備える4ビット2進カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x194](74x194.md) | 左右シフト、保持、並列ロードと非同期クリアを持つ4ビットシフトレジスタ。 | [09](../patterns/09_registers/README.md) |
+| [74x195](74x195.md) | 同期並列ロードと非同期クリア付きの4ビットシフトレジスタ。先頭段に J と負論理 K の入力を持つ。 | [09](../patterns/09_registers/README.md) |
 | [74x227](74x227.md) | 16 x 4 synchronous FIFO memory (open-collector outputs) | [12](../patterns/12_memory_storage/README.md) |
 | [74x237](74x237.md) | アドレスラッチ付き3→8デコーダ。選択出力は High。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x238](74x238.md) | 3本のストローブを備え、選択出力が High になる3→8デコーダ。 | [06](../patterns/06_encoders_decoders/README.md) |
@@ -112,6 +115,8 @@
 | [74x260](74x260.md) | 5入力 NOR を2回路。 | [03](../patterns/03_nor_or_gates/README.md) |
 | [74x265](74x265.md) | Quad complementary-output elements | [04](../patterns/04_xor_xnor_gates/README.md) |
 | [74x273](74x273.md) | Octal D-type flip-flop with clear | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x274](74x274.md) | 4ビット同士の積を8ビットで出力する。2本の出力許可入力を持つ。 | [10](../patterns/10_arithmetic/README.md) |
+| [74x276](74x276.md) | 共通プリセット・クリア、独立クロック、負論理 K 入力を持つ4回路の JK フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x279](74x279.md) | Low が有効な SR ラッチを4回路。1・3番はセット入力を2本持つ。セットとリセットの同時解除後は等価モデルの状態に依存する。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x280](74x280.md) | 9-bit odd / even parity generator / checker | [11](../patterns/11_error_detection_correction/README.md) |
 | [74x283](74x283.md) | 4ビットの2進数とキャリー入力を加算し、和とキャリーを出力する。 | [10](../patterns/10_arithmetic/README.md) |
@@ -134,12 +139,15 @@
 | [74x378](74x378.md) | 共通ロード許可を持つ6回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x379](74x379.md) | 共通ロード許可と相補出力を持つ4回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x381](74x381.md) | 4-bit arithmetic logic unit / function generator | [10](../patterns/10_arithmetic/README.md) |
+| [74x382](74x382.md) | 4ビット ALU。算術モードではリップルキャリーと符号付きオーバーフローを出力する。論理モードの両端子は X。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x385](74x385.md) | Quad serial adder / subtractor | [10](../patterns/10_arithmetic/README.md) |
 | [74x386](74x386.md) | 2入力 XOR を4回路。第3回路のピン配置が 74x86 と異なる。 | [04](../patterns/04_xor_xnor_gates/README.md) |
 | [74x390](74x390.md) | 2分周・5分周段を2組持つ10進カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x393](74x393.md) | 別々のクロックと非同期クリアを持つ4ビット2進リップルカウンタを2回路。 | [08](../patterns/08_counters/README.md) |
+| [74x395](74x395.md) | 立ち下がりでシフトまたは並列ロードする4ビットレジスタ。出力禁止中にも直列出力を利用できる。 | [09](../patterns/09_registers/README.md) |
 | [74x396](74x396.md) | 4ビット×2段の並列アクセスシフトレジスタ。ストローブ禁止中は出力を Low にする。 | [09](../patterns/09_registers/README.md) |
 | [74x399](74x399.md) | 2本の4ビット入力から選んだ語をクロックの立ち上がりで保存する。 | [09](../patterns/09_registers/README.md) |
+| [74x461](74x461.md) | 同期クリア・保持・ロード・加算を選べるカスケード対応の8ビットカウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x521](74x521.md) | 8ビットがすべて一致し、イネーブルが Low のとき一致出力が Low になる。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x533](74x533.md) | 8回路の反転 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x540](74x540.md) | 8回路の反転バッファ。2本のイネーブルが両方Lで出力し、どちらかがHなら全出力Z。 | [01](../patterns/01_buffers_inverters/README.md) |
@@ -165,12 +173,16 @@
 | [74x725](74x725.md) | 2本の共通選択線を持つ4回路の4→1マルチプレクサ。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x760](74x760.md) | 4回路ずつ個別に有効化できる非反転のオープンコレクタドライバ。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x804](74x804.md) | 2入力 NAND ドライバを6回路。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x825](74x825.md) | 8ビットのDフリップフロップ。クロック許可、非同期クリア、3本の三状態制御を備える。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x841](74x841.md) | 10回路を一括制御する正相 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |
+| [74x845](74x845.md) | 8ビット透明 D ラッチ。非同期プリセットとクリアを備え、両方 Low の場合はプリセットが優先する。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x1000](74x1000.md) | Quad 2-input NAND buffer | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1002](74x1002.md) | Quad 2-input NOR buffer | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1004](74x1004.md) | 反転ドライバを6回路。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1032](74x1032.md) | Quad 2-input OR buffer | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1034](74x1034.md) | 非反転ドライバを6回路。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x1244](74x1244.md) | 4チャネルずつ個別に許可できる低電力の8ビット非反転三状態バッファ。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1804](74x1804.md) | Hex 2-input NAND driver | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x5074](74x5074.md) | 同期用途の2回路 D フリップフロップ。論理機能と非同期制御を再現し、メタステーブル期間や時間特性は扱わない。 | [05](../patterns/05_flipflops_latches/README.md) |
 
 仮想 IC の出典・端子配列の一覧は [モデル定義](../scripts/virtual_part_sources.json) を参照。
