@@ -1,3 +1,4 @@
+import { addCounterVectors } from './counter-vectors.mjs';
 import { addStorageVectors } from './storage-vectors.mjs';
 import { addRoutingVectors } from './routing-vectors.mjs';
 import assert from 'node:assert/strict';
@@ -12,7 +13,7 @@ const pins = (names, word, open = false) => Object.fromEntries(names.map((name, 
   [name, bit(word, i) && open ? Z : bit(word, i)]));
 const word = (prefix, length, offset = 0) => Array.from({ length }, (_, i) => prefix + (i + offset));
 
-function part(id) {
+function part(id, connect) {
   const model = models.find(model => model.id === id);
   const mapped = new Map(model.ports.filter(port => port.direction !== 'nc').map(port => [port.name, port.pin]));
   const translate = values => Object.fromEntries(Object.entries(values).map(([name, value]) => {
@@ -20,7 +21,7 @@ function part(id) {
     return [mapped.get(name), value];
   }));
   const steps = [];
-  vectors.push({ id, steps });
+  vectors.push({ id, connect, steps });
   return (drive, expect = {}) => steps.push({ drive: translate(drive), expect: translate(expect) });
 }
 
@@ -271,6 +272,7 @@ vectors.push(
 addCombinationalVectors(part, pins);
 addRoutingVectors(part, pins);
 addStorageVectors(part, pins);
+addCounterVectors(part, pins);
 
 const pinout244 = vectors.find(vector => vector.id === '74x244');
 pinout244.steps.push(
