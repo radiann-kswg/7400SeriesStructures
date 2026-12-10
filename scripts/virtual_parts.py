@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from virtual_bus import MODELS as BUS_MODELS
 from virtual_combinational import MODELS as COMBINATIONAL_MODELS
 from virtual_counters import MODELS as COUNTER_MODELS
 from virtual_storage import MODELS as STORAGE_MODELS
@@ -299,6 +300,8 @@ def build(device, part):
         STORAGE_MODELS[part](device, part)
     elif part in COUNTER_MODELS:
         COUNTER_MODELS[part](device, part)
+    elif part in BUS_MODELS:
+        BUS_MODELS[part](device, part)
     elif part == "23":
         for i in (1, 2):
             data = device.gate("OR", *(f"{i}{letter}" for letter in "ABCD"))

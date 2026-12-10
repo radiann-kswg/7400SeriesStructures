@@ -69,6 +69,7 @@
 | [74x164](74x164.md) | 2本の直列入力を AND して取り込む8ビットシフトレジスタ。 | [09](../patterns/09_registers/README.md) |
 | [74x165](74x165.md) | 非同期並列ロード、直列入力、相補直列出力を持つ8ビットシフトレジスタ。 | [09](../patterns/09_registers/README.md) |
 | [74x166](74x166.md) | 同期並列ロード・非同期クリア付き8ビットシフトレジスタ。 | [09](../patterns/09_registers/README.md) |
+| [74x170](74x170.md) | 独立した読み書きアドレスを持つ4語×4ビットのレジスタファイル。読み出しはオープンコレクタ。 | [12](../patterns/12_memory_storage/README.md) |
 | [74x173](74x173.md) | 入力保持、非同期クリアと独立した三状態出力制御を持つ4ビットレジスタ。 | [09](../patterns/09_registers/README.md) |
 | [74x174](74x174.md) | 共通非同期クリアを持つ6回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x175](74x175.md) | 共通非同期クリアと相補出力を持つ4回路の D フリップフロップ。 | [05](../patterns/05_flipflops_latches/README.md) |
@@ -84,7 +85,10 @@
 | [74x238](74x238.md) | 3本のストローブを備え、選択出力が High になる3→8デコーダ。 | [06](../patterns/06_encoders_decoders/README.md) |
 | [74x240](74x240.md) | 反転バッファを4回路ずつ2組収録し、組ごとにLで出力を有効にする。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x241](74x241.md) | 非反転バッファを4回路ずつ2組収録する。第1組の出力イネーブルはL、第2組はHで有効。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x242](74x242.md) | 4ビット反転トランシーバ。両方向を同時に有効にした場合は両出力を解放する。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x243](74x243.md) | 4ビット非反転トランシーバ。両方向を有効にすると直前のデータをバスに保持する。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x244](74x244.md) | Octal buffer / line driver with 3-state outputs | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x245](74x245.md) | 方向指定と出力許可を持つ8ビット非反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x251](74x251.md) | 8→1マルチプレクサの正相・反転出力。禁止時は両出力を解放する。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x253](74x253.md) | 共通アドレスと個別の三状態制御を持つ4→1マルチプレクサを2回路。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x257](74x257.md) | 共通の選択線で4回路のAまたはBを選ぶ。出力イネーブルが無効なら全出力Z。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
@@ -101,7 +105,9 @@
 | [74x293](74x293.md) | 2分周と8分周を独立駆動できる4ビット2進カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x295](74x295.md) | 4-bit right-shift / left-shift register with 3-state outputs | [09](../patterns/09_registers/README.md) |
 | [74x298](74x298.md) | 2本の4ビット入力から選んだ語をクロックの立ち下がりで保存する。 | [09](../patterns/09_registers/README.md) |
+| [74x299](74x299.md) | 入出力兼用端子を持つ8ビット双方向シフトレジスタ。両端の状態は専用端子でも読める。 | [09](../patterns/09_registers/README.md) |
 | [74x354](74x354.md) | データとアドレスの透明ラッチを別々に制御する8入力セレクタ。選択した値を正相・逆相の3ステート出力へ送る。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
+| [74x356](74x356.md) | アドレスラッチと立ち上がりで更新するデータレジスタを内蔵する8→1マルチプレクサ。 | [07](../patterns/07_data_selectors_mux_demux/README.md) |
 | [74x365](74x365.md) | 6回路の非反転三状態バッファを2本のイネーブルで一括制御する。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x366](74x366.md) | 6回路の反転三状態バッファを2本のイネーブルで一括制御する。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x367](74x367.md) | 非反転三状態バッファを4回路と2回路のグループに分けて制御する。 | [01](../patterns/01_buffers_inverters/README.md) |
@@ -116,11 +122,13 @@
 | [74x385](74x385.md) | Quad serial adder / subtractor | [10](../patterns/10_arithmetic/README.md) |
 | [74x390](74x390.md) | 2分周・5分周段を2組持つ10進カウンタ。 | [08](../patterns/08_counters/README.md) |
 | [74x393](74x393.md) | 別々のクロックと非同期クリアを持つ4ビット2進リップルカウンタを2回路。 | [08](../patterns/08_counters/README.md) |
+| [74x396](74x396.md) | 4ビット×2段の並列アクセスシフトレジスタ。ストローブ禁止中は出力を Low にする。 | [09](../patterns/09_registers/README.md) |
 | [74x399](74x399.md) | 2本の4ビット入力から選んだ語をクロックの立ち上がりで保存する。 | [09](../patterns/09_registers/README.md) |
 | [74x521](74x521.md) | 8ビットがすべて一致し、イネーブルが Low のとき一致出力が Low になる。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x533](74x533.md) | 8回路の反転 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x540](74x540.md) | 8回路の反転バッファ。2本のイネーブルが両方Lで出力し、どちらかがHなら全出力Z。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x541](74x541.md) | 8回路の非反転バッファ。2本のイネーブルが両方Lで出力し、どちらかがHなら全出力Z。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x543](74x543.md) | 方向ごとに入力保持と三状態出力の制御を持つ8ビットトランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x563](74x563.md) | 入力と出力をパッケージの左右に分けた8回路の反転 D ラッチ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x564](74x564.md) | 立ち上がりでラッチする反転出力の8ビット D レジスタ。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x573](74x573.md) | 入力と出力をパッケージの左右に分けた8回路の非反転 D ラッチ。 | [05](../patterns/05_flipflops_latches/README.md) |
@@ -129,10 +137,18 @@
 | [74x592](74x592.md) | 8ビット入力レジスタからロードできるカウンタ。端子 RCO で FFh 到達を出力する。 | [08](../patterns/08_counters/README.md) |
 | [74x595](74x595.md) | 8-bit shift register with 3-state output register | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x597](74x597.md) | 入力用の8ビットレジスタと独立したシフトレジスタ。並列転送とマスターリセットの同時有効時は不定。 | [09](../patterns/09_registers/README.md) |
+| [74x620](74x620.md) | 8ビット反転トランシーバ。両方向有効時は反転関係を保って値を保持する。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x623](74x623.md) | 両方向を個別に有効化できる8ビット非反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x640](74x640.md) | 方向指定と出力許可を持つ8ビット反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x645](74x645.md) | 方向指定と出力許可を持つ8ビット非反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x646](74x646.md) | 各方向に独立した保存レジスタを持つ8ビット非反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x648](74x648.md) | 各方向に独立した保存レジスタを持つ8ビット反転トランシーバ。 | [01](../patterns/01_buffers_inverters/README.md) |
+| [74x670](74x670.md) | 独立した読み書きアドレスと三状態出力を持つ4語×4ビットのレジスタファイル。 | [12](../patterns/12_memory_storage/README.md) |
 | [74x682](74x682.md) | 8ビットの大小比較で一致と大なりをそれぞれ負論理で出力する。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x688](74x688.md) | 8ビットがすべて一致し、イネーブルが Low のとき一致出力が Low になる。 | [10](../patterns/10_arithmetic/README.md) |
 | [74x760](74x760.md) | 4回路ずつ個別に有効化できる非反転のオープンコレクタドライバ。 | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x804](74x804.md) | 2入力 NAND ドライバを6回路。 | [02](../patterns/02_nand_and_gates/README.md) |
+| [74x841](74x841.md) | 10回路を一括制御する正相 D ラッチと三状態出力。 | [05](../patterns/05_flipflops_latches/README.md) |
 | [74x1000](74x1000.md) | Quad 2-input NAND buffer | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1002](74x1002.md) | Quad 2-input NOR buffer | [01](../patterns/01_buffers_inverters/README.md) |
 | [74x1004](74x1004.md) | 反転ドライバを6回路。 | [01](../patterns/01_buffers_inverters/README.md) |
