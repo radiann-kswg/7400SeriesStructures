@@ -8,7 +8,7 @@
 
 型番の資料と入手情報は [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) を参照してください。本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
 
-Unity・.NET・JavaScript で動く仮想 IC と KiCad 回路の導入方法は [仮想 IC プラグイン](unity/Documentation~/usage.md) に記載しています。
+回路の資料から生成した、Unity・.NET・JavaScript で動く仮想 IC もここにあります（[仮想 IC](#仮想-ic)）。
 
 ## 図の例: 74x00 を 2 つの深さで読む
 
@@ -30,9 +30,11 @@ Unity・.NET・JavaScript で動く仮想 IC と KiCad 回路の導入方法は 
 | [`patterns/`](patterns/) | 型番横断の「構造の型」（ラッチ → フリップフロップ、デコーダ、カウンタ…）。番号は Collection の `usage/` カテゴリ番号と共通 |
 | [`parts/`](parts/) | 型番別の補足。`families` / `patterns` の図をどう組み合わせるとその型番になるか |
 | [`lib/`](lib/) | KiCAD 標準に無いシンボル（マルチエミッタ NPN、ショットキークランプ NPN、汎用ゲート、フリップフロップの箱） |
-| [`scripts/`](scripts/) | `gen_lib.py` — シンボルライブラリを生成 / `gen_sch.py` — 図の定義から全 `.kicad_sch` を生成 / `export_svg.py` — `svg/` を再生成 / `verify_logic.py` — 図が意図どおりの回路かを検証 |
+| [`unity/`](unity/) / [`dotnet/`](dotnet/) / [`js/`](js/) | 仮想 IC のパッケージ（Unity・.NET・JavaScript）。カタログ `*.generated.*` は生成物 |
+| [`tests/`](tests/) | 仮想 IC の検証。回路図の検証と同じクロック列・真理値表を JavaScript と .NET の両方で実行する |
+| [`scripts/`](scripts/) | `gen_lib.py` — シンボルライブラリを生成 / `gen_sch.py` — 図の定義から全 `.kicad_sch` を生成 / `export_svg.py` — `svg/` を再生成 / `verify_logic.py` — 図が意図どおりの回路かを検証 / `gen_virtual_models.py` — 仮想 IC のカタログを生成 |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | 設計上の決定事項 |
-| [`docs/design/images/`](docs/design/images/README.md) | 概要の図（この README の図1・図2）。Claude Design で作図して PNG に書き出したもので、回路の図ではない |
+| [`docs/design/images/`](docs/design/images/README.md) | 概要の図（この README の図1〜図3）。Claude Design で作図して PNG に書き出したもので、回路の図ではない |
 
 回路の各図は `scripts/gen_sch.py` の図定義から `.kicad_sch` を生成し、GitHub 上で読めるように SVG もコミットしています。
 
@@ -77,6 +79,23 @@ python scripts/verify_logic.py          # ネットリストの論理検証 + ER
 `gen_sch.py` は KiCAD 同梱の `Device` / `power` シンボルライブラリを読みます（場所は `$KICAD_SYMBOL_DIR` で指定可）。
 
 KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）。
+
+## 仮想 IC
+
+ゲートレベルの回路図と、資料で照合した DIP のピン対応から、Unity・.NET・JavaScript で同じ動きをするモデルを生成しています（[`docs/DECISIONS.md`](docs/DECISIONS.md) D16）。
+
+![図3　回路図と型番の等価モデルからカタログを生成し、同じテストベクトルを JavaScript と .NET で照合する流れ](docs/design/images/virtual_ic.png)
+
+- モデルは 2 種類です。`patterns/` の回路図を KiCAD のネットリストにして読んだもの（名前は `pattern/<図の名前>`）と、型番の等価モデル（名前は `74xNN`。出典は [`scripts/virtual_part_sources.json`](scripts/virtual_part_sources.json)）です。
+- 信号は L・H・X・Z の 4 値です。扱うのは論理レベルと状態遷移で、伝搬時間・しきい値・トランジスタの電流と電圧は `families/` の資料で読みます。
+- 導入方法と使用例は [`unity/Documentation~/usage.md`](unity/Documentation~/usage.md) にあります。
+
+```
+python scripts/gen_virtual_models.py           # カタログ（js/ と unity/Runtime/ の *.generated.*）を生成
+python scripts/gen_virtual_models.py --check   # 生成物が最新かを確かめる
+```
+
+テストベクトルの書き出しと、JavaScript・.NET での照合の手順は `usage.md` の「検証とモデルの追加」にあります。
 
 ## 出典について
 

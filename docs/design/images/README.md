@@ -11,8 +11,9 @@
 |---|---|---|---|
 | `two_depths.png` | StructLayers | `parts/` が型番から `patterns/`（ゲートレベル）と `families/`（トランジスタレベル）へ案内する。扱わない範囲は 7400SeriesCollection の `usage/` | `README.md` 冒頭と「構成」、`docs/DECISIONS.md` D1 |
 | `figure_pipeline.png` | StructPipeline | 図の定義とシンボルから `.kicad_sch` と SVG を生成し、`verify_logic.py` で検証する流れ | `README.md`「図の再生成」、`AGENTS.md`「図（KiCAD）のルール」、`docs/DECISIONS.md` D4・D11 |
+| `virtual_ic.png` | StructVirtual | 回路図と型番の等価モデルから仮想 IC のカタログを生成し、同じテストベクトルを JavaScript と .NET で照合する流れ | `README.md`「仮想 IC」、`unity/Documentation~/usage.md`、`docs/DECISIONS.md` D16 |
 
-書き出し: 2026-12-07。
+書き出し: 2026-12-07（`virtual_ic.png` は 2026-12-10）。
 
 ## 図の約束
 
