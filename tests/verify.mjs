@@ -1,3 +1,4 @@
+import { addRoutingVectors } from './routing-vectors.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Circuit, Logic, models } from '../js/index.mjs';
@@ -267,6 +268,7 @@ vectors.push(
 );
 
 addCombinationalVectors(part, pins);
+addRoutingVectors(part, pins);
 
 const pinout244 = vectors.find(vector => vector.id === '74x244');
 pinout244.steps.push(

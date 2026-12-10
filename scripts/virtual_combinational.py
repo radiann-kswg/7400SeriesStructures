@@ -51,10 +51,10 @@ def quad_mux(device, part):
     enable = device.invert("~{G}")
     for lane in range(1, 5):
         selected = device.gate("MUX", "~{A}/B", f"{lane}A", f"{lane}B")
-        if part == "157":
-            device.gate("AND", enable, selected, into=f"{lane}Y")
+        if part in {"157", "158"}:
+            device.gate("NAND" if part == "158" else "AND", enable, selected, into=f"{lane}Y")
         else:
-            device.tri(f"{lane}Y", selected, enable)
+            device.tri(f"{lane}Y", device.invert(selected) if part == "258" else selected, enable)
 
 
 def buffer_240_241(device, part):
@@ -85,7 +85,120 @@ def buffer_540_541(device, part):
     bus_buffer(device, numbered("A", 8, 1), numbered("Y", 8, 1), enable, invert=part == "540")
 
 
+def decimal_decoder(device, *, open_collector):
+    decode(device, "ABCD", numbered("Y", 10), [], low=True, open_collector=open_collector)
+
+
+def address_decoder(device, part):
+    width = 4 if part == "154" else 3
+    address = numbered("A", width)
+    if part == "154":
+        enables = [device.invert("E1"), device.invert("E2")]
+    elif part == "238":
+        enables = [device.invert("G0"), device.invert("G1"), "G2"]
+    else:
+        transparent = device.invert("LE")
+        address = [device.gate("LATCH", pin, transparent) for pin in address]
+        enables = ["OE0", device.invert("OE1")]
+    decode(device, address, numbered("Y", 1 << width), enables, low=part in {"137", "154"})
+
+
+def priority_encoder(device, part):
+    start, stop, width = (1, 10, 4) if part == "147" else (0, 8, 3)
+    enable = "#1" if part == "147" else device.invert("EI")
+    active = [device.invert(f"I{code}") for code in range(start, stop)]
+    selected = ["#0"] * width
+    for code, pin in zip(range(start, stop), active, strict=True):
+        for bit, signal in enumerate(selected):
+            selected[bit] = device.gate("MUX", pin, signal, "#1" if code & (1 << bit) else "#0")
+    prefix = "Y" if part == "147" else "A"
+    for bit, result in enumerate(selected):
+        device.gate("NAND", enable, result, into=f"{prefix}{bit}")
+    if part == "148":
+        found = device.gate("OR", *active)
+        device.gate("NAND", enable, found, into="GS")
+        device.gate("NAND", enable, device.invert(found), into="EO")
+
+
+def mux_251(device):
+    selected = device.select("ABC", numbered("D", 8))
+    enable = device.invert("OE")
+    device.tri("Y", selected, enable)
+    device.tri("W", device.invert(selected), enable)
+
+
+def mux_253(device):
+    for bank in (1, 2):
+        value = device.select(["S0", "S1"], numbered(f"{bank}I", 4))
+        device.tri(f"{bank}Y", value, device.invert(f"{bank}OE"))
+
+
+def add_283(device):
+    carry = "CIN"
+    for bit in range(4):
+        result, carry = device.sum_bit(f"A{bit}", f"B{bit}", carry)
+        device.gate("BUF", result, into=f"S{bit}")
+    device.gate("BUF", carry, into="COUT")
+
+
+def buffer_365_366(device, part):
+    enable = device.gate("NOR", "~{OE1}", "~{OE2}")
+    output = numbered("Y", 6, 1)
+    if part == "366":
+        output = [f"~{{{pin}}}" for pin in output]
+    bus_buffer(device, numbered("A", 6, 1), output, enable, invert=part == "366")
+
+
+def buffer_367_368(device, part):
+    for bank, width in ((1, 4), (2, 2)):
+        enable = device.invert(f"~{{{bank}OE}}")
+        bus_buffer(device, numbered(f"{bank}A", width, 1), numbered(f"{bank}Y", width, 1),
+                   enable, invert=part == "368")
+
+
+def compare_8bit(device, part):
+    equal = [device.invert(device.gate("XOR", f"P{index}", f"Q{index}")) for index in range(8)]
+    if part == "682":
+        greater = "#0"
+        for bit, matches in enumerate(equal):
+            greater = device.gate("MUX", matches, f"P{bit}", greater)
+        device.gate("NOT", greater, into="GT_N")
+        enabled = "#1"
+    else:
+        enabled = device.invert("G" if part == "521" else "OE")
+    device.gate("NAND", enabled, *equal, into="EQ_N")
+
+
+def buffer_760(device):
+    for bank in (1, 2):
+        disabled = f"~{{{bank}OE}}"
+        for lane in range(1, 5):
+            value = device.gate("OR", disabled, f"{bank}A{lane}")
+            device.gate("OC", value, into=f"{bank}Y{lane}")
+
+
 MODELS = {
+    "42": lambda device: decimal_decoder(device, open_collector=False),
+    "137": lambda device: address_decoder(device, "137"),
+    "145": lambda device: decimal_decoder(device, open_collector=True),
+    "147": lambda device: priority_encoder(device, "147"),
+    "148": lambda device: priority_encoder(device, "148"),
+    "154": lambda device: address_decoder(device, "154"),
+    "158": lambda device: quad_mux(device, "158"),
+    "237": lambda device: address_decoder(device, "237"),
+    "238": lambda device: address_decoder(device, "238"),
+    "251": mux_251,
+    "253": mux_253,
+    "258": lambda device: quad_mux(device, "258"),
+    "283": add_283,
+    "365": lambda device: buffer_365_366(device, "365"),
+    "366": lambda device: buffer_365_366(device, "366"),
+    "367": lambda device: buffer_367_368(device, "367"),
+    "368": lambda device: buffer_367_368(device, "368"),
+    "521": lambda device: compare_8bit(device, "521"),
+    "682": lambda device: compare_8bit(device, "682"),
+    "688": lambda device: compare_8bit(device, "688"),
+    "760": buffer_760,
     "30": lambda device: device.gate("NAND", *"ABCDEFGH", into="Y"),
     "133": lambda device: device.gate("NAND", *"ABCDEFGHIJKLM", into="Y"),
     "138": decoder_138,
