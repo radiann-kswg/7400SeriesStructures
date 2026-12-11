@@ -8,7 +8,7 @@
 
 型番の資料と入手情報は [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) を参照してください。本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
 
-回路の資料から生成した、Unity・.NET・JavaScript で動く仮想 IC もここにあります（[仮想 IC](#仮想-ic)）。
+回路の資料から生成した、Unity・.NET・JavaScript で動く仮想 IC もここにあります（下の「詳しく」の「仮想 IC」）。
 
 ## 図の例: 74x00 を 2 つの深さで読む
 
@@ -22,7 +22,22 @@
 
 ![Standard TTL NAND gate](families/ttl_std/svg/nand_gate.svg)
 
-## 構成
+## まず読む
+
+| 読み始めるところ | 入口 |
+| --- | --- |
+| 型番から | [`parts/README.md`](parts/README.md) |
+| 機能（構造の型）から | [`patterns/README.md`](patterns/README.md) |
+| ロジックファミリから | [`families/`](families/)（下の「詳しく」の「現在の内容」に一覧） |
+| 仮想 IC を使う | [`unity/Documentation~/usage.md`](unity/Documentation~/usage.md) |
+| 決定事項を確かめる | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
+
+## 詳しく
+
+見出しを開くと、その項目の説明が出ます。
+
+<details>
+<summary><b>構成</b>　ディレクトリごとの内容</summary>
 
 | ディレクトリ | 内容 |
 |---|---|
@@ -38,7 +53,10 @@
 
 回路の各図は `scripts/gen_sch.py` の図定義から `.kicad_sch` を生成し、GitHub 上で読めるように SVG もコミットしています。
 
-## 現在の内容
+</details>
+
+<details>
+<summary><b>現在の内容</b>　物理構造のファミリ、構造の型、型番別の補足</summary>
 
 物理構造（`families/`）:
 
@@ -60,7 +78,10 @@
 
 対象ファミリは、標準 TTL と手持ちにあるファミリ（H / S / LS / ALS / AS / F / HC / HCU / HCT / AHC / ACT / ABT）を優先し、その後に AC / LV / LVC などの主要ファミリへ広げる予定です。
 
-## 図の再生成
+</details>
+
+<details>
+<summary><b>図の再生成</b>　図の定義から回路図と SVG を作り、機械で検証する</summary>
 
 回路の図は手で描かず、Python の図定義から KiCAD の回路図と SVG を生成し、意図どおりの回路かを機械で確かめます。
 
@@ -80,7 +101,10 @@ python scripts/verify_logic.py          # ネットリストの論理検証 + ER
 
 KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）。
 
-## 仮想 IC
+</details>
+
+<details>
+<summary><b>仮想 IC</b>　Unity・.NET・JavaScript で同じ動きをするモデル</summary>
 
 ゲートレベルの回路図と、資料で照合した DIP のピン対応から、Unity・.NET・JavaScript で同じ動きをするモデルを生成しています（[`docs/DECISIONS.md`](docs/DECISIONS.md) D16）。
 
@@ -98,9 +122,14 @@ python scripts/gen_virtual_models.py --check   # 生成物が最新かを確か�
 
 テストベクトルの書き出しと、JavaScript・.NET での照合の手順は `usage.md` の「検証とモデルの追加」にあります。
 
-## 出典について
+</details>
+
+<details>
+<summary><b>出典について</b>　図は描き直したもので、転載ではない</summary>
 
 物理構造の図はメーカーのデータシートやアプリケーションノートを参照して **描き直した** もので、転載ではありません。定数は典型値で、ファミリ・メーカーにより異なります。各 README に出典（メーカー / 型番 / DocID / Rev / 参照日）を記載しています。構造の型は教科書的な一般知識として扱っています。
+
+</details>
 
 ## ライセンス
 
