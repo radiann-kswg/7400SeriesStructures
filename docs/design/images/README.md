@@ -22,6 +22,7 @@
 - 矢印は「左のものから右のものを作る」「上のものを下が使う」向きです。
 - 文字は図の幅 1128 px に対して 12 px 以上です。
 - 書体はドット文字の 3 つで、どれも患者長ひっく（hicc）さんの作です。本文がマルミーニャ（x12y12pxMaruMinya、SIL OFL 1.1）、型番・信号名・ファイル名がでんきチップ（x8y12pxDenkiChip、SIL OFL 1.1）、18 px 以上の行にある電気特性の値（電圧・抵抗・時間など）がヘッドアップデイジー（x14y24pxHeadUpDaisy、作者サイトの独自ライセンス）です。でんきチップに無い Ω は、線の太さがそろうようにヘッドアップデイジーを倍の大きさで補います。
-- フォントのファイルはこのリポジトリに入れていません。図に描いた画像だけを置いています。取得先は GitHub の `hicchicc/x12y12pxMaruMinya`・`hicchicc/x8y12pxDenkiChip` と、作者サイト（`hicchicc.github.io/00ff/`）の `x14y24pxHeadUpDaisy.ttf` です。
+- マルミーニャとでんきチップは、作者の GitHub のリポジトリ（`hicchicc/x12y12pxMaruMinya`・`hicchicc/x8y12pxDenkiChip`）をサブモジュールとして `third_party/fonts/` に置いています。取得は `git submodule update --init third_party/fonts/x12y12pxMaruMinya third_party/fonts/x8y12pxDenkiChip` です。ライセンスは各サブモジュールの `OFL.txt` にあります。
+- ヘッドアップデイジーは単独のリポジトリが無いので、作者サイト（`hicchicc.github.io/00ff/`）の `x14y24pxHeadUpDaisy.ttf` を `third_party/fonts/` に手で置きます（Git 管理外）。
 - ドットをくずさないよう、文字は 12 px の倍数（ヘッドアップデイジーは 24 px）にそろえ、2 倍の解像度で書き出します。
 - 基板の見た目への変換は、7400SeriesCollection の `scripts/pcb_style.py` と同じ対応表で行いました。
